@@ -11,7 +11,7 @@ SW-03  Fetch strategy
 // [SW-01] VERSIONED, ATOMIC APP SHELL
 // ============================================================================
 const CACHE_PREFIX = "halloween-escape-map-";
-const CACHE_NAME = "halloween-escape-map-v1.3.8-automatic-updates";
+const CACHE_NAME = "halloween-escape-map-v1.4.0-automatic-updates";
 const APP_SHELL = [
     "./",
     "./index.html",
@@ -34,6 +34,9 @@ const APP_SHELL = [
     "./assets/icons/vehicle-route.svg",
     "./assets/icons/supply.svg",
     "./assets/icons/search-source.svg",
+    "./assets/icons/bicycle.svg",
+    "./assets/icons/station-wagon.svg",
+    "./assets/icons/cb-radio.svg",
     "./assets/icons/game/game-cellar.png",
     "./assets/icons/game/game-gate.png",
     "./assets/icons/game/game-storm-drain.png",
@@ -112,49 +115,36 @@ self.addEventListener("activate", (event) => {
 });
 
 // ============================================================================
-// [SW-03] NETWORK-FIRST APP CODE, CACHE-FIRST RELEASE IMAGES
+// [SW-03] CONSISTENT RELEASE SHELL, SEPARATE UPDATE CHECKS
 // ============================================================================
+// The PWA helper checks sw.js for updates. Only a successfully precached new
+// worker activates a new release. An active worker must not overwrite its own
+// code/data with newer HTTP responses while it still serves older artwork.
+const SHELL_URLS = new Map(APP_SHELL.map((path) => {
+    const url = new URL(path, self.registration.scope);
+    return [url.pathname, url.href];
+}));
+
 self.addEventListener("fetch", (event) => {
     const request = event.request;
     if (request.method !== "GET") return;
 
     const url = new URL(request.url);
     if (url.origin !== self.location.origin) return;
-    const isNavigation = request.mode === "navigate";
-    const isAppCode = /\.(?:js|css|json|webmanifest|html)$/i.test(url.pathname);
+    // Only intercept known release files; other URLs are normal browser requests.
+    const shellUrl = SHELL_URLS.get(url.pathname);
+    if (!shellUrl) return;
 
-    if (isNavigation || isAppCode) {
-        // Revalidate the app's code and data even during an ordinary reload.
-        // Retain fully offline operation if the request cannot reach GitHub.
-        event.respondWith((async () => {
-            const cache = await caches.open(CACHE_NAME);
-            try {
-                const fresh = await fetch(request, { cache: "no-cache" });
-                if (fresh && fresh.ok && fresh.type !== "opaque") {
-                    await cache.put(request, fresh.clone());
-                }
-                if (fresh && fresh.ok) return fresh;
-                const fallback = await caches.match(request);
-                return fallback || fresh;
-            } catch (error) {
-                return await caches.match(request) ||
-                    (isNavigation ? await caches.match("./index.html") :
-                    Response.error());
-            }
-        })());
-        return;
-    }
-
-    // Map artwork and icons are complete, versioned assets precached on install.
-    // Avoid downloading ~17 MB again during each routine map visit.
     event.respondWith((async () => {
-        const cached = await caches.match(request);
+        const cache = await caches.open(CACHE_NAME);
+        const cached = await cache.match(shellUrl);
         if (cached) return cached;
-        const response = await fetch(request);
-        if (response && response.ok && response.type !== "opaque") {
-            const cache = await caches.open(CACHE_NAME);
-            await cache.put(request, response.clone());
+        // Rare cache eviction or storage recovery: try the network without
+        // inserting a potentially newer response into the active release cache.
+        try {
+            return await fetch(request, { cache: "no-cache" });
+        } catch (error) {
+            return Response.error();
         }
-        return response;
     })());
 });

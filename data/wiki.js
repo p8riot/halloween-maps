@@ -1,4 +1,4 @@
-/* Expanded research-backed Wiki. Source confidence and patch limitations are disclosed per article. */
+/* Research-backed Wiki. Source confidence and patch limitations are disclosed per article. */
 window.HTGWikiData = {
   "version": 3,
   "entries": [
@@ -12,7 +12,8 @@ window.HTGWikiData = {
         "Tagged escape-supply sources identify positive-weight item pools in exported game files. A marked location does not guarantee that item in a particular match.",
         "Searchable locations are shown in a separate optional map layer. Their exact loot pools and escape-item eligibility have not been verified.",
         "Searchable furniture and vehicles may contain useful items. A searchable-object icon does NOT mean the object contains an Escape Key, Fuse, or any specific supply.",
-        "Use the Maps filters to distinguish source-confirmed tagged spawners from searchable objects. Spawn activity and loot can vary from match to match."
+        "Use the Maps filters to distinguish source-confirmed tagged spawners from searchable objects. Spawn activity and loot can vary from match to match.",
+        "The companion records 351 tagged escape-supply sources and 521 searchable objects. The separate dynamic loot configuration has 49 rows. These systems must not be added together as guaranteed item totals."
       ],
       "tags": [
         "spawn",
@@ -27,9 +28,13 @@ window.HTGWikiData = {
         "sedan-key",
         "fuse",
         "map-possible-locations",
-        "items-possible-spawns"
+        "items-possible-spawns",
+        "dynamic-loot-guide"
       ],
-      "evidenceStatus": "legacy_guide_review_pending"
+      "evidenceStatus": "gamefiles_130_runtime_unverified",
+      "sourceIds": [
+        "gamefiles-130"
+      ]
     },
     {
       "id": "gas-can-spawns",
@@ -39,7 +44,8 @@ window.HTGWikiData = {
       "summary": "The map shows positively tagged possible gas-can sources, not a fixed amount available per match.",
       "details": [
         "Gas-can markers show source-backed possible locations, not a guarantee of activation or exact quantity.",
-        "A match may also contain searchable objects with unknown contents. The current source audit cannot establish their Gas Can eligibility."
+        "A match may also contain searchable objects with unknown contents. The current source audit cannot establish their Gas Can eligibility.",
+        "The configured dynamic Gas Can count is 2–3; this is not the total number present in a match."
       ],
       "tags": [
         "gas",
@@ -49,20 +55,24 @@ window.HTGWikiData = {
       ],
       "related": [
         "gasoline",
-        "item-spawns"
+        "item-spawns",
+        "dynamic-loot-guide"
       ],
-      "evidenceStatus": "legacy_guide_review_pending"
+      "evidenceStatus": "gamefiles_130_runtime_unverified",
+      "sourceIds": [
+        "gamefiles-130"
+      ]
     },
     {
       "id": "gate-1",
-      "title": "Escape Gate 1",
+      "title": "Escape Gate 1 (variant reference)",
       "category": "Escapes",
       "type": "Gate variant",
-      "summary": "Escape Gate 1 requires a Fuse, cleared foliage, and either an Escape Key or Bolt Cutters.",
+      "summary": "Gate obstacles vary: fuse box, padlock, and boards or overgrowth are supported by the default lock layers.",
       "details": [
-        "1× Fuse.",
-        "Clear foliage.",
-        "1× Escape Key OR 1× Bolt Cutters."
+        "The gate blueprint contains a fuse box and padlock layer, and a layer with boards, overgrowth or both. A fuse and a matching key or cutters may be needed.",
+        "Older reference: fuse, foliage and a compatible lock. These are historical examples only, not a current recipe.",
+        "Clear the actual obstructions and follow the interaction prompts. Older numbered recipes are examples, not fixed assignments to numbered map markers. The exact live selection is unverified."
       ],
       "tags": [
         "gate",
@@ -76,20 +86,25 @@ window.HTGWikiData = {
         "escape-key",
         "bolt-cutters",
         "gate-2",
-        "gate-3"
+        "gate-3",
+        "map-possible-locations"
       ],
-      "evidenceStatus": "legacy_guide_review_pending"
+      "evidenceStatus": "gamefiles_130_runtime_unverified",
+      "sourceIds": [
+        "official-130",
+        "gamefiles-130"
+      ]
     },
     {
       "id": "gate-2",
-      "title": "Escape Gate 2",
+      "title": "Escape Gate 2 (variant reference)",
       "category": "Escapes",
       "type": "Gate variant",
-      "summary": "Escape Gate 2 requires a Fuse, breaking the boards with weapons, and either an Escape Key or Bolt Cutters.",
+      "summary": "Gate obstacles vary: fuse box, padlock, and boards or overgrowth are supported by the default lock layers.",
       "details": [
-        "1× Fuse.",
-        "Break boards with weapons.",
-        "1× Escape Key OR 1× Bolt Cutters."
+        "The gate blueprint contains a fuse box and padlock layer, and a layer with boards, overgrowth or both. A fuse and a matching key or cutters may be needed.",
+        "Older reference: fuse, boards and a compatible lock. These are historical examples only, not a current recipe.",
+        "Clear the actual obstructions and follow the interaction prompts. Older numbered recipes are examples, not fixed assignments to numbered map markers. The exact live selection is unverified."
       ],
       "tags": [
         "gate",
@@ -104,19 +119,25 @@ window.HTGWikiData = {
         "escape-key",
         "bolt-cutters",
         "gate-1",
-        "gate-3"
+        "gate-3",
+        "map-possible-locations"
       ],
-      "evidenceStatus": "legacy_guide_review_pending"
+      "evidenceStatus": "gamefiles_130_runtime_unverified",
+      "sourceIds": [
+        "official-130",
+        "gamefiles-130"
+      ]
     },
     {
       "id": "gate-3",
-      "title": "Escape Gate 3",
+      "title": "Escape Gate 3 (variant reference)",
       "category": "Escapes",
       "type": "Gate variant",
-      "summary": "Escape Gate 3 requires a Fuse and either an Escape Key or Bolt Cutters.",
+      "summary": "Gate obstacles vary: fuse box, padlock, and boards or overgrowth are supported by the default lock layers.",
       "details": [
-        "1× Fuse.",
-        "1× Escape Key OR 1× Bolt Cutters."
+        "The gate blueprint contains a fuse box and padlock layer, and a layer with boards, overgrowth or both. A fuse and a matching key or cutters may be needed.",
+        "Older reference: fuse and a compatible lock without another listed obstruction. These are historical examples only, not a current recipe.",
+        "Clear the actual obstructions and follow the interaction prompts. Older numbered recipes are examples, not fixed assignments to numbered map markers. The exact live selection is unverified."
       ],
       "tags": [
         "gate",
@@ -129,19 +150,25 @@ window.HTGWikiData = {
         "escape-key",
         "bolt-cutters",
         "gate-1",
-        "gate-2"
+        "gate-2",
+        "map-possible-locations"
       ],
-      "evidenceStatus": "legacy_guide_review_pending"
+      "evidenceStatus": "gamefiles_130_runtime_unverified",
+      "sourceIds": [
+        "official-130",
+        "gamefiles-130"
+      ]
     },
     {
       "id": "cellar-1",
-      "title": "Cellar Door 1",
+      "title": "Cellar Door 1 (variant reference)",
       "category": "Escapes",
       "type": "Cellar variant",
-      "summary": "Cellar Door 1 requires Bolt Cutters for the lock before the cellar door can be opened.",
+      "summary": "Storm Cellar obstacles can include chains or padlocks, boards and overgrowth.",
       "details": [
-        "Lock: Bolt Cutters.",
-        "Open cellar door."
+        "The default cellar layers contain a chain or padlock variant, boards, and an overgrowth option. Use the matching tool for the obstacle shown; do not assume a fixed combination.",
+        "Older reference: a lock without another listed obstruction. These are historical examples only, not a current recipe.",
+        "Older numbered recipes are examples, not fixed assignments to numbered map markers. The exact live selection is unverified."
       ],
       "tags": [
         "cellar",
@@ -151,20 +178,26 @@ window.HTGWikiData = {
       "related": [
         "bolt-cutters",
         "cellar-2",
-        "cellar-3"
+        "cellar-3",
+        "escape-key",
+        "map-possible-locations"
       ],
-      "evidenceStatus": "legacy_guide_review_pending"
+      "evidenceStatus": "gamefiles_130_runtime_unverified",
+      "sourceIds": [
+        "official-130",
+        "gamefiles-130"
+      ]
     },
     {
       "id": "cellar-2",
-      "title": "Cellar Door 2",
+      "title": "Cellar Door 2 (variant reference)",
       "category": "Escapes",
       "type": "Cellar variant",
-      "summary": "Cellar Door 2 has boards that require a sharp weapon and a lock that requires Bolt Cutters.",
+      "summary": "Storm Cellar obstacles can include chains or padlocks, boards and overgrowth.",
       "details": [
-        "Boards: weapon (sharp).",
-        "Lock: Bolt Cutters.",
-        "Open cellar door."
+        "The default cellar layers contain a chain or padlock variant, boards, and an overgrowth option. Use the matching tool for the obstacle shown; do not assume a fixed combination.",
+        "Older reference: boards and a lock. These are historical examples only, not a current recipe.",
+        "Older numbered recipes are examples, not fixed assignments to numbered map markers. The exact live selection is unverified."
       ],
       "tags": [
         "cellar",
@@ -175,20 +208,26 @@ window.HTGWikiData = {
       "related": [
         "bolt-cutters",
         "cellar-1",
-        "cellar-3"
+        "cellar-3",
+        "escape-key",
+        "map-possible-locations"
       ],
-      "evidenceStatus": "legacy_guide_review_pending"
+      "evidenceStatus": "gamefiles_130_runtime_unverified",
+      "sourceIds": [
+        "official-130",
+        "gamefiles-130"
+      ]
     },
     {
       "id": "cellar-3",
-      "title": "Cellar Door 3",
+      "title": "Cellar Door 3 (variant reference)",
       "category": "Escapes",
       "type": "Cellar variant",
-      "summary": "Cellar Door 3 requires Bolt Cutters for the lock and clearing the foliage before opening the cellar.",
+      "summary": "Storm Cellar obstacles can include chains or padlocks, boards and overgrowth.",
       "details": [
-        "Lock: Bolt Cutters.",
-        "Clear foliage.",
-        "Open cellar door."
+        "The default cellar layers contain a chain or padlock variant, boards, and an overgrowth option. Use the matching tool for the obstacle shown; do not assume a fixed combination.",
+        "Older reference: foliage and a lock. These are historical examples only, not a current recipe.",
+        "Older numbered recipes are examples, not fixed assignments to numbered map markers. The exact live selection is unverified."
       ],
       "tags": [
         "cellar",
@@ -198,20 +237,26 @@ window.HTGWikiData = {
       "related": [
         "bolt-cutters",
         "cellar-1",
-        "cellar-2"
+        "cellar-2",
+        "escape-key",
+        "map-possible-locations"
       ],
-      "evidenceStatus": "legacy_guide_review_pending"
+      "evidenceStatus": "gamefiles_130_runtime_unverified",
+      "sourceIds": [
+        "official-130",
+        "gamefiles-130"
+      ]
     },
     {
       "id": "broken-sedan",
       "title": "Broken Sedan Escape",
       "category": "Escapes",
       "type": "Vehicle escape",
-      "summary": "The Broken Sedan escape requires a Sedan key/key set, Gasoline, and a Repair Kit.",
+      "summary": "Repairable civilian sedans require a Sedan Key, fuel and a Repair Kit.",
       "details": [
-        "1× Sedan key/key set.",
-        "1× Gasoline.",
-        "1× Repair Kit."
+        "The map records 49 possible sedan starting positions, not 49 active cars.",
+        "Check the car prompts for the required repair, fuel and starting interactions. Vehicle departure records identify separate route areas rather than more cars.",
+        "Patch 1.3.0 fixes the repeated-key problem after a repaired vehicle takes damage and the repair minigame speed-up after consecutive successes."
       ],
       "tags": [
         "sedan",
@@ -223,9 +268,14 @@ window.HTGWikiData = {
       "related": [
         "sedan-key",
         "gasoline",
-        "repair-kit"
+        "repair-kit",
+        "map-possible-locations"
       ],
-      "evidenceStatus": "legacy_guide_review_pending"
+      "evidenceStatus": "patch_1_3_0_legacy_details_review",
+      "sourceIds": [
+        "official-130",
+        "gamefiles-130"
+      ]
     },
     {
       "id": "police-car",
@@ -237,7 +287,8 @@ window.HTGWikiData = {
         "Police cars enter through the police-response system; they are not treated as fixed match-start map markers.",
         "A Police Car Key only unlocks and starts its matching police car. A key for one police car cannot be used with an unrelated police car.",
         "The map excludes police car and police-key pins to avoid suggesting their locations are fixed before a match.",
-        "Police-car keys are tied to the correct police vehicle; do not assume every key works with every police car."
+        "Police-car keys are tied to the correct police vehicle; do not assume every key works with every police car.",
+        "The optional ordinary Station Wagon layer is separate from police-response vehicles and does not identify police vehicle or key spawns."
       ],
       "tags": [
         "police",
@@ -246,9 +297,13 @@ window.HTGWikiData = {
       ],
       "related": [
         "police-car-keys",
-        "police-response"
+        "police-response",
+        "station-wagon-guide"
       ],
-      "evidenceStatus": "legacy_guide_review_pending"
+      "evidenceStatus": "legacy_guide_review_pending",
+      "sourceIds": [
+        "gamefiles-130"
+      ]
     },
     {
       "id": "police-response",
@@ -258,7 +313,8 @@ window.HTGWikiData = {
       "summary": "Police can spawn after they have been called to investigate and officers then find a body or see Michael.",
       "details": [
         "Police spawn when officers find a body or see Michael.",
-        "Police must already have been called to investigate."
+        "Police must already have been called to investigate.",
+        "The optional ordinary Station Wagon layer is separate from police-response vehicles and does not identify police vehicle or key spawns."
       ],
       "tags": [
         "police",
@@ -268,9 +324,13 @@ window.HTGWikiData = {
       ],
       "related": [
         "police-car",
-        "police-car-keys"
+        "police-car-keys",
+        "station-wagon-guide"
       ],
-      "evidenceStatus": "legacy_guide_review_pending"
+      "evidenceStatus": "legacy_guide_review_pending",
+      "sourceIds": [
+        "gamefiles-130"
+      ]
     },
     {
       "id": "map-target-markers",
@@ -280,7 +340,8 @@ window.HTGWikiData = {
       "summary": "Resident and Special Target discoveries are gameplay-dependent; this companion map does not track them live.",
       "details": [
         "Resident and Special Target discovery changed with the October 27 update. Proximity, conversation and Michael’s Bloodthirst can affect discovery, depending on the role.",
-        "The map does not show live target locations or automatically detect which characters are present in your match."
+        "The map does not show live target locations or automatically detect which characters are present in your match.",
+        "The November update increases Resident and Special Target spawn variation. The companion does not assign characters to individual AI start positions; current match discoveries remain the authoritative guide."
       ],
       "tags": [
         "special targets",
@@ -288,9 +349,14 @@ window.HTGWikiData = {
         "map markers"
       ],
       "related": [
-        "gas-can-spawns"
+        "gas-can-spawns",
+        "resident-types-guide"
       ],
-      "evidenceStatus": "patch_1_2_0_summary"
+      "evidenceStatus": "patch_1_3_0_source_supported",
+      "sourceIds": [
+        "official-130",
+        "gamefiles-130"
+      ]
     },
     {
       "id": "fuse",
@@ -299,9 +365,8 @@ window.HTGWikiData = {
       "type": "Escape item",
       "summary": "The Fuse is used for gate escapes.",
       "details": [
-        "Used in the Escape Gate unlocking process.",
-        "The current tagged direct-spawner dataset does not verify Fuse pickup coordinates.",
-        "Fuses may also become available through mechanisms beyond the tagged direct-spawners, but their exact locations and activation rules are not verified in this build."
+        "Used for the fuse-box layer of a gate escape. Check the active exit.",
+        "The companion does not have verified Fuse pickup coordinates. Other loot mechanisms may supply them."
       ],
       "tags": [
         "fuse",
@@ -314,19 +379,21 @@ window.HTGWikiData = {
         "gate-3",
         "item-spawns"
       ],
-      "evidenceStatus": "item_use_known_spawn_sources_unknown"
+      "evidenceStatus": "gamefiles_130_spawn_sources_unknown",
+      "sourceIds": [
+        "gamefiles-130"
+      ]
     },
     {
       "id": "bolt-cutters",
       "title": "Bolt Cutters",
       "category": "Items",
       "type": "Escape item",
-      "summary": "Bolt Cutters are used for cellar access and can also satisfy the lock requirement on several gate variants.",
+      "summary": "Cutters can remove chains or compatible locks on cellar, gate and sewer escapes. They are scarcer and less durable in patch 1.3.0.",
       "details": [
-        "Bolt Cutters can help open some storm cellars and gates when the match requires cutting a chain or matching lock.",
-        "The game may offer other tools or interactions depending on the exit variant. Follow the on-screen prompt.",
-        "Tagged possible Bolt Cutters source markers are optional on the maps. Their appearance is not guaranteed in a particular match.",
-        "Specific container loot eligibility is not established by the exported source data."
+        "Inspect the exit prompts to decide whether cutters or a matching key are needed.",
+        "The updated dynamic loot table specifies one Bolt Cutters entry; this is a configured count for that system, not the total per match. Other sources can exist.",
+        "Tagged candidate sources are optional on the maps. Searchable container contents remain unknown."
       ],
       "tags": [
         "bolt cutters",
@@ -341,19 +408,25 @@ window.HTGWikiData = {
         "gate-1",
         "gate-2",
         "gate-3",
-        "item-spawns"
+        "item-spawns",
+        "sewer-escape",
+        "dynamic-loot-guide"
       ],
-      "evidenceStatus": "item_use_known_container_loot_unknown"
+      "evidenceStatus": "gamefiles_130_runtime_unverified",
+      "sourceIds": [
+        "official-130",
+        "gamefiles-130"
+      ]
     },
     {
       "id": "escape-key",
       "title": "Escape / Padlock Key",
       "category": "Items",
       "type": "Escape item",
-      "summary": "The Escape / Padlock Key is used for cellar and gate escape access.",
+      "summary": "A matching Escape / Padlock Key can be used on compatible escape locks.",
       "details": [
-        "Used for cellar and gate escapes.",
-        "On the listed gate variants, it can be used instead of Bolt Cutters."
+        "Some cellar, gate and Sewer Hatch configurations use padlocks. Check whether the prompt accepts a matching key or cutters.",
+        "Chain locks require cutters rather than a padlock key. The in-game map no longer shows Escape Key icons while you carry the key."
       ],
       "tags": [
         "escape key",
@@ -365,9 +438,14 @@ window.HTGWikiData = {
         "gate-1",
         "gate-2",
         "gate-3",
-        "bolt-cutters"
+        "bolt-cutters",
+        "sewer-escape"
       ],
-      "evidenceStatus": "legacy_guide_review_pending"
+      "evidenceStatus": "gamefiles_130_runtime_unverified",
+      "sourceIds": [
+        "official-130",
+        "gamefiles-130"
+      ]
     },
     {
       "id": "sedan-key",
@@ -376,8 +454,8 @@ window.HTGWikiData = {
       "type": "Escape item",
       "summary": "The Sedan Key is used for the main car escape.",
       "details": [
-        "Used for the main car escape.",
-        "Possible spawn locations include drawers, tops of tables or shelves, the ground, chests, and red toolboxes."
+        "Used for the main civilian car escape. The map shows tagged possible sources rather than guaranteed pickups.",
+        "The dynamic loot table configures 2–3 Sedan Keys; other systems may supply them. Searchable container contents are not verified."
       ],
       "tags": [
         "sedan",
@@ -389,9 +467,13 @@ window.HTGWikiData = {
         "broken-sedan",
         "gasoline",
         "repair-kit",
-        "item-spawns"
+        "item-spawns",
+        "dynamic-loot-guide"
       ],
-      "evidenceStatus": "legacy_guide_review_pending"
+      "evidenceStatus": "gamefiles_130_runtime_unverified",
+      "sourceIds": [
+        "gamefiles-130"
+      ]
     },
     {
       "id": "gasoline",
@@ -400,8 +482,8 @@ window.HTGWikiData = {
       "type": "Escape item",
       "summary": "Gasoline is used for the main car escape.",
       "details": [
-        "Used for the main car escape.",
-        "Gas cans spawn in set places; roughly 3–4 usually appear per match."
+        "Fuel for the civilian sedan escape.",
+        "The dynamic loot table configures 2–3 Gas Cans, not a guaranteed match total. Direct tagged sources are separate from that system."
       ],
       "tags": [
         "gasoline",
@@ -413,9 +495,13 @@ window.HTGWikiData = {
         "broken-sedan",
         "gas-can-spawns",
         "sedan-key",
-        "repair-kit"
+        "repair-kit",
+        "dynamic-loot-guide"
       ],
-      "evidenceStatus": "legacy_guide_review_pending"
+      "evidenceStatus": "gamefiles_130_runtime_unverified",
+      "sourceIds": [
+        "gamefiles-130"
+      ]
     },
     {
       "id": "repair-kit",
@@ -424,9 +510,8 @@ window.HTGWikiData = {
       "type": "Tool",
       "summary": "The Repair Kit is used for the main car escape and other repair interactions.",
       "details": [
-        "A Repair Kit is needed to repair a broken civilian escape sedan.",
-        "Other repair interactions may also use repair resources, but check the in-game prompt.",
-        "Tagged possible Repair Kit spawner locations are visible through an optional map filter. Spawn activity is randomized."
+        "Used to repair the civilian escape sedan. Follow the prompt for other repair interactions.",
+        "The dynamic loot table configures 9–12 Repair Kits, not a guaranteed match total. Tagged candidate sources are available as a separate map layer."
       ],
       "tags": [
         "repair kit",
@@ -438,9 +523,13 @@ window.HTGWikiData = {
       "related": [
         "broken-sedan",
         "sedan-key",
-        "gasoline"
+        "gasoline",
+        "dynamic-loot-guide"
       ],
-      "evidenceStatus": "legacy_guide_review_pending"
+      "evidenceStatus": "gamefiles_130_runtime_unverified",
+      "sourceIds": [
+        "gamefiles-130"
+      ]
     },
     {
       "id": "police-car-keys",
@@ -470,11 +559,9 @@ window.HTGWikiData = {
       "title": "Flare Gun",
       "category": "Items",
       "type": "Utility",
-      "summary": "Firing the Flare Gun into the air grants 1 police tier instantly.",
+      "summary": "A police-related utility item; its precise current Police Presence effect has not been verified.",
       "details": [
-        "Shoot into the air to gain 1 police tier instantly.",
-        "Less useful in the mid-to-late game.",
-        "Police Presence effects were adjusted in an October 2026 balance update. Older fixed-tier claims are not treated as current until verified."
+        "Older guides report an immediate police tier increase, but subsequent balance changes make that fixed value uncertain. Check current prompts."
       ],
       "tags": [
         "flare gun",
@@ -484,7 +571,8 @@ window.HTGWikiData = {
       "related": [
         "police-response"
       ],
-      "evidenceStatus": "balance_recheck_required"
+      "evidenceStatus": "balance_recheck_required",
+      "sourceIds": []
     },
     {
       "id": "health-spray",
@@ -708,7 +796,8 @@ window.HTGWikiData = {
       "summary": "Beer completely gets rid of fear and calms you down.",
       "details": [
         "Completely gets rid of fear.",
-        "Calms you down."
+        "Calms you down.",
+        "As of game patch 1.3.0, Beer as a starting item unlocks at Eric Dunn level 15."
       ],
       "tags": [
         "beer",
@@ -719,7 +808,10 @@ window.HTGWikiData = {
         "joint",
         "soda"
       ],
-      "evidenceStatus": "legacy_guide_review_pending"
+      "evidenceStatus": "patch_1_3_0_legacy_effect_review",
+      "sourceIds": [
+        "official-130"
+      ]
     },
     {
       "id": "soda",
@@ -745,17 +837,18 @@ window.HTGWikiData = {
       "title": "East Haddonfield",
       "category": "Maps",
       "type": "Map",
-      "summary": "The current companion map records 11 possible escape-start sites, plus separately identified departure areas and item sources.",
+      "summary": "22 possible escape-start sites, plus separate departure areas, supplies and optional utility locations.",
       "details": [
         "Storm cellar sites: 6.",
         "Escape gates: 1.",
-        "Possible parked civilian escape sedans: 4.",
-        "Storm-drain escape entrances: 0.",
-        "Vehicle departure trigger areas (not parked cars): 3.",
-        "Tagged possible escape-supply source actors: 54.",
-        "Searchable-object positions with unknown item contents: 107, hidden by default in a separate map layer.",
-        "These positions are based on available FModel exports. Active exits and pickups vary by match, and room-level placement has not been gameplay-verified.",
-        "Realistic maps have no generated grid. Paper maps keep only the grid baked into their artwork."
+        "Possible parked civilian escape sedans: 10.",
+        "Sewer Hatch entrances: 5.",
+        "Vehicle departure records (not parked cars): 3.",
+        "Tagged possible escape-supply sources: 54.",
+        "Searchable-object positions with unknown contents: 107.",
+        "Optional candidate locations: 11 bicycles, 7 station wagons, 12 CB Radios. Enable each layer in map customization.",
+        "The game chooses active locations per match; these are possible positions, not a live map. Room-level placement and live visual alignment have not been confirmed.",
+        "Realistic maps have no generated grid. Paper maps retain the grid already printed on the artwork."
       ],
       "tags": [
         "East Haddonfield",
@@ -766,26 +859,35 @@ window.HTGWikiData = {
         "grid"
       ],
       "related": [
-        "gas-can-spawns"
+        "gas-can-spawns",
+        "sewer-escape",
+        "bicycle-guide",
+        "station-wagon-guide",
+        "cb-radio-guide"
       ],
-      "evidenceStatus": "source_level_counts_not_live_game_certified"
+      "evidenceStatus": "gamefiles_130_source_only_live_unverified",
+      "sourceIds": [
+        "official-130",
+        "gamefiles-130"
+      ]
     },
     {
       "id": "map-haddonfield-heights",
       "title": "Haddonfield Heights",
       "category": "Maps",
       "type": "Map",
-      "summary": "The current companion map records 16 possible escape-start sites, plus separately identified departure areas and item sources.",
+      "summary": "23 possible escape-start sites, plus separate departure areas, supplies and optional utility locations.",
       "details": [
         "Storm cellar sites: 9.",
         "Escape gates: 3.",
-        "Possible parked civilian escape sedans: 4.",
-        "Storm-drain escape entrances: 0.",
-        "Vehicle departure trigger areas (not parked cars): 6.",
-        "Tagged possible escape-supply source actors: 23.",
-        "Searchable-object positions with unknown item contents: 177, hidden by default in a separate map layer.",
-        "These positions are based on available FModel exports. Active exits and pickups vary by match, and room-level placement has not been gameplay-verified.",
-        "Realistic maps have no generated grid. Paper maps keep only the grid baked into their artwork."
+        "Possible parked civilian escape sedans: 9.",
+        "Sewer Hatch entrances: 2.",
+        "Vehicle departure records (not parked cars): 6.",
+        "Tagged possible escape-supply sources: 23.",
+        "Searchable-object positions with unknown contents: 177.",
+        "Optional candidate locations: 14 bicycles, 6 station wagons, 11 CB Radios. Enable each layer in map customization.",
+        "The game chooses active locations per match; these are possible positions, not a live map. Room-level placement and live visual alignment have not been confirmed.",
+        "Realistic maps have no generated grid. Paper maps retain the grid already printed on the artwork."
       ],
       "tags": [
         "Haddonfield Heights",
@@ -796,26 +898,35 @@ window.HTGWikiData = {
         "grid"
       ],
       "related": [
-        "gas-can-spawns"
+        "gas-can-spawns",
+        "sewer-escape",
+        "bicycle-guide",
+        "station-wagon-guide",
+        "cb-radio-guide"
       ],
-      "evidenceStatus": "source_level_counts_not_live_game_certified"
+      "evidenceStatus": "gamefiles_130_source_only_live_unverified",
+      "sourceIds": [
+        "official-130",
+        "gamefiles-130"
+      ]
     },
     {
       "id": "map-haddonfield-town-center",
       "title": "Haddonfield Town Center",
       "category": "Maps",
       "type": "Map",
-      "summary": "The current companion map records 9 possible escape-start sites, plus separately identified departure areas and item sources.",
+      "summary": "18 possible escape-start sites, plus separate departure areas, supplies and optional utility locations.",
       "details": [
         "Storm cellar sites: 3.",
         "Escape gates: 1.",
-        "Possible parked civilian escape sedans: 5.",
-        "Storm-drain escape entrances: 0.",
-        "Vehicle departure trigger areas (not parked cars): 7.",
-        "Tagged possible escape-supply source actors: 8.",
-        "Searchable-object positions with unknown item contents: 95, hidden by default in a separate map layer.",
-        "These positions are based on available FModel exports. Active exits and pickups vary by match, and room-level placement has not been gameplay-verified.",
-        "Realistic maps have no generated grid. Paper maps keep only the grid baked into their artwork."
+        "Possible parked civilian escape sedans: 7.",
+        "Sewer Hatch entrances: 7.",
+        "Vehicle departure records (not parked cars): 8.",
+        "Tagged possible escape-supply sources: 8.",
+        "Searchable-object positions with unknown contents: 95.",
+        "Optional candidate locations: 11 bicycles, 5 station wagons, 12 CB Radios. Enable each layer in map customization.",
+        "The game chooses active locations per match; these are possible positions, not a live map. Room-level placement and live visual alignment have not been confirmed.",
+        "Realistic maps have no generated grid. Paper maps retain the grid already printed on the artwork."
       ],
       "tags": [
         "Haddonfield Town Center",
@@ -826,26 +937,35 @@ window.HTGWikiData = {
         "grid"
       ],
       "related": [
-        "gas-can-spawns"
+        "gas-can-spawns",
+        "sewer-escape",
+        "bicycle-guide",
+        "station-wagon-guide",
+        "cb-radio-guide"
       ],
-      "evidenceStatus": "source_level_counts_not_live_game_certified"
+      "evidenceStatus": "gamefiles_130_source_only_live_unverified",
+      "sourceIds": [
+        "official-130",
+        "gamefiles-130"
+      ]
     },
     {
       "id": "map-orange-grove-estates",
       "title": "Orange Grove Estates",
       "category": "Maps",
       "type": "Map",
-      "summary": "The current companion map records 13 possible escape-start sites, plus separately identified departure areas and item sources.",
+      "summary": "24 possible escape-start sites, plus separate departure areas, supplies and optional utility locations.",
       "details": [
         "Storm cellar sites: 4.",
         "Escape gates: 3.",
-        "Possible parked civilian escape sedans: 6.",
-        "Storm-drain escape entrances: 0.",
-        "Vehicle departure trigger areas (not parked cars): 4.",
-        "Tagged possible escape-supply source actors: 164.",
-        "Searchable-object positions with unknown item contents: 11, hidden by default in a separate map layer.",
-        "These positions are based on available FModel exports. Active exits and pickups vary by match, and room-level placement has not been gameplay-verified.",
-        "Realistic maps have no generated grid. Paper maps keep only the grid baked into their artwork."
+        "Possible parked civilian escape sedans: 11.",
+        "Sewer Hatch entrances: 6.",
+        "Vehicle departure records (not parked cars): 4.",
+        "Tagged possible escape-supply sources: 162.",
+        "Searchable-object positions with unknown contents: 11.",
+        "Optional candidate locations: 11 bicycles, 3 station wagons, 11 CB Radios. Enable each layer in map customization.",
+        "The game chooses active locations per match; these are possible positions, not a live map. Room-level placement and live visual alignment have not been confirmed.",
+        "Realistic maps have no generated grid. Paper maps retain the grid already printed on the artwork."
       ],
       "tags": [
         "Orange Grove Estates",
@@ -856,9 +976,17 @@ window.HTGWikiData = {
         "grid"
       ],
       "related": [
-        "gas-can-spawns"
+        "gas-can-spawns",
+        "sewer-escape",
+        "bicycle-guide",
+        "station-wagon-guide",
+        "cb-radio-guide"
       ],
-      "evidenceStatus": "source_level_counts_not_live_game_certified"
+      "evidenceStatus": "gamefiles_130_source_only_live_unverified",
+      "sourceIds": [
+        "official-130",
+        "gamefiles-130"
+      ]
     },
     {
       "id": "police-wagon",
@@ -869,7 +997,8 @@ window.HTGWikiData = {
       "details": [
         "Follow the match’s police-response mechanics to use a police wagon when it becomes available.",
         "Police wagons are not marked as fixed starting locations in the companion maps.",
-        "Exact wagon requirements vary with gameplay and are not presented as a conventional item checklist."
+        "Exact wagon requirements vary with gameplay and are not presented as a conventional item checklist.",
+        "The optional ordinary Station Wagon layer is separate from police-response vehicles and does not identify police vehicle or key spawns."
       ],
       "tags": [
         "police",
@@ -879,21 +1008,23 @@ window.HTGWikiData = {
       ],
       "related": [
         "police-response",
-        "police-car"
+        "police-car",
+        "station-wagon-guide"
       ],
-      "evidenceStatus": "legacy_guide_review_pending"
+      "evidenceStatus": "legacy_guide_review_pending",
+      "sourceIds": [
+        "gamefiles-130"
+      ]
     },
     {
       "id": "tower-farm-sewer",
       "title": "Tower Farm Sewer / Storm Drain Escape",
       "category": "Escapes",
       "type": "New escape route",
-      "summary": "Tower Farm has possible storm-drain escape locations; the exact required items remain unverified.",
+      "summary": "Tower Farm retains nine possible Sewer Hatch entrances; the same escape type now appears on the other four maps.",
       "details": [
-        "The October 27 Tower Farm update introduced a sewer escape route.",
-        "The game level exports contain nine placed storm-drain escape actors, which the companion map shows as possible locations.",
-        "The item requirements are not specified in the supplied level actor exports and are not yet verified by an authoritative gameplay source.",
-        "Do not assume the cellar escape requirements also apply to the sewer."
+        "Tower Farm introduced the sewer route in the October 27 update. Nine candidate positions remain in the updated map data.",
+        "See the general Sewer Hatch guide for the current default obstacle types and use the in-game prompts."
       ],
       "tags": [
         "tower farm",
@@ -903,31 +1034,41 @@ window.HTGWikiData = {
         "escape"
       ],
       "related": [
-        "item-spawns"
+        "item-spawns",
+        "sewer-escape",
+        "map-tower-farm"
       ],
-      "evidenceStatus": "legacy_guide_review_pending"
+      "evidenceStatus": "gamefiles_130_runtime_unverified",
+      "sourceIds": [
+        "official-130",
+        "gamefiles-130"
+      ]
     },
     {
       "id": "map-tower-farm",
       "title": "Tower Farm",
       "category": "Maps",
       "type": "Map guide",
-      "summary": "The current companion map records 22 possible escape-start sites, plus separately identified departure areas and item sources.",
+      "summary": "28 possible escape-start sites, plus separate departure areas, supplies and optional utility locations.",
       "details": [
         "Storm cellar sites: 7.",
         "Escape gates: 0.",
-        "Possible parked civilian escape sedans: 6.",
-        "Storm-drain escape entrances: 9.",
-        "Vehicle departure trigger areas (not parked cars): 3.",
-        "Tagged possible escape-supply source actors: 104.",
-        "Searchable-object positions with unknown item contents: 131, hidden by default in a separate map layer.",
-        "These positions are based on available FModel exports. Active exits and pickups vary by match, and room-level placement has not been gameplay-verified.",
-        "Realistic maps have no generated grid. Paper maps keep only the grid baked into their artwork."
+        "Possible parked civilian escape sedans: 12.",
+        "Sewer Hatch entrances: 9.",
+        "Vehicle departure records (not parked cars): 3.",
+        "Tagged possible escape-supply sources: 104.",
+        "Searchable-object positions with unknown contents: 131.",
+        "Optional candidate locations: 11 bicycles, 7 station wagons, 14 CB Radios. Enable each layer in map customization.",
+        "The game chooses active locations per match; these are possible positions, not a live map. Room-level placement and live visual alignment have not been confirmed.",
+        "Realistic maps have no generated grid. Paper maps retain the grid already printed on the artwork."
       ],
       "related": [
         "sewer-escape",
         "map-possible-locations",
-        "scythe-weapon"
+        "scythe-weapon",
+        "bicycle-guide",
+        "station-wagon-guide",
+        "cb-radio-guide"
       ],
       "tags": [
         "tower farm",
@@ -939,9 +1080,11 @@ window.HTGWikiData = {
       "sourceIds": [
         "official-120",
         "official-farm",
-        "gamefiles"
+        "gamefiles",
+        "official-130",
+        "gamefiles-130"
       ],
-      "evidenceStatus": "source_level_counts_not_live_game_certified"
+      "evidenceStatus": "gamefiles_130_source_only_live_unverified"
     },
     {
       "id": "map-possible-locations",
@@ -952,12 +1095,17 @@ window.HTGWikiData = {
       "details": [
         "The companion app is a planning map. It shows source-backed possible escape sites regardless of which escapes the game activates in one match. It does not connect to the live match or predict current availability.",
         "Civilian escape-sedan markers refer to candidate vehicle starting positions. Separate vehicle escape trigger volumes in the level files are not automatically additional cars.",
-        "Players can toggle each escape type and optional supply layers without changing the underlying source records."
+        "Players can toggle each escape type and optional supply layers without changing the underlying source records.",
+        "Patch 1.3.0 adds hatch candidates on four maps without expanding the escape spawn pool. Bicycles, ordinary station wagons and CB Radios are optional utility layers, not additional escape types.",
+        "The companion shows 139 escape/departure records: 29 cellars, 8 gates, 29 hatches, 49 sedans and 24 departure records."
       ],
       "related": [
         "map-tower-farm",
         "sewer-escape",
-        "items-possible-spawns"
+        "items-possible-spawns",
+        "bicycle-guide",
+        "station-wagon-guide",
+        "cb-radio-guide"
       ],
       "tags": [
         "maps",
@@ -969,9 +1117,11 @@ window.HTGWikiData = {
       "sourceIds": [
         "gamefiles",
         "map-design-cp08",
-        "official-multiplayer"
+        "official-multiplayer",
+        "official-130",
+        "gamefiles-130"
       ],
-      "evidenceStatus": "verified_for_draft"
+      "evidenceStatus": "gamefiles_130_runtime_unverified"
     },
     {
       "id": "map-paper-vs-realistic",
@@ -1006,14 +1156,15 @@ window.HTGWikiData = {
       "type": "Loot guide",
       "summary": "A marked item location means an item may appear there, never that it is guaranteed.",
       "details": [
-        "The supplied level files contain weighted candidate item lists for individual item-spawner actors. A single spawner may allow several different items, so the map should use one physical marker with a list of candidate contents.",
-        "Other loot can come from searchable containers, interactions and systems that are not fully described by those weighted actor records. The app must not claim its displayed item candidates are an exhaustive list of every way to find a supply.",
-        "Possible escape-item markers are optional and hidden by default. Players can filter by Sedan Key, Gas Can, Repair Kit, Cellar Key and Bolt Cutters. The drop percentages are not established."
+        "Individual direct spawners have weighted candidate item lists. A physical marker may list more than one possible item.",
+        "Other sources include searchable containers, interactions and dynamic loot. Contents and final odds are not fully verified.",
+        "Enable the escape supply layer and filter by item or escape purpose, including Sewer Hatch. The 351 tagged sources are distinct from 521 searchable-object positions."
       ],
       "related": [
         "item-spawns",
         "items-indoors-outdoors",
-        "map-possible-locations"
+        "map-possible-locations",
+        "dynamic-loot-guide"
       ],
       "tags": [
         "loot",
@@ -1025,9 +1176,10 @@ window.HTGWikiData = {
       "sourceIds": [
         "gamefiles",
         "official-110",
-        "official-multiplayer"
+        "official-multiplayer",
+        "gamefiles-130"
       ],
-      "evidenceStatus": "verified_for_draft"
+      "evidenceStatus": "gamefiles_130_runtime_unverified"
     },
     {
       "id": "items-indoors-outdoors",
@@ -1038,7 +1190,8 @@ window.HTGWikiData = {
       "details": [
         "A two-dimensional overhead map may make a point appear to lie over a building or on open ground. That does not prove which floor or searchable object contains it.",
         "Our room outlines and available collision exports are incomplete, and several checks disagree with the artwork. The app should keep those candidates labeled Unverified rather than falsely sorting them into an Indoor or Outdoor filter.",
-        "Ordinary item-spawner actors and searchable-container components are different source systems. That distinction alone does not prove whether an item is loose or inside a drawer."
+        "Ordinary item-spawner actors and searchable-container components are different source systems. That distinction alone does not prove whether an item is loose or inside a drawer.",
+        "Patch 1.3.0 coordinate corrections do not establish floor or indoor/outdoor classifications."
       ],
       "related": [
         "items-possible-spawns"
@@ -1050,9 +1203,10 @@ window.HTGWikiData = {
         "unverified"
       ],
       "sourceIds": [
-        "gamefiles"
+        "gamefiles",
+        "gamefiles-130"
       ],
-      "evidenceStatus": "research_limit_explicit"
+      "evidenceStatus": "gamefiles_130_runtime_unverified"
     },
     {
       "id": "map-reference-discovery",
@@ -1063,12 +1217,14 @@ window.HTGWikiData = {
       "details": [
         "Since Patch 1.2.0, Civilian map discoveries unfold as players approach Residents and interact with them. Convincing Residents expands discovery range and contributes toward revealing Special Targets.",
         "Michael reveals target areas gradually through Bloodthirst progression. The update defines distinct revelation milestones rather than showing all Resident and Special Target areas immediately.",
-        "This guide describes the in-game map behavior. Companion app escape markers are separate, static reference locations and do not reveal the live positions of Residents."
+        "This guide describes the in-game map behavior. Companion app escape markers are separate, static reference locations and do not reveal the live positions of Residents.",
+        "The November update increases Resident and Special Target spawn variation. The companion does not assign characters to individual AI start positions; current match discoveries remain the authoritative guide."
       ],
       "related": [
         "resident-interactions",
         "michael-bloodthirst",
-        "map-possible-locations"
+        "map-possible-locations",
+        "resident-types-guide"
       ],
       "tags": [
         "resident",
@@ -1077,37 +1233,47 @@ window.HTGWikiData = {
         "patch 1.2.0"
       ],
       "sourceIds": [
-        "official-120"
+        "official-120",
+        "official-130",
+        "gamefiles-130"
       ],
-      "evidenceStatus": "verified_for_draft"
+      "evidenceStatus": "patch_1_3_0_source_supported"
     },
     {
       "id": "sewer-escape",
-      "title": "Sewer Escape / Storm Drain",
+      "title": "Sewer Hatch / Storm Drain Escape",
       "category": "Escapes",
       "type": "Tower Farm escape",
-      "summary": "Tower Farm includes a new sewer escape; required tools or items are not yet verified.",
+      "summary": "Sewer Hatches are possible on all five maps. Inspect the active hatch for its obstacles.",
       "details": [
-        "The official October 27 update confirms a new sewer escape in Tower Farm. The supplied level exports include nine storm-drain escape actor placements and their interaction components.",
-        "The available actor instances do not state a required key, fuse, cutter or repair item. A property with a cellar-related name is not enough to infer shared escape requirements.",
-        "Use the actual interaction prompt and inspect obstacles during a match. The companion guide should display Requirements unverified until a reliable gameplay or blueprint source establishes the recipe."
+        "Introduced at Tower Farm and extended to the four original maps in game patch 1.3.0. The companion records 29 candidate hatch positions.",
+        "The default blueprint has overgrowth, a chain or padlock choice, and boards. Clear foliage and boards using the prompted interactions. Chains require Bolt Cutters; a padlock may accept an Escape Key or Bolt Cutters.",
+        "Inspect the active exit: the exact runtime lock selection and order are not independently verified. The update did not increase the overall escape spawn pool."
       ],
       "related": [
         "map-tower-farm",
-        "map-possible-locations"
+        "map-possible-locations",
+        "bolt-cutters",
+        "escape-key",
+        "tower-farm-sewer"
       ],
       "tags": [
         "sewer",
         "storm drain",
         "tower farm",
-        "escape"
+        "escape",
+        "hatch",
+        "sewer hatch",
+        "drain"
       ],
       "sourceIds": [
         "official-120",
         "gamefiles",
-        "escape-guides-cp09"
+        "escape-guides-cp09",
+        "official-130",
+        "gamefiles-130"
       ],
-      "evidenceStatus": "mechanic_requirements_unverified"
+      "evidenceStatus": "gamefiles_130_runtime_unverified"
     },
     {
       "id": "police-wagon-guide",
@@ -1117,12 +1283,14 @@ window.HTGWikiData = {
       "summary": "The police wagon is a responding escape option, not a vehicle initially placed on the reference map.",
       "details": [
         "Police-response gameplay unfolds after contact with authorities and subsequent events in the match. The police wagon may become available during that progression, rather than existing as a fixed civilian escape sedan at match start.",
-        "The Wiki may explain this method and its in-game interaction, but the map will not place Police Wagon spawn pins. We also avoid claiming fixed arrival times or an unsupported item requirement."
+        "The Wiki may explain this method and its in-game interaction, but the map will not place Police Wagon spawn pins. We also avoid claiming fixed arrival times or an unsupported item requirement.",
+        "The optional ordinary Station Wagon layer is separate from police-response vehicles and does not identify police vehicle or key spawns."
       ],
       "related": [
         "police-response",
         "police-car",
-        "police-key-specificity"
+        "police-key-specificity",
+        "station-wagon-guide"
       ],
       "tags": [
         "police",
@@ -1133,7 +1301,8 @@ window.HTGWikiData = {
       "sourceIds": [
         "legacy-app",
         "escape-guides-cp09",
-        "official-multiplayer"
+        "official-multiplayer",
+        "gamefiles-130"
       ],
       "evidenceStatus": "written_guide_only"
     },
@@ -1146,12 +1315,14 @@ window.HTGWikiData = {
       "details": [
         "When a police car becomes available during a match, identify the matching vehicle-specific key. Finding a different police-car key does not make it valid for every police car.",
         "Civilian Sedan Keys are separate items used for repairable civilian escape sedans. Police cars and their keys do not appear as starting-map pins in the companion app.",
-        "This matching rule is user-confirmed gameplay knowledge; a future direct gameplay or blueprint test can establish the exact vehicle and key pairing labels."
+        "This matching rule is user-confirmed gameplay knowledge; a future direct gameplay or blueprint test can establish the exact vehicle and key pairing labels.",
+        "The optional ordinary Station Wagon layer is separate from police-response vehicles and does not identify police vehicle or key spawns."
       ],
       "related": [
         "police-car",
         "police-car-keys",
-        "broken-sedan"
+        "broken-sedan",
+        "station-wagon-guide"
       ],
       "tags": [
         "police",
@@ -1161,7 +1332,8 @@ window.HTGWikiData = {
       ],
       "sourceIds": [
         "user-rule",
-        "escape-guides-cp09"
+        "escape-guides-cp09",
+        "gamefiles-130"
       ],
       "evidenceStatus": "user_confirmed_gameplay"
     },
@@ -1173,7 +1345,8 @@ window.HTGWikiData = {
       "summary": "Working on an escape can expose your position through noise.",
       "details": [
         "The multiplayer overview warns that beginning escape sequences creates substantial noise. The October 27 patch also added noise pings from escape interactions.",
-        "Treat escape preparation as a risk: check your surroundings and expect Michael to react to audible activity. The companion app shows possible sites, not whether an attempt is currently quiet or safe."
+        "Treat escape preparation as a risk: check your surroundings and expect Michael to react to audible activity. The companion app shows possible sites, not whether an attempt is currently quiet or safe.",
+        "The November patch increases noise ping intensity for cutter use and unsuccessful lock-opening attempts."
       ],
       "related": [
         "map-possible-locations",
@@ -1187,9 +1360,10 @@ window.HTGWikiData = {
       ],
       "sourceIds": [
         "official-120",
-        "official-multiplayer"
+        "official-multiplayer",
+        "official-130"
       ],
-      "evidenceStatus": "verified_for_draft"
+      "evidenceStatus": "patch_1_3_0_source_supported"
     },
     {
       "id": "multiplayer-roles",
@@ -1200,12 +1374,15 @@ window.HTGWikiData = {
       "details": [
         "Civilians search for supplies, contact and persuade Residents, and try to leave Haddonfield through whichever escape routes are available. They can assist one another while adapting to randomized objectives.",
         "Michael stalks, tracks and attacks residents and player Civilians. The killer also has Special Targets that offer added rewards when eliminated before a deadline.",
-        "After dying, a Civilian may still support teammates through spectator systems and, under the game's rules, can return in a police-related role or as Dr. Loomis."
+        "After dying, a Civilian may still support teammates through spectator systems and, under the game's rules, can return in a police-related role or as Dr. Loomis.",
+        "The November update adjusts victory score bands and Resident escape credit. See the scoring and Resident interaction guides."
       ],
       "related": [
         "resident-interactions",
         "michael-killer-sense",
-        "map-possible-locations"
+        "map-possible-locations",
+        "victory-scoring",
+        "resident-types-guide"
       ],
       "tags": [
         "civilian",
@@ -1214,9 +1391,10 @@ window.HTGWikiData = {
         "basics"
       ],
       "sourceIds": [
-        "official-multiplayer"
+        "official-multiplayer",
+        "official-130"
       ],
-      "evidenceStatus": "verified_for_draft"
+      "evidenceStatus": "patch_1_3_0_source_supported"
     },
     {
       "id": "resident-interactions",
@@ -1227,11 +1405,14 @@ window.HTGWikiData = {
       "details": [
         "Civilians can find and convince Residents to take the threat seriously. Successful conversations can enable more police calls, hiding commands or escorts, depending on the available interactions.",
         "Patch 1.2.0 increased the chance that Residents and Special Targets provide escape item or location information after successful conversations.",
-        "A resident telling you about an item is not equivalent to a fixed starting-map item spawn. Use the in-game discovery to supplement, not replace, companion map candidate markers."
+        "A resident telling you about an item is not equivalent to a fixed starting-map item spawn. Use the in-game discovery to supplement, not replace, companion map candidate markers.",
+        "The command wheel cannot command a Resident already following someone else. Prior interaction can award credit when a Resident or Special Target escapes; opening an exit they later use can award an escape assist.",
+        "Knocking on a locked door may prompt a nearby Resident to open it. Followers have improved AI in this patch."
       ],
       "related": [
         "map-reference-discovery",
-        "multiplayer-roles"
+        "multiplayer-roles",
+        "resident-types-guide"
       ],
       "tags": [
         "residents",
@@ -1241,9 +1422,10 @@ window.HTGWikiData = {
       ],
       "sourceIds": [
         "official-multiplayer",
-        "official-120"
+        "official-120",
+        "official-130"
       ],
-      "evidenceStatus": "verified_for_draft"
+      "evidenceStatus": "patch_1_3_0_source_supported"
     },
     {
       "id": "michael-killer-sense",
@@ -1253,7 +1435,8 @@ window.HTGWikiData = {
       "summary": "Killer Sense helps Michael locate and focus on victims.",
       "details": [
         "Michael starts with Killer Sense and Shape Jump as core traits. Killer Sense provides a first-person stalking perspective that strengthens awareness of nearby prey.",
-        "Focusing on victims builds Stalk levels, which can improve tracking and enable further execution options. This is a general gameplay overview rather than a numerical ability reference."
+        "Focusing on victims builds Stalk levels, which can improve tracking and enable further execution options. This is a general gameplay overview rather than a numerical ability reference.",
+        "Stalking is faster at Bloodthirst tiers 0–2. Breaking free of a Grab is harder at Stalk levels 1–2. Michael also has greater escape discovery distance."
       ],
       "related": [
         "michael-shape-jump",
@@ -1266,9 +1449,10 @@ window.HTGWikiData = {
       ],
       "sourceIds": [
         "official-multiplayer",
-        "official-progression"
+        "official-progression",
+        "official-130"
       ],
-      "evidenceStatus": "verified_for_draft"
+      "evidenceStatus": "patch_1_3_0_source_supported"
     },
     {
       "id": "michael-shape-jump",
@@ -1279,11 +1463,13 @@ window.HTGWikiData = {
       "details": [
         "Shape Jump lets Michael move swiftly through the environment and access Shape Dash. It is tied to cover, darkness and the target's line of sight.",
         "The official multiplayer overview states that Michael can enter or leave Shape Jump only under darkness or when he is outside a Resident's line of sight. Power and lighting changes can therefore influence pursuit routes.",
-        "Movement and visibility values have been tuned in patches; do not assume old numeric values remain current."
+        "Movement and visibility values have been tuned in patches; do not assume old numeric values remain current.",
+        "Leaving Shape Jump via Reality Tear now uses a quicker exit animation rather than staggering Michael."
       ],
       "related": [
         "michael-killer-sense",
-        "michael-blackout"
+        "michael-blackout",
+        "ability-reality-tear"
       ],
       "tags": [
         "shape jump",
@@ -1293,9 +1479,10 @@ window.HTGWikiData = {
       ],
       "sourceIds": [
         "official-multiplayer",
-        "official-110"
+        "official-110",
+        "official-130"
       ],
-      "evidenceStatus": "verified_for_draft"
+      "evidenceStatus": "patch_1_3_0_source_supported"
     },
     {
       "id": "michael-blackout",
@@ -1305,7 +1492,8 @@ window.HTGWikiData = {
       "summary": "Blackout can interfere with escape routes and nearby doors.",
       "details": [
         "Blackout is one of Michael's selectable abilities. Patch 1.2.0 specifies that Blackout closes open Escapes in its radius and also locks or closes nearby doors.",
-        "Civilian players should not assume a previously opened exit will stay open through Michael's ability use. This page describes the patch behavior without guessing exact radius or duration."
+        "Civilian players should not assume a previously opened exit will stay open through Michael's ability use. This page describes the patch behavior without guessing exact radius or duration.",
+        "Patch 1.3.0 fixes Civilians becoming stuck inside Storm Cellars during Blackout and a cellar door closing issue when Blackout interrupts opening."
       ],
       "related": [
         "michael-shape-jump",
@@ -1319,7 +1507,8 @@ window.HTGWikiData = {
       ],
       "sourceIds": [
         "official-progression",
-        "official-120"
+        "official-120",
+        "official-130"
       ],
       "evidenceStatus": "verified_for_draft"
     },
@@ -1332,11 +1521,13 @@ window.HTGWikiData = {
       "details": [
         "The October 27 update ties Michael's map information to Bloodthirst. At tier zero no target areas are revealed; later tiers progressively uncover Resident and Special Target areas.",
         "At the highest listed tier, the remaining Resident and Special Target areas appear, with beams for Special Targets. This is the in-game map system and should not be confused with the companion map's static possible escape locations.",
-        "The exact damage and resistance effects of Bloodthirst can change by patch. This page focuses only on the developer-confirmed discovery effect."
+        "The exact damage and resistance effects of Bloodthirst can change by patch. This page focuses only on the developer-confirmed discovery effect.",
+        "Stalk speed increased at Bloodthirst tiers 0–2; Reality Tear cooldown scaling was fixed."
       ],
       "related": [
         "map-reference-discovery",
-        "michael-killer-sense"
+        "michael-killer-sense",
+        "ability-reality-tear"
       ],
       "tags": [
         "bloodthirst",
@@ -1345,9 +1536,10 @@ window.HTGWikiData = {
         "target"
       ],
       "sourceIds": [
-        "official-120"
+        "official-120",
+        "official-130"
       ],
-      "evidenceStatus": "verified_for_draft"
+      "evidenceStatus": "patch_1_3_0_source_supported"
     },
     {
       "id": "civilian-attributes",
@@ -1386,11 +1578,13 @@ window.HTGWikiData = {
       "details": [
         "Eugene is a tabletop role-playing enthusiast and one of the two Civilian characters introduced in the October 27 update.",
         "His unique trait, Lurker, improves stamina regeneration and helps Stalk wear off faster while he remains hidden in stealth bushes.",
-        "The developer lists Eugene as part of Civilian Pack 1. Availability may depend on owning that character pack."
+        "The developer lists Eugene as part of Civilian Pack 1. Availability may depend on owning that character pack.",
+        "The Wizardry Progressive Challenge now requires 10 rather than 80, according to patch 1.3.0."
       ],
       "related": [
         "civilian-attributes",
-        "michelle-blanton"
+        "michelle-blanton",
+        "progressive-challenge-guide"
       ],
       "tags": [
         "eugene",
@@ -1400,9 +1594,10 @@ window.HTGWikiData = {
       ],
       "sourceIds": [
         "official-120",
-        "official-civilians"
+        "official-civilians",
+        "official-130"
       ],
-      "evidenceStatus": "verified_for_draft"
+      "evidenceStatus": "patch_1_3_0_source_supported"
     },
     {
       "id": "michelle-blanton",
@@ -1494,11 +1689,15 @@ window.HTGWikiData = {
       "details": [
         "Matches award Perk Points, which can be spent on randomized Perk Card rolls. Greater spending can improve the odds of a higher-rarity card, while cards may also receive temporary level upgrades.",
         "Players organize their acquired cards into decks equipped on Civilian loadouts. Details such as exact card percentages are patch-sensitive and should be reviewed against current developer changes.",
-        "The October 6 update also limited each deck to two copies of the same perk card."
+        "The October 6 update also limited each deck to two copies of the same perk card.",
+        "Loadout and Perk Deck names can now be customized. Matchmaking lobbies allow loadout switching; Private Match lobbies do not yet support it.",
+        "The new Legendary Fated Find card grants a random item relevant to an escape objective. Knockout, Deaden, Elusory, Fade to Black and Ghost received fixes."
       ],
       "related": [
         "civilian-attributes",
-        "progression-tracks"
+        "progression-tracks",
+        "fated-find",
+        "matchmaking-loadouts"
       ],
       "tags": [
         "perk",
@@ -1508,9 +1707,10 @@ window.HTGWikiData = {
       ],
       "sourceIds": [
         "official-progression",
-        "official-110"
+        "official-110",
+        "official-130"
       ],
-      "evidenceStatus": "verified_for_draft"
+      "evidenceStatus": "patch_1_3_0_source_supported"
     },
     {
       "id": "progression-tracks",
@@ -1521,12 +1721,14 @@ window.HTGWikiData = {
       "details": [
         "The game tracks XP across four kinds of progress: overall Profile level, Michael's Killer level, individual Civilian character levels and Michael's weapon-specific levels.",
         "Progress can unlock cosmetics, starting items, abilities, challenge tiers and executions. Prestige is available after reaching maximum levels in the relevant progression tracks.",
-        "For exact Prestige objectives and tier requirements, follow the Challenges section, which should keep sourced targets and unresolved values clearly separate."
+        "For exact Prestige objectives and tier requirements, follow the Challenges section, which should keep sourced targets and unresolved values clearly separate.",
+        "Prestige Challenges now last 48 hours and may be canceled or rerolled without a Perk Point refund."
       ],
       "related": [
         "perk-decks",
         "progressive-challenge-guide",
-        "story-challenges-guide"
+        "story-challenges-guide",
+        "prestige-challenge-guide"
       ],
       "tags": [
         "profile",
@@ -1536,9 +1738,10 @@ window.HTGWikiData = {
         "prestige"
       ],
       "sourceIds": [
-        "official-progression"
+        "official-progression",
+        "official-130"
       ],
-      "evidenceStatus": "verified_for_draft"
+      "evidenceStatus": "patch_1_3_0_source_supported"
     },
     {
       "id": "story-challenges-guide",
@@ -1574,14 +1777,18 @@ window.HTGWikiData = {
       "type": "Challenge category",
       "summary": "Progressive objectives are sequential and linked to characters, Michael variants or weapons.",
       "details": [
-        "Progressive Challenges advance through ordered objectives. They are associated with particular Civilian characters, Michael Myers variants, or weapons.",
-        "The companion Challenge tracker is planned to preserve objective order, targets and rewards, with current developer patch notes overriding older third-party descriptions when the sources disagree.",
-        "For the Scythe starting weapon, the developer confirms a Progressive Challenge unlock route, though that does not by itself confirm every Scythe challenge requirement."
+        "Progressive Challenges advance in sequence and are associated with a particular character, Michael variant or weapon.",
+        "The Eugene Wizardry target was reduced from 80 to 10 in patch 1.3.0. Splintering Strike (Wood Axe) was adjusted to be more consistent. Shadow Strike now correctly contributes to applicable bicycle dismount challenges.",
+        "Bloodthirsty Execution challenges now receive credit if the intended execution is replaced because there is not enough space.",
+        "The Scythe has a developer-confirmed Progressive Challenge unlock route; the full objective sequence is not independently verified."
       ],
       "related": [
         "scythe-weapon",
         "story-challenges-guide",
-        "progression-tracks"
+        "progression-tracks",
+        "eugene-kelly",
+        "weapon-wood-axe",
+        "ability-shadow-strike"
       ],
       "tags": [
         "progressive",
@@ -1591,9 +1798,10 @@ window.HTGWikiData = {
       ],
       "sourceIds": [
         "official-progression",
-        "official-120"
+        "official-120",
+        "official-130"
       ],
-      "evidenceStatus": "guide_verified_objectives_in_separate_research"
+      "evidenceStatus": "patch_1_3_0_source_supported"
     },
     {
       "id": "passive-challenge-guide",
@@ -1626,11 +1834,10 @@ window.HTGWikiData = {
       "title": "Prestige Challenge Research Status",
       "category": "Challenges",
       "type": "Challenge category",
-      "summary": "Prestige goals exist, but not every precise later-tier objective has been source-verified.",
+      "summary": "Prestige Challenges have a 48-hour timer and can be canceled or rerolled without a Perk Point refund.",
       "details": [
-        "Prestige progression is tied to levels and rewards. The companion's current research contains many identified tier records, but not every tier or value is independently confirmed.",
-        "Unresolved Prestige rows should remain visibly incomplete rather than being invented or silently copied between tiers.",
-        "The Wiki should explain the feature; the dedicated Challenges section should handle verified target counts, rewards and manual completion."
+        "The November patch extends the previous 24-hour limit to 48 hours.",
+        "Specific tier objectives and rewards remain partly unverified; consult the in-game challenge screen for current targets."
       ],
       "related": [
         "progression-tracks",
@@ -1643,9 +1850,10 @@ window.HTGWikiData = {
         "verification"
       ],
       "sourceIds": [
-        "official-progression"
+        "official-progression",
+        "official-130"
       ],
-      "evidenceStatus": "known_incomplete_data"
+      "evidenceStatus": "patch_1_3_0_source_supported"
     },
     {
       "id": "civilian-roster-2026",
@@ -1687,10 +1895,12 @@ window.HTGWikiData = {
         "Community-reported stats (out of 10): Capability 6, Athleticism 3, Personality 6, Resourcefulness 8.",
         "Reported signature traits: Hunter’s Sense, Fast Fingers, Brimstone Fuse.",
         "Consider him for supply searches and awareness rather than relying only on sprint speed.",
-        "Availability: available initially, community-reported. Confirm the current character-select screen before publishing this as an unlock requirement."
+        "Availability: available initially, community-reported. Confirm the current character-select screen before publishing this as an unlock requirement.",
+        "Beer starting-item unlock: Eric Dunn level 15 as of patch 1.3.0."
       ],
       "related": [
-        "civilian-roster-2026"
+        "civilian-roster-2026",
+        "beer"
       ],
       "tags": [
         "civilians",
@@ -1699,7 +1909,8 @@ window.HTGWikiData = {
       "sourceIds": [
         "official-progression",
         "community-roster",
-        "secondary-character"
+        "secondary-character",
+        "official-130"
       ],
       "evidenceStatus": "community_trait_and_stats_unconfirmed_postpatch",
       "reportedStats": {
@@ -1755,10 +1966,12 @@ window.HTGWikiData = {
         "Community-reported stats (out of 10): Capability 4, Athleticism 6, Personality 10, Resourcefulness 5.",
         "Reported signature traits: Hi-Fi, Survival Skills, Guardian Shadow.",
         "She is a natural candidate for Resident conversations, with a community-reported maximum Personality score.",
-        "Availability: available initially, community-reported. Confirm the current character-select screen before publishing this as an unlock requirement."
+        "Availability: available initially, community-reported. Confirm the current character-select screen before publishing this as an unlock requirement.",
+        "Resident and Special Target escape credit after prior interaction can help with Entourage progression."
       ],
       "related": [
-        "civilian-roster-2026"
+        "civilian-roster-2026",
+        "resident-interactions"
       ],
       "tags": [
         "civilians",
@@ -1767,7 +1980,8 @@ window.HTGWikiData = {
       "sourceIds": [
         "official-heroes",
         "community-roster",
-        "secondary-character"
+        "secondary-character",
+        "official-130"
       ],
       "evidenceStatus": "community_trait_and_stats_unconfirmed_postpatch",
       "reportedStats": {
@@ -2170,7 +2384,8 @@ window.HTGWikiData = {
         "A heavy axe whose combo speed and attack damage were reduced by the September 22 patch.",
         "Old damage charts and fast-combo recommendations are outdated; do not list pre-patch damage numbers as current.",
         "This page covers Michael’s selectable starting weapon, not a promise that the item spawns at particular map coordinates.",
-        "Weapon-specific performance and unlock details must be checked against the current game rather than copied from launch-era guides."
+        "Weapon-specific performance and unlock details must be checked against the current game rather than copied from launch-era guides.",
+        "Splintering Strike Progressive Challenge was adjusted in patch 1.3.0."
       ],
       "related": [
         "michael-weapons-overview"
@@ -2182,7 +2397,8 @@ window.HTGWikiData = {
       "sourceIds": [
         "secondary-weapons",
         "official-progression",
-        "official-patch103"
+        "official-patch103",
+        "official-130"
       ],
       "evidenceStatus": "developer_classification_and_or_community_details"
     },
@@ -2247,7 +2463,8 @@ window.HTGWikiData = {
         "IllFonic confirms that Killer Sense and Shape Jump are Michael’s two fixed traits and that his loadout also offers three ability choices. Developer examples include Reality Tear, Blackout, and Detection Pulse.",
         "Community sources name six selectable abilities: Detection Pulse, Reality Tear, Blackout, Evil Presence, Shape Mines, and Shadow Strike. Exact unlock levels and cooldown values are not consistently documented.",
         "The abilities can support different approaches such as locating people, changing movement, controlling power, or creating pressure. Avoid presenting any subjective ranking as developer fact.",
-        "The September balance changes improved some post-downed protections; the October update changed how Resident and Special Target areas are revealed with Bloodthirst."
+        "The September balance changes improved some post-downed protections; the October update changed how Resident and Special Target areas are revealed with Bloodthirst.",
+        "Reality Tear exit behavior and cooldown scaling were adjusted, and escape discovery distance increased in the November patch."
       ],
       "related": [
         "michael-killer-sense",
@@ -2264,9 +2481,10 @@ window.HTGWikiData = {
         "official-multiplayer",
         "official-patch103",
         "official-patch120",
-        "secondary-weapons"
+        "secondary-weapons",
+        "official-130"
       ],
-      "evidenceStatus": "official_core_and_community_full_list"
+      "evidenceStatus": "patch_1_3_0_community_details_unverified"
     },
     {
       "id": "ability-detection-pulse",
@@ -2302,7 +2520,8 @@ window.HTGWikiData = {
       "details": [
         "Lets Michael enter or leave Shape Jump under normally restricted conditions according to community descriptions.",
         "Normal Shape Jump requires darkness or lack of a Resident’s line of sight; this special ability is described as overriding those limits. Do not promise unlimited uses or a fixed cooldown.",
-        "This is a selectable Michael ability; Killer Sense and Shape Jump remain separate built-in traits."
+        "This is a selectable Michael ability; Killer Sense and Shape Jump remain separate built-in traits.",
+        "Patch 1.3.0 removes the stagger on a Reality Tear exit from Shape Jump, replacing it with a quicker animation. Cooldown scaling across Bloodthirst tiers was corrected."
       ],
       "related": [
         "michael-abilities-overview"
@@ -2314,9 +2533,10 @@ window.HTGWikiData = {
       "sourceIds": [
         "official-progression",
         "official-multiplayer",
-        "secondary-weapons"
+        "secondary-weapons",
+        "official-130"
       ],
-      "evidenceStatus": "mixed_developer_and_community"
+      "evidenceStatus": "patch_1_3_0_community_details_unverified"
     },
     {
       "id": "ability-blackout",
@@ -2327,7 +2547,8 @@ window.HTGWikiData = {
       "details": [
         "Temporarily disrupts nearby lighting or powered systems to give Michael more opportunities to move in darkness.",
         "The core darkness/Shape Jump interaction is developer-confirmed; exact Blackout radius, duration and affected vehicle conditions require in-game validation.",
-        "This is a selectable Michael ability; Killer Sense and Shape Jump remain separate built-in traits."
+        "This is a selectable Michael ability; Killer Sense and Shape Jump remain separate built-in traits.",
+        "Patch 1.3.0 fixes Civilians becoming stuck inside Storm Cellars during Blackout and a cellar door closing issue when Blackout interrupts opening."
       ],
       "related": [
         "michael-abilities-overview"
@@ -2339,7 +2560,8 @@ window.HTGWikiData = {
       "sourceIds": [
         "official-progression",
         "official-multiplayer",
-        "community-abilities"
+        "community-abilities",
+        "official-130"
       ],
       "evidenceStatus": "mixed_developer_and_community"
     },
@@ -2400,7 +2622,8 @@ window.HTGWikiData = {
       "details": [
         "A special attack ability reported by community sources to briefly hinder a target.",
         "Public guides disagree on some animation details; preserve a broad description and require a current in-game inspection before specifying projectile behavior or cooldown.",
-        "This is a selectable Michael ability; Killer Sense and Shape Jump remain separate built-in traits."
+        "This is a selectable Michael ability; Killer Sense and Shape Jump remain separate built-in traits.",
+        "The November patch fixes credit toward challenges for dismounting a Civilian from a bicycle using Shadow Strike."
       ],
       "related": [
         "michael-abilities-overview"
@@ -2411,9 +2634,257 @@ window.HTGWikiData = {
       ],
       "sourceIds": [
         "secondary-weapons",
-        "community-abilities"
+        "community-abilities",
+        "official-130"
       ],
       "evidenceStatus": "mixed_developer_and_community"
+    },
+    {
+      "id": "bicycle-guide",
+      "title": "Bicycles and Bike Locks",
+      "category": "Gameplay",
+      "type": "Utility locations",
+      "summary": "Bicycles have 58 distinct possible map positions; locked bikes use a Lock Box Code.",
+      "details": [
+        "Enable Bicycles in Other useful locations. The marker identifies a candidate position, not a guaranteed bike.",
+        "A locked bike requires a Lock Box Code in the current patch. Bike riding jitter at certain frame rates was also addressed.",
+        "Bicycles are not a separate escape route or a guaranteed source of a code."
+      ],
+      "tags": [
+        "bike",
+        "bicycle",
+        "lockbox",
+        "lock box code"
+      ],
+      "related": [
+        "map-possible-locations",
+        "civilian-attributes",
+        "ability-shadow-strike"
+      ],
+      "sourceIds": [
+        "official-130",
+        "gamefiles-130"
+      ],
+      "evidenceStatus": "gamefiles_130_runtime_unverified"
+    },
+    {
+      "id": "station-wagon-guide",
+      "title": "Station Wagons",
+      "category": "Gameplay",
+      "type": "Utility locations",
+      "summary": "28 possible ordinary station wagon positions are shown in an optional map layer.",
+      "details": [
+        "Enable Station Wagons under Other useful locations. These are randomized vehicle candidates.",
+        "Do not confuse ordinary wagons with civilian repairable sedans or the police-response wagon. No additional escape function, lock requirement or loot pool is verified for these markers."
+      ],
+      "tags": [
+        "wagon",
+        "vehicle",
+        "station wagon"
+      ],
+      "related": [
+        "map-possible-locations",
+        "broken-sedan",
+        "police-wagon-guide"
+      ],
+      "sourceIds": [
+        "official-130",
+        "gamefiles-130"
+      ],
+      "evidenceStatus": "gamefiles_130_runtime_unverified"
+    },
+    {
+      "id": "cb-radio-guide",
+      "title": "CB Radios",
+      "category": "Gameplay",
+      "type": "Utility locations",
+      "summary": "The map includes 60 possible CB Radio communication positions across five maps.",
+      "details": [
+        "Enable CB Radios under Other useful locations. Game patch 1.3.0 adds more location variation.",
+        "These are possible positions, not a live radio detector. The companion does not establish how many radios activate, exact interaction conditions or spawn odds."
+      ],
+      "tags": [
+        "radio",
+        "CB",
+        "communication"
+      ],
+      "related": [
+        "map-possible-locations",
+        "resident-interactions",
+        "police-response"
+      ],
+      "sourceIds": [
+        "official-130",
+        "gamefiles-130"
+      ],
+      "evidenceStatus": "gamefiles_130_runtime_unverified"
+    },
+    {
+      "id": "resident-types-guide",
+      "title": "Residents and Special Targets",
+      "category": "Gameplay",
+      "type": "Character discovery",
+      "summary": "Elderly and Vagrant Residents join the existing categories in patch 1.3.0.",
+      "details": [
+        "Game character setup lists nine Townsfolk categories: Athletic, Biker, Casual, Elderly, Formal, Undergarment, Vagrant, Workhand and Youth.",
+        "The two newly announced Resident types have distinct behavior; exact traits and per-position character assignments remain unverified.",
+        "The game varies Resident and Special Target spawns. Use current in-game discoveries, conversations and role-specific revelation mechanics."
+      ],
+      "tags": [
+        "resident",
+        "townsfolk",
+        "special target",
+        "elderly",
+        "vagrant"
+      ],
+      "related": [
+        "map-reference-discovery",
+        "resident-interactions",
+        "michael-bloodthirst"
+      ],
+      "sourceIds": [
+        "official-130",
+        "gamefiles-130"
+      ],
+      "evidenceStatus": "gamefiles_130_runtime_unverified"
+    },
+    {
+      "id": "dynamic-loot-guide",
+      "title": "Dynamic Loot and Escape Supplies",
+      "category": "Items",
+      "type": "Spawn information",
+      "summary": "Configured loot ranges are separate from tagged map sources and searchable containers.",
+      "details": [
+        "The current dynamic loot table has 49 rows. Example configured counts: Bolt Cutters 1, Sedan Key 2–3, Gas Can 2–3, Repair Kit 9–12.",
+        "Health Spray is configured for 8–12 and Pocket Knife for 2–3. These ranges are for this configuration only, not guaranteed quantities or probabilities across a match.",
+        "The 351 tagged escape supply sources and 521 searchable objects are separate systems; searchable contents and runtime selection rules remain uncertain."
+      ],
+      "tags": [
+        "loot",
+        "spawn",
+        "bolt cutters",
+        "gas can",
+        "repair kit"
+      ],
+      "related": [
+        "item-spawns",
+        "items-possible-spawns",
+        "bolt-cutters",
+        "sedan-key",
+        "gasoline",
+        "repair-kit"
+      ],
+      "sourceIds": [
+        "gamefiles-130"
+      ],
+      "evidenceStatus": "gamefiles_130_runtime_unverified"
+    },
+    {
+      "id": "fated-find",
+      "title": "Fated Find",
+      "category": "Progression",
+      "type": "Legendary perk",
+      "summary": "Grants a randomly selected item relevant to an escape objective.",
+      "details": [
+        "Added in game patch 1.3.0. The precise item-selection pool, timing and frequency are not established here."
+      ],
+      "tags": [
+        "perk",
+        "legendary",
+        "escape objective"
+      ],
+      "related": [
+        "perk-decks",
+        "dynamic-loot-guide"
+      ],
+      "sourceIds": [
+        "official-130"
+      ],
+      "evidenceStatus": "patch_1_3_0_source_supported"
+    },
+    {
+      "id": "victory-scoring",
+      "title": "Victory Score Thresholds",
+      "category": "Gameplay",
+      "type": "Scoring",
+      "summary": "The November update rebalances the six victory categories.",
+      "details": [
+        "Overwhelming Civilian Victory: below −1,500. Civilian Victory: −1,500 to 1,500. Minor Civilian Victory: 1,500 to 3,000.",
+        "Minor Michael Victory: 3,000 to 4,500. Michael Victory: 4,500 to 10,000. Michael Perfect Victory: above 10,000.",
+        "The developer lists adjacent bands with shared endpoints; exact tie-breaking at those endpoints is not independently established."
+      ],
+      "tags": [
+        "victory",
+        "score",
+        "points",
+        "win condition"
+      ],
+      "related": [
+        "multiplayer-roles",
+        "progression-tracks"
+      ],
+      "sourceIds": [
+        "official-130"
+      ],
+      "evidenceStatus": "patch_1_3_0_source_supported"
+    },
+    {
+      "id": "matchmaking-loadouts",
+      "title": "Matchmaking and Loadouts",
+      "category": "Progression",
+      "type": "Lobby features",
+      "summary": "Matchmaking players can switch loadouts and rename their decks.",
+      "details": [
+        "Loadout changes in the lobby are limited to matchmaking, not Private Matches.",
+        "The matchmaking countdown starts at 60 seconds, or 10 seconds when everyone is ready.",
+        "Loadouts and Perk Decks can be renamed."
+      ],
+      "tags": [
+        "lobby",
+        "loadout",
+        "perk deck",
+        "matchmaking"
+      ],
+      "related": [
+        "perk-decks",
+        "progression-tracks"
+      ],
+      "sourceIds": [
+        "official-130"
+      ],
+      "evidenceStatus": "patch_1_3_0_source_supported"
+    },
+    {
+      "id": "game-patch-130",
+      "title": "Game Patch 1.3.0",
+      "category": "Gameplay",
+      "type": "Update reference",
+      "summary": "November 30, 2026: escape locations, gameplay balance and quality-of-life changes.",
+      "details": [
+        "This reference covers the new Sewer Hatch candidates, expanded sedan and utility spawn variation, reduced cutter availability, new Residents and revised victory bands.",
+        "Other game changes include a replacement voice-chat system, additional HUD controls, engine upgrade, prestige and loadout changes, and gameplay fixes. This companion does not control these game settings.",
+        "See the official game patch notes for the complete developer list."
+      ],
+      "tags": [
+        "patch",
+        "1.3.0",
+        "november",
+        "update",
+        "voice chat",
+        "HUD"
+      ],
+      "related": [
+        "sewer-escape",
+        "victory-scoring",
+        "resident-types-guide",
+        "matchmaking-loadouts",
+        "fated-find",
+        "dynamic-loot-guide"
+      ],
+      "sourceIds": [
+        "official-130"
+      ],
+      "evidenceStatus": "patch_1_3_0_source_supported"
     }
   ]
 };

@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <!--
-Halloween Companion 1.3.8 Rights & Permissions Update
+Halloween Companion 1.4.0 Map & Gameplay Content Update
 Structured source edition
 
 Source map
@@ -107,7 +107,7 @@ only change intentionally. Core runtime files remain external to product source.
                     
                     <div id="streetLayer" class="map-overlay street-layer" aria-label="Street names"></div>
                     <div id="addressLayer" class="map-overlay address-layer" aria-label="House addresses"></div>
-                    <div id="markerLayer" class="marker-layer" aria-label="Map escape and optional item or searchable-object sources"></div>
+                    <div id="markerLayer" class="marker-layer" aria-label="Map escape locations, optional vehicles and radios, item sources and searchable objects"></div>
                     <div class="map-hint" aria-hidden="true">Drag · wheel/pinch to zoom</div>
                 </div>
             </section>
@@ -119,7 +119,7 @@ only change intentionally. Core runtime files remain external to product source.
                     <h3 id="mapFindTitle">Find on this map</h3>
                     <label class="sr-only" for="mapSearch">Search map locations</label>
                     <div class="map-search-row">
-                        <input id="mapSearch" type="search" placeholder="Search exits, supplies, addresses, streets…" autocomplete="off">
+                        <input id="mapSearch" type="search" placeholder="Search visible locations, addresses, streets…" autocomplete="off">
                         <button id="clearMapSearch" type="button" class="compact-button">Clear</button>
                     </div>
                     <div id="mapSearchResults" class="map-search-results" aria-live="polite"></div>
@@ -135,10 +135,10 @@ only change intentionally. Core runtime files remain external to product source.
                 <section class="escape-quick-notes" aria-labelledby="escapeQuickNotesTitle">
                     <h3 id="escapeQuickNotesTitle">Quick Escape Notes</h3>
                     <div class="escape-notes-grid">
-                        <div class="escape-note"><h4>Storm Cellars</h4><p>Clear boards or overgrowth if present. Unlock using an Escape Key or Bolt Cutters, as required by the entrance.</p></div>
-                        <div class="escape-note"><h4>Escape Gates</h4><p>Bring a Fuse and the required unlocking tool. Clear obstacles if present, then complete the exit interaction.</p></div>
+                        <div class="escape-note"><h4>Storm Cellars</h4><p>Possible locks include chains or padlocks, boards, and optional overgrowth. Bring an Escape Key or Bolt Cutters as applicable, and clearing tools; follow the current match’s prompts.</p></div>
+                        <div class="escape-note"><h4>Escape Gates</h4><p>Possible requirements include a Fuse for the fuse box, an Escape Key or Bolt Cutters as applicable for the padlock, and clearing boards or overgrowth (or both). Follow the current match’s prompts.</p></div>
                         <div class="escape-note"><h4>Civilian Sedans</h4><p>Find the car, Repair Kit, Gas Can, and Sedan Key. Repair, fuel, and start it before driving to an exit.</p></div>
-                        <div class="escape-note"><h4>Tower Farm Drains</h4><p>Work like storm cellar escapes: clear any obstruction and unlock with the tool the game requests. Follow the on-screen prompt for the current match.</p></div>
+                        <div class="escape-note"><h4>Sewer Hatches</h4><p>Possible on all five maps. Clear overgrowth and boards as required; chains require Bolt Cutters, and a padlock can require an Escape Key or Bolt Cutters. Follow the current match’s prompts.</p></div>
                         <div class="escape-note"><h4>Police Escapes</h4><p>Police wagons and police cars are situational escapes. Their vehicles and keys are not shown as starting map markers; see the Wiki for details.</p></div>
                         <div class="escape-note"><h4>Vehicle Exit Areas</h4><p>Route markers show where a drivable escape vehicle can leave the map. They are not parked-sedan spawn points.</p></div>
                     </div>
@@ -149,7 +149,7 @@ only change intentionally. Core runtime files remain external to product source.
 
                 <section class="map-custom-panel" aria-labelledby="mapCustomizationTitle">
                     <div class="layer-panel-heading"><h3 id="mapCustomizationTitle">Customize map markers</h3></div>
-                    <p class="map-help-copy">Choose which escape routes, confirmed item sources, and optional searchable objects appear on the map.</p>
+                    <p class="map-help-copy">Choose escape routes, optional bicycles, station wagons and CB Radios, tagged item sources and searchable objects. Optional locations are off by default.</p>
                     <label class="custom-map-only"><input id="customizeThisMap" type="checkbox"> Different settings for this map</label>
                     <div id="mapLayerControls" class="map-layer-controls"></div>
                     <div class="map-settings-buttons">
@@ -285,10 +285,20 @@ only change intentionally. Core runtime files remain external to product source.
 
                     <section class="settings-card">
                         <h3>About</h3>
-                        <p class="settings-app-version">Version <strong>1.3.8</strong></p>
+                        <p class="settings-app-version">Version <strong>1.4.0</strong></p>
                         <p class="settings-update-note">App updates are checked automatically when you're online. If an update just went live and a map appears blank, press <kbd>Shift</kbd> + <kbd>F5</kbd> on Windows (or <kbd>Command</kbd> + <kbd>Shift</kbd> + <kbd>R</kbd> on Mac) to force a reload. On a phone, close and reopen the app while connected.</p>
                         <button id="checkUpdatesButton" type="button" class="footer-button">Check for updates</button>
                         <p id="updateCheckStatus" class="settings-update-status" role="status" aria-live="polite"></p>
+                        <section class="settings-copyright-notice" aria-label="Patch notes">
+                            <h4>What's new in 1.4.0</h4>
+                            <ul>
+                                <li>Updated all five maps for game patch 1.3.0, with 20 additional Sewer Hatch locations, expanded escape sedan locations and corrected supply markers.</li>
+                                <li>Added optional Bicycle, Station Wagon and CB Radio map layers, with independent filters, search and location details.</li>
+                                <li>Expanded the Wiki with new guides and updated escape requirements, Resident interactions, perks, scoring and progression.</li>
+                                <li>Improved map search, filter behavior and update consistency while retaining existing map preferences.</li>
+                            </ul>
+                            <p>Map markers represent possible locations, not guaranteed active spawns.</p>
+                        </section>
                         <div class="settings-copyright-notice" aria-label="Rights and permissions">
                             <p><strong>Rights &amp; Permissions</strong></p>
                             <p class="settings-credit">Created by <a href="https://linktr.ee/p8riot" target="_blank" rel="noopener noreferrer">p8riot</a>.</p>

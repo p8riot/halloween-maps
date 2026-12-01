@@ -222,6 +222,9 @@ Source map
         } else if (/verified|official|developer|patch|gamefiles|source/i.test(evidence)) {
             evidenceCopy = "Source-supported research; match variants and later updates may differ.";
         }
+        // Only a known, fixed public source URL is exposed. No requests until clicked.
+        var patchSourceHtml = (entry.sourceIds || []).indexOf("official-130") !== -1
+            ? '<p class="wiki-source-note"><a href="https://halloweengame.com/news/patch-notes-1-3-0/" target="_blank" rel="noopener noreferrer">Official game patch 1.3.0 notes (online)</a></p>' : '';
         var evidenceHtml = evidenceCopy ? '<p class="wiki-source-note"><strong>Source confidence:</strong> ' + escapeHtml(evidenceCopy) + '</p>' : '';
         article.innerHTML =
             '<p class="wiki-article-kicker">' +
@@ -230,7 +233,7 @@ Source map
             '</p>' +
             '<h2>' + escapeHtml(entry.title) + '</h2>' +
             '<p class="wiki-article-summary">' + escapeHtml(entry.summary || "") + '</p>' +
-            evidenceHtml +
+            evidenceHtml + patchSourceHtml +
             (details ? '<ul class="wiki-detail-list">' + details + '</ul>' : '') +
             (tags ? '<div class="wiki-tags" aria-label="Tags">' + tags + '</div>' : '') +
             (related ? '<section class="wiki-related-section"><h3>Related</h3><div class="wiki-related-list">' + related + '</div></section>' : '');

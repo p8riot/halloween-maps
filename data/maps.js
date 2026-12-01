@@ -7,8 +7,9 @@ window.HalloweenEscapeData = {
       "color": "#ef3b46",
       "icon": "./assets/icons/game/game-cellar.png",
       "items": [
-        "Escape Key or Bolt Cutters (as applicable)",
-        "Some variants require clearing boards or foliage"
+        "Chains or padlock variant: Escape Key or Bolt Cutters as applicable",
+        "Boards; possible overgrowth",
+        "Follow current match prompts"
       ]
     },
     "gate": {
@@ -16,9 +17,9 @@ window.HalloweenEscapeData = {
       "color": "#31d873",
       "icon": "./assets/icons/game/game-gate.png",
       "items": [
-        "Fuse",
-        "Escape Key or Bolt Cutters (as applicable)",
-        "Clear any blocking obstacles"
+        "Fuse for fuse box",
+        "Padlock: Escape Key or Bolt Cutters as applicable",
+        "Boards, overgrowth, or both; follow match prompts"
       ]
     },
     "car": {
@@ -32,13 +33,13 @@ window.HalloweenEscapeData = {
       ]
     },
     "drain": {
-      "label": "Sewer / Storm Drain",
+      "label": "Sewer Hatch / Storm Drain",
       "color": "#b58aff",
       "icon": "./assets/icons/game/game-storm-drain.png",
       "items": [
-        "Escape Key or Bolt Cutters (depending on the lock)",
-        "Clear boards or overgrowth if present",
-        "Follow the current match's on-screen interaction prompt"
+        "Overgrowth and boards",
+        "Chains: Bolt Cutters; padlock: Escape Key or Bolt Cutters as applicable",
+        "Follow current match prompts"
       ]
     },
     "vehicleExit": {
@@ -64,6 +65,30 @@ window.HalloweenEscapeData = {
       "items": [
         "Searchable object; contents unknown",
         "This marker does not confirm an escape item can spawn here"
+      ]
+    },
+    "bicycle": {
+      "label": "Bicycle",
+      "color": "#e3af48",
+      "icon": "./assets/icons/bicycle.svg",
+      "items": [
+        "Possible bicycle spawn; locked bicycles require a Lock Box Code"
+      ]
+    },
+    "stationWagon": {
+      "label": "Station Wagon",
+      "color": "#e2945a",
+      "icon": "./assets/icons/station-wagon.svg",
+      "items": [
+        "Possible station wagon location; not a confirmed civilian escape sedan"
+      ]
+    },
+    "cbRadio": {
+      "label": "CB Radio",
+      "color": "#40bfb4",
+      "icon": "./assets/icons/cb-radio.svg",
+      "items": [
+        "Possible CB Radio spawn; active location varies by match"
       ]
     }
   },
@@ -318,17 +343,6 @@ window.HalloweenEscapeData = {
           "number": 4,
           "x": 2608.615,
           "y": 1174.427,
-          "itemTags": [],
-          "sourceConfidence": "Source actor position projected; gameplay/visual spot checks still required",
-          "role": "Possible civilian escape sedan spawn"
-        },
-        {
-          "id": "east-haddonfield-car-4",
-          "sourceId": "",
-          "type": "car",
-          "number": 3,
-          "x": 2585.882,
-          "y": 2239.931,
           "itemTags": [],
           "sourceConfidence": "Source actor position projected; gameplay/visual spot checks still required",
           "role": "Possible civilian escape sedan spawn"
@@ -2576,6 +2590,468 @@ window.HalloweenEscapeData = {
           "sourceLevel": "Map4_Roads.json",
           "sourceConfidence": "FModel owner/root projected; no known item-specific loot table or match activation",
           "role": "Searchable source with UNKNOWN loot, not a confirmed escape-supply location"
+        },
+        {
+          "id": "patch130-1101894227f8284b96",
+          "sourceId": "Map4:Map4_Gameplay.json:BP_StormDrainEscape_C_0:storm_drain_escape",
+          "type": "drain",
+          "number": 1,
+          "x": 2480.201,
+          "y": 1386.621,
+          "itemTags": [],
+          "sourceConfidence": "Patch 1.3.0 source position projected; gameplay/visual spot checks still required",
+          "role": "Possible Sewer Hatch escape"
+        },
+        {
+          "id": "patch130-f89f5aa5cd2cd908fa",
+          "sourceId": "Map4:Map4_Gameplay.json:BP_StormDrainEscape_C_1:storm_drain_escape",
+          "type": "drain",
+          "number": 2,
+          "x": 1211.879,
+          "y": 2321.352,
+          "itemTags": [],
+          "sourceConfidence": "Patch 1.3.0 source position projected; gameplay/visual spot checks still required",
+          "role": "Possible Sewer Hatch escape"
+        },
+        {
+          "id": "patch130-826f54781547f6f198",
+          "sourceId": "Map4:Map4_Gameplay.json:BP_StormDrainEscape_C_2:storm_drain_escape",
+          "type": "drain",
+          "number": 3,
+          "x": 2815.567,
+          "y": 677.398,
+          "itemTags": [],
+          "sourceConfidence": "Patch 1.3.0 source position projected; gameplay/visual spot checks still required",
+          "role": "Possible Sewer Hatch escape"
+        },
+        {
+          "id": "patch130-bbaf0ebe398af60f56",
+          "sourceId": "Map4:Map4_Gameplay.json:BP_StormDrainEscape_C_4:storm_drain_escape",
+          "type": "drain",
+          "number": 4,
+          "x": 1820.031,
+          "y": 656.571,
+          "itemTags": [],
+          "sourceConfidence": "Patch 1.3.0 source position projected; gameplay/visual spot checks still required",
+          "role": "Possible Sewer Hatch escape"
+        },
+        {
+          "id": "patch130-21323429aa97e0ba24",
+          "sourceId": "Map4:Map4_Gameplay.json:BP_StormDrainEscape_C_6:storm_drain_escape",
+          "type": "drain",
+          "number": 5,
+          "x": 2191.448,
+          "y": 2964.771,
+          "itemTags": [],
+          "sourceConfidence": "Patch 1.3.0 source position projected; gameplay/visual spot checks still required",
+          "role": "Possible Sewer Hatch escape"
+        },
+        {
+          "id": "patch130-f0bafaff5df6fffa9a",
+          "sourceId": "patch130:Map4_Gameplay_MP.umap.bin#BP_LevelLocationRandomizer - Escape Car:candidate-2",
+          "type": "car",
+          "number": 5,
+          "x": 2680.298,
+          "y": 2239.931,
+          "itemTags": [],
+          "sourceConfidence": "Patch 1.3.0 source position projected; gameplay/visual spot checks still required",
+          "role": "Possible civilian escape sedan spawn"
+        },
+        {
+          "id": "patch130-77b689e219bda5772d",
+          "sourceId": "patch130:Map4_Gameplay_MP.umap.bin#BP_LevelLocationRandomizer - Escape Car:candidate-4",
+          "type": "car",
+          "number": 6,
+          "x": 2502.184,
+          "y": 771.936,
+          "itemTags": [],
+          "sourceConfidence": "Patch 1.3.0 source position projected; gameplay/visual spot checks still required",
+          "role": "Possible civilian escape sedan spawn"
+        },
+        {
+          "id": "patch130-af396230e05a4fc122",
+          "sourceId": "patch130:Map4_Gameplay_MP.umap.bin#BP_LevelLocationRandomizer - Escape Car:candidate-5",
+          "type": "car",
+          "number": 7,
+          "x": 1640.037,
+          "y": 1046.876,
+          "itemTags": [],
+          "sourceConfidence": "Patch 1.3.0 source position projected; gameplay/visual spot checks still required",
+          "role": "Possible civilian escape sedan spawn"
+        },
+        {
+          "id": "patch130-04594f7b311a977d93",
+          "sourceId": "patch130:Map4_Gameplay_MP.umap.bin#BP_LevelLocationRandomizer - Escape Car:candidate-6",
+          "type": "car",
+          "number": 8,
+          "x": 1275.043,
+          "y": 2869.141,
+          "itemTags": [],
+          "sourceConfidence": "Patch 1.3.0 source position projected; gameplay/visual spot checks still required",
+          "role": "Possible civilian escape sedan spawn"
+        },
+        {
+          "id": "patch130-1f7b353fb181c59de1",
+          "sourceId": "patch130:Map4_Gameplay_MP.umap.bin#BP_LevelLocationRandomizer - Escape Car:candidate-7",
+          "type": "car",
+          "number": 9,
+          "x": 1859.802,
+          "y": 3460.351,
+          "itemTags": [],
+          "sourceConfidence": "Patch 1.3.0 source position projected; gameplay/visual spot checks still required",
+          "role": "Possible civilian escape sedan spawn"
+        },
+        {
+          "id": "patch130-4957d6206078812915",
+          "sourceId": "patch130:Map4_Gameplay_MP.umap.bin#BP_LevelLocationRandomizer - Escape Car:candidate-8",
+          "type": "car",
+          "number": 10,
+          "x": 3013.383,
+          "y": 2089.64,
+          "itemTags": [],
+          "sourceConfidence": "Patch 1.3.0 source position projected; gameplay/visual spot checks still required",
+          "role": "Possible civilian escape sedan spawn"
+        },
+        {
+          "id": "patch130-2a513f3b15802d3b54",
+          "sourceId": "patch130:Map4_Gameplay_MP.umap.bin#BP_LevelLocationRandomizer - Escape Car:candidate-9",
+          "type": "car",
+          "number": 11,
+          "x": 2484.032,
+          "y": 1599.741,
+          "itemTags": [],
+          "sourceConfidence": "Patch 1.3.0 source position projected; gameplay/visual spot checks still required",
+          "role": "Possible civilian escape sedan spawn"
+        },
+        {
+          "id": "patch130-93df3b90ab1186ca1a",
+          "sourceId": "patch130:Map4_Gameplay_MP.umap.bin#BP_LevelLocationRandomizer - Myers Station Wagon:candidate-0",
+          "type": "stationWagon",
+          "number": 1,
+          "x": 1415.985,
+          "y": 916.216,
+          "itemTags": [],
+          "sourceConfidence": "Patch 1.3.0 source position projected; gameplay/visual spot checks still required",
+          "role": "Possible station wagon spawn"
+        },
+        {
+          "id": "patch130-c3f99be609c2e45c1b",
+          "sourceId": "patch130:Map4_Gameplay_MP.umap.bin#BP_LevelLocationRandomizer - Myers Station Wagon:candidate-1",
+          "type": "stationWagon",
+          "number": 2,
+          "x": 1754.708,
+          "y": 3045.244,
+          "itemTags": [],
+          "sourceConfidence": "Patch 1.3.0 source position projected; gameplay/visual spot checks still required",
+          "role": "Possible station wagon spawn"
+        },
+        {
+          "id": "patch130-c4b54cfe158c34b441",
+          "sourceId": "patch130:Map4_Gameplay_MP.umap.bin#BP_LevelLocationRandomizer - Myers Station Wagon:candidate-2",
+          "type": "stationWagon",
+          "number": 3,
+          "x": 2670.265,
+          "y": 1808.386,
+          "itemTags": [],
+          "sourceConfidence": "Patch 1.3.0 source position projected; gameplay/visual spot checks still required",
+          "role": "Possible station wagon spawn"
+        },
+        {
+          "id": "patch130-5d854dfc12eef29c77",
+          "sourceId": "patch130:Map4_Gameplay_MP.umap.bin#BP_LevelLocationRandomizer - Myers Station Wagon:candidate-3",
+          "type": "stationWagon",
+          "number": 4,
+          "x": 2455.051,
+          "y": 2515.813,
+          "itemTags": [],
+          "sourceConfidence": "Patch 1.3.0 source position projected; gameplay/visual spot checks still required",
+          "role": "Possible station wagon spawn"
+        },
+        {
+          "id": "patch130-39c5e076dbda55e496",
+          "sourceId": "patch130:Map4_Gameplay_MP.umap.bin#BP_LevelLocationRandomizer - Myers Station Wagon:candidate-4",
+          "type": "stationWagon",
+          "number": 5,
+          "x": 2667.437,
+          "y": 938.844,
+          "itemTags": [],
+          "sourceConfidence": "Patch 1.3.0 source position projected; gameplay/visual spot checks still required",
+          "role": "Possible station wagon spawn"
+        },
+        {
+          "id": "patch130-8e271c2b8cfc096d87",
+          "sourceId": "patch130:Map4_Gameplay_MP.umap.bin#BP_LevelLocationRandomizer - Myers Station Wagon:candidate-5",
+          "type": "stationWagon",
+          "number": 6,
+          "x": 1258.385,
+          "y": 1830.132,
+          "itemTags": [],
+          "sourceConfidence": "Patch 1.3.0 source position projected; gameplay/visual spot checks still required",
+          "role": "Possible station wagon spawn"
+        },
+        {
+          "id": "patch130-f042e8eacaa556c10d",
+          "sourceId": "patch130:Map4_Gameplay_MP.umap.bin#BP_LevelLocationRandomizer - Myers Station Wagon:candidate-6",
+          "type": "stationWagon",
+          "number": 7,
+          "x": 2567.203,
+          "y": 2810.938,
+          "itemTags": [],
+          "sourceConfidence": "Patch 1.3.0 source position projected; gameplay/visual spot checks still required",
+          "role": "Possible station wagon spawn"
+        },
+        {
+          "id": "patch130-c038a4504fbad11cc5",
+          "sourceId": "patch130:Map4_Gameplay_MP.umap.bin#BP_LevelLocationRandomizer - Bicycles:candidate-0",
+          "type": "bicycle",
+          "number": 1,
+          "x": 1807.823,
+          "y": 3270.214,
+          "itemTags": [],
+          "sourceConfidence": "Patch 1.3.0 source position projected; gameplay/visual spot checks still required",
+          "role": "Possible bicycle spawn"
+        },
+        {
+          "id": "patch130-3269d7e5fa448468ed",
+          "sourceId": "patch130:Map4_Gameplay_MP.umap.bin#BP_LevelLocationRandomizer - Bicycles:candidate-1",
+          "type": "bicycle",
+          "number": 2,
+          "x": 1234.134,
+          "y": 1908.157,
+          "itemTags": [],
+          "sourceConfidence": "Patch 1.3.0 source position projected; gameplay/visual spot checks still required",
+          "role": "Possible bicycle spawn"
+        },
+        {
+          "id": "patch130-8c935f02838d16a9fc",
+          "sourceId": "patch130:Map4_Gameplay_MP.umap.bin#BP_LevelLocationRandomizer - Bicycles:candidate-2",
+          "type": "bicycle",
+          "number": 3,
+          "x": 1922.354,
+          "y": 971.475,
+          "itemTags": [],
+          "sourceConfidence": "Patch 1.3.0 source position projected; gameplay/visual spot checks still required",
+          "role": "Possible bicycle spawn"
+        },
+        {
+          "id": "patch130-5fbb23191569ff72b2",
+          "sourceId": "patch130:Map4_Gameplay_MP.umap.bin#BP_LevelLocationRandomizer - Bicycles:candidate-3",
+          "type": "bicycle",
+          "number": 4,
+          "x": 3033.465,
+          "y": 1647.219,
+          "itemTags": [],
+          "sourceConfidence": "Patch 1.3.0 source position projected; gameplay/visual spot checks still required",
+          "role": "Possible bicycle spawn"
+        },
+        {
+          "id": "patch130-66afabc70c5f660df6",
+          "sourceId": "patch130:Map4_Gameplay_MP.umap.bin#BP_LevelLocationRandomizer - Bicycles:candidate-4",
+          "type": "bicycle",
+          "number": 5,
+          "x": 2842.913,
+          "y": 3342.686,
+          "itemTags": [],
+          "sourceConfidence": "Patch 1.3.0 source position projected; gameplay/visual spot checks still required",
+          "role": "Possible bicycle spawn"
+        },
+        {
+          "id": "patch130-b68ef996f86fe6b59e",
+          "sourceId": "patch130:Map4_Gameplay_MP.umap.bin#BP_LevelLocationRandomizer - Bicycles:candidate-5",
+          "type": "bicycle",
+          "number": 6,
+          "x": 1400.017,
+          "y": 1202.241,
+          "itemTags": [],
+          "sourceConfidence": "Patch 1.3.0 source position projected; gameplay/visual spot checks still required",
+          "role": "Possible bicycle spawn"
+        },
+        {
+          "id": "patch130-891426e3ae248f1a0d",
+          "sourceId": "patch130:Map4_Gameplay_MP.umap.bin#BP_LevelLocationRandomizer - Bicycles:candidate-6",
+          "type": "bicycle",
+          "number": 7,
+          "x": 2488.155,
+          "y": 1498.693,
+          "itemTags": [],
+          "sourceConfidence": "Patch 1.3.0 source position projected; gameplay/visual spot checks still required",
+          "role": "Possible bicycle spawn"
+        },
+        {
+          "id": "patch130-a6991fe01b53a17110",
+          "sourceId": "patch130:Map4_Gameplay_MP.umap.bin#BP_LevelLocationRandomizer - Bicycles:candidate-8",
+          "type": "bicycle",
+          "number": 8,
+          "x": 2725.594,
+          "y": 623.386,
+          "itemTags": [],
+          "sourceConfidence": "Patch 1.3.0 source position projected; gameplay/visual spot checks still required",
+          "role": "Possible bicycle spawn"
+        },
+        {
+          "id": "patch130-53295f7089ea7b93c9",
+          "sourceId": "patch130:Map4_Gameplay_MP.umap.bin#BP_LevelLocationRandomizer - Bicycles:candidate-9",
+          "type": "bicycle",
+          "number": 9,
+          "x": 2164.373,
+          "y": 1725.696,
+          "itemTags": [],
+          "sourceConfidence": "Patch 1.3.0 source position projected; gameplay/visual spot checks still required",
+          "role": "Possible bicycle spawn"
+        },
+        {
+          "id": "patch130-3cc5cb5ce51e4669e6",
+          "sourceId": "patch130:Map4_Gameplay_MP.umap.bin#BP_LevelLocationRandomizer - Bicycles:candidate-10",
+          "type": "bicycle",
+          "number": 10,
+          "x": 2217.829,
+          "y": 3334.938,
+          "itemTags": [],
+          "sourceConfidence": "Patch 1.3.0 source position projected; gameplay/visual spot checks still required",
+          "role": "Possible bicycle spawn"
+        },
+        {
+          "id": "patch130-0338095154af4ceb49",
+          "sourceId": "patch130:Map4_Gameplay_MP.umap.bin#BP_LevelLocationRandomizer - Bicycles:candidate-11",
+          "type": "bicycle",
+          "number": 11,
+          "x": 1270.195,
+          "y": 2793.433,
+          "itemTags": [],
+          "sourceConfidence": "Patch 1.3.0 source position projected; gameplay/visual spot checks still required",
+          "role": "Possible bicycle spawn"
+        },
+        {
+          "id": "patch130-d857e78f99ec2ae964",
+          "sourceId": "patch130:Map4_PowerGrid.umap.bin#BP_CB_Radio_C_0:candidate-0",
+          "type": "cbRadio",
+          "number": 1,
+          "x": 1651.444,
+          "y": 2419.46,
+          "itemTags": [],
+          "sourceConfidence": "Patch 1.3.0 source position projected; gameplay/visual spot checks still required",
+          "role": "Possible CB Radio spawn"
+        },
+        {
+          "id": "patch130-2823664fe387da8a90",
+          "sourceId": "patch130:Map4_PowerGrid.umap.bin#BP_CB_Radio_C_0:candidate-1",
+          "type": "cbRadio",
+          "number": 2,
+          "x": 1831.595,
+          "y": 1350.92,
+          "itemTags": [],
+          "sourceConfidence": "Patch 1.3.0 source position projected; gameplay/visual spot checks still required",
+          "role": "Possible CB Radio spawn"
+        },
+        {
+          "id": "patch130-f6be2ef50c1689a3d0",
+          "sourceId": "patch130:Map4_PowerGrid.umap.bin#BP_CB_Radio_C_0:candidate-2",
+          "type": "cbRadio",
+          "number": 3,
+          "x": 2354.355,
+          "y": 1539.197,
+          "itemTags": [],
+          "sourceConfidence": "Patch 1.3.0 source position projected; gameplay/visual spot checks still required",
+          "role": "Possible CB Radio spawn"
+        },
+        {
+          "id": "patch130-3aae8195516748a42a",
+          "sourceId": "patch130:Map4_PowerGrid.umap.bin#BP_CB_Radio_C_0:candidate-3",
+          "type": "cbRadio",
+          "number": 4,
+          "x": 2249.542,
+          "y": 2098.231,
+          "itemTags": [],
+          "sourceConfidence": "Patch 1.3.0 source position projected; gameplay/visual spot checks still required",
+          "role": "Possible CB Radio spawn"
+        },
+        {
+          "id": "patch130-5c9b8a0bdd01582724",
+          "sourceId": "patch130:Map4_PowerGrid.umap.bin#BP_CB_Radio_C_0:candidate-4",
+          "type": "cbRadio",
+          "number": 5,
+          "x": 2690.604,
+          "y": 2585.162,
+          "itemTags": [],
+          "sourceConfidence": "Patch 1.3.0 source position projected; gameplay/visual spot checks still required",
+          "role": "Possible CB Radio spawn"
+        },
+        {
+          "id": "patch130-0ef5f9f053ebe6028a",
+          "sourceId": "patch130:Map4_PowerGrid.umap.bin#BP_CB_Radio_C_0:candidate-5",
+          "type": "cbRadio",
+          "number": 6,
+          "x": 2512.185,
+          "y": 3318.971,
+          "itemTags": [],
+          "sourceConfidence": "Patch 1.3.0 source position projected; gameplay/visual spot checks still required",
+          "role": "Possible CB Radio spawn"
+        },
+        {
+          "id": "patch130-3a8187ad65a306536b",
+          "sourceId": "patch130:Map4_PowerGrid.umap.bin#BP_CB_Radio_C_0:candidate-6",
+          "type": "cbRadio",
+          "number": 7,
+          "x": 2399.58,
+          "y": 641.992,
+          "itemTags": [],
+          "sourceConfidence": "Patch 1.3.0 source position projected; gameplay/visual spot checks still required",
+          "role": "Possible CB Radio spawn"
+        },
+        {
+          "id": "patch130-e0037862352d7565f3",
+          "sourceId": "patch130:Map4_PowerGrid.umap.bin#BP_CB_Radio_C_0:candidate-7",
+          "type": "cbRadio",
+          "number": 8,
+          "x": 3032.03,
+          "y": 1348.031,
+          "itemTags": [],
+          "sourceConfidence": "Patch 1.3.0 source position projected; gameplay/visual spot checks still required",
+          "role": "Possible CB Radio spawn"
+        },
+        {
+          "id": "patch130-c01cf60df035666652",
+          "sourceId": "patch130:Map4_PowerGrid.umap.bin#BP_CB_Radio_C_0:candidate-8",
+          "type": "cbRadio",
+          "number": 9,
+          "x": 1427.679,
+          "y": 1767.572,
+          "itemTags": [],
+          "sourceConfidence": "Patch 1.3.0 source position projected; gameplay/visual spot checks still required",
+          "role": "Possible CB Radio spawn"
+        },
+        {
+          "id": "patch130-7aa939818393a8770e",
+          "sourceId": "patch130:Map4_PowerGrid.umap.bin#BP_CB_Radio_C_0:candidate-9",
+          "type": "cbRadio",
+          "number": 10,
+          "x": 1927.949,
+          "y": 1989.845,
+          "itemTags": [],
+          "sourceConfidence": "Patch 1.3.0 source position projected; gameplay/visual spot checks still required",
+          "role": "Possible CB Radio spawn"
+        },
+        {
+          "id": "patch130-e1204d380dff1707cc",
+          "sourceId": "patch130:Map4_PowerGrid.umap.bin#BP_CB_Radio_C_0:candidate-10",
+          "type": "cbRadio",
+          "number": 11,
+          "x": 1520.517,
+          "y": 2802.133,
+          "itemTags": [],
+          "sourceConfidence": "Patch 1.3.0 source position projected; gameplay/visual spot checks still required",
+          "role": "Possible CB Radio spawn"
+        },
+        {
+          "id": "patch130-9364e281086201dfdf",
+          "sourceId": "patch130:Map4_PowerGrid.umap.bin#BP_CB_Radio_C_0:candidate-11",
+          "type": "cbRadio",
+          "number": 12,
+          "x": 2893.877,
+          "y": 3148.605,
+          "itemTags": [],
+          "sourceConfidence": "Patch 1.3.0 source position projected; gameplay/visual spot checks still required",
+          "role": "Possible CB Radio spawn"
         }
       ]
     },
@@ -5752,6 +6228,424 @@ window.HalloweenEscapeData = {
           "sourceLevel": "WaterTower_Roads.json",
           "sourceConfidence": "FModel owner/root projected; no known item-specific loot table or match activation",
           "role": "Searchable source with UNKNOWN loot, not a confirmed escape-supply location"
+        },
+        {
+          "id": "patch130-684de1dec5eab96b10",
+          "sourceId": "WaterTower:WaterTower_Gameplay.json:BP_StormDrainEscape_C_0:storm_drain_escape",
+          "type": "drain",
+          "number": 1,
+          "x": 2243.297,
+          "y": 3709.474,
+          "itemTags": [],
+          "sourceConfidence": "Patch 1.3.0 source position projected; gameplay/visual spot checks still required",
+          "role": "Possible Sewer Hatch escape"
+        },
+        {
+          "id": "patch130-1eba51ace24ed5a085",
+          "sourceId": "WaterTower:WaterTower_Gameplay.json:BP_StormDrainEscape_C_1:storm_drain_escape",
+          "type": "drain",
+          "number": 2,
+          "x": 2102.889,
+          "y": 2169.449,
+          "itemTags": [],
+          "sourceConfidence": "Patch 1.3.0 source position projected; gameplay/visual spot checks still required",
+          "role": "Possible Sewer Hatch escape"
+        },
+        {
+          "id": "patch130-2b4c1f65f45145477b",
+          "sourceId": "patch130:WaterTower_Gameplay.umap.bin#BP_LevelLocationRandomizer - Bicycles:candidate-0",
+          "type": "bicycle",
+          "number": 1,
+          "x": 2707.813,
+          "y": 1914.389,
+          "itemTags": [],
+          "sourceConfidence": "Patch 1.3.0 source position projected; gameplay/visual spot checks still required",
+          "role": "Possible bicycle spawn"
+        },
+        {
+          "id": "patch130-e9fda634adbe5277af",
+          "sourceId": "patch130:WaterTower_Gameplay.umap.bin#BP_LevelLocationRandomizer - Bicycles:candidate-1",
+          "type": "bicycle",
+          "number": 2,
+          "x": 2133.583,
+          "y": 2365.792,
+          "itemTags": [],
+          "sourceConfidence": "Patch 1.3.0 source position projected; gameplay/visual spot checks still required",
+          "role": "Possible bicycle spawn"
+        },
+        {
+          "id": "patch130-99ee06767c28a3a9fc",
+          "sourceId": "patch130:WaterTower_Gameplay.umap.bin#BP_LevelLocationRandomizer - Bicycles:candidate-2",
+          "type": "bicycle",
+          "number": 3,
+          "x": 2142.458,
+          "y": 1316.331,
+          "itemTags": [],
+          "sourceConfidence": "Patch 1.3.0 source position projected; gameplay/visual spot checks still required",
+          "role": "Possible bicycle spawn"
+        },
+        {
+          "id": "patch130-ee872cffb85b203945",
+          "sourceId": "patch130:WaterTower_Gameplay.umap.bin#BP_LevelLocationRandomizer - Bicycles:candidate-3",
+          "type": "bicycle",
+          "number": 4,
+          "x": 1351.354,
+          "y": 840.303,
+          "itemTags": [],
+          "sourceConfidence": "Patch 1.3.0 source position projected; gameplay/visual spot checks still required",
+          "role": "Possible bicycle spawn"
+        },
+        {
+          "id": "patch130-f7e7b0eec9d60472aa",
+          "sourceId": "patch130:WaterTower_Gameplay.umap.bin#BP_LevelLocationRandomizer - Bicycles:candidate-4",
+          "type": "bicycle",
+          "number": 5,
+          "x": 1708.91,
+          "y": 589.488,
+          "itemTags": [],
+          "sourceConfidence": "Patch 1.3.0 source position projected; gameplay/visual spot checks still required",
+          "role": "Possible bicycle spawn"
+        },
+        {
+          "id": "patch130-97a5bca9b2a3eeaf4a",
+          "sourceId": "patch130:WaterTower_Gameplay.umap.bin#BP_LevelLocationRandomizer - Bicycles:candidate-5",
+          "type": "bicycle",
+          "number": 6,
+          "x": 1619.874,
+          "y": 1582.944,
+          "itemTags": [],
+          "sourceConfidence": "Patch 1.3.0 source position projected; gameplay/visual spot checks still required",
+          "role": "Possible bicycle spawn"
+        },
+        {
+          "id": "patch130-f8207e878ec902f63f",
+          "sourceId": "patch130:WaterTower_Gameplay.umap.bin#BP_LevelLocationRandomizer - Bicycles:candidate-6",
+          "type": "bicycle",
+          "number": 7,
+          "x": 3204.927,
+          "y": 2839.343,
+          "itemTags": [],
+          "sourceConfidence": "Patch 1.3.0 source position projected; gameplay/visual spot checks still required",
+          "role": "Possible bicycle spawn"
+        },
+        {
+          "id": "patch130-a0e6cfc212601ad645",
+          "sourceId": "patch130:WaterTower_Gameplay.umap.bin#BP_LevelLocationRandomizer - Bicycles:candidate-7",
+          "type": "bicycle",
+          "number": 8,
+          "x": 2993.997,
+          "y": 1082.669,
+          "itemTags": [],
+          "sourceConfidence": "Patch 1.3.0 source position projected; gameplay/visual spot checks still required",
+          "role": "Possible bicycle spawn"
+        },
+        {
+          "id": "patch130-0d05fae8964e1ec85d",
+          "sourceId": "patch130:WaterTower_Gameplay.umap.bin#BP_LevelLocationRandomizer - Bicycles:candidate-8",
+          "type": "bicycle",
+          "number": 9,
+          "x": 1653.406,
+          "y": 3100.262,
+          "itemTags": [],
+          "sourceConfidence": "Patch 1.3.0 source position projected; gameplay/visual spot checks still required",
+          "role": "Possible bicycle spawn"
+        },
+        {
+          "id": "patch130-a205463a47293d3162",
+          "sourceId": "patch130:WaterTower_Gameplay.umap.bin#BP_LevelLocationRandomizer - Bicycles:candidate-9",
+          "type": "bicycle",
+          "number": 10,
+          "x": 2463.575,
+          "y": 479.728,
+          "itemTags": [],
+          "sourceConfidence": "Patch 1.3.0 source position projected; gameplay/visual spot checks still required",
+          "role": "Possible bicycle spawn"
+        },
+        {
+          "id": "patch130-05d50a8ea3cd17d448",
+          "sourceId": "patch130:WaterTower_Gameplay.umap.bin#BP_LevelLocationRandomizer - Bicycles:candidate-10",
+          "type": "bicycle",
+          "number": 11,
+          "x": 3399.335,
+          "y": 1922.335,
+          "itemTags": [],
+          "sourceConfidence": "Patch 1.3.0 source position projected; gameplay/visual spot checks still required",
+          "role": "Possible bicycle spawn"
+        },
+        {
+          "id": "patch130-b3d97a75800e0c1b88",
+          "sourceId": "patch130:WaterTower_Gameplay.umap.bin#BP_LevelLocationRandomizer - Bicycles:candidate-11",
+          "type": "bicycle",
+          "number": 12,
+          "x": 2850.543,
+          "y": 3221.173,
+          "itemTags": [],
+          "sourceConfidence": "Patch 1.3.0 source position projected; gameplay/visual spot checks still required",
+          "role": "Possible bicycle spawn"
+        },
+        {
+          "id": "patch130-709f2470e8726661ab",
+          "sourceId": "patch130:WaterTower_Gameplay.umap.bin#BP_LevelLocationRandomizer - Bicycles:candidate-12",
+          "type": "bicycle",
+          "number": 13,
+          "x": 965.468,
+          "y": 2141.96,
+          "itemTags": [],
+          "sourceConfidence": "Patch 1.3.0 source position projected; gameplay/visual spot checks still required",
+          "role": "Possible bicycle spawn"
+        },
+        {
+          "id": "patch130-a6a2562f4a390ce1eb",
+          "sourceId": "patch130:WaterTower_Gameplay.umap.bin#BP_LevelLocationRandomizer - Bicycles:candidate-13",
+          "type": "bicycle",
+          "number": 14,
+          "x": 1247.916,
+          "y": 1506.756,
+          "itemTags": [],
+          "sourceConfidence": "Patch 1.3.0 source position projected; gameplay/visual spot checks still required",
+          "role": "Possible bicycle spawn"
+        },
+        {
+          "id": "patch130-34226b9503ed06943c",
+          "sourceId": "patch130:WaterTower_Gameplay_MP.umap.bin#BP_LevelLocationRandomizer0 - Escape Car:candidate-4",
+          "type": "car",
+          "number": 5,
+          "x": 1053.63,
+          "y": 2293.934,
+          "itemTags": [],
+          "sourceConfidence": "Patch 1.3.0 source position projected; gameplay/visual spot checks still required",
+          "role": "Possible civilian escape sedan spawn"
+        },
+        {
+          "id": "patch130-e684efc48e4c2db319",
+          "sourceId": "patch130:WaterTower_Gameplay_MP.umap.bin#BP_LevelLocationRandomizer0 - Escape Car:candidate-5",
+          "type": "car",
+          "number": 6,
+          "x": 1489.182,
+          "y": 2773.504,
+          "itemTags": [],
+          "sourceConfidence": "Patch 1.3.0 source position projected; gameplay/visual spot checks still required",
+          "role": "Possible civilian escape sedan spawn"
+        },
+        {
+          "id": "patch130-c315eac739e8842d8b",
+          "sourceId": "patch130:WaterTower_Gameplay_MP.umap.bin#BP_LevelLocationRandomizer0 - Escape Car:candidate-6",
+          "type": "car",
+          "number": 7,
+          "x": 2692.621,
+          "y": 2560.608,
+          "itemTags": [],
+          "sourceConfidence": "Patch 1.3.0 source position projected; gameplay/visual spot checks still required",
+          "role": "Possible civilian escape sedan spawn"
+        },
+        {
+          "id": "patch130-e835b42d597244f437",
+          "sourceId": "patch130:WaterTower_Gameplay_MP.umap.bin#BP_LevelLocationRandomizer0 - Escape Car:candidate-7",
+          "type": "car",
+          "number": 8,
+          "x": 2988.844,
+          "y": 1407.01,
+          "itemTags": [],
+          "sourceConfidence": "Patch 1.3.0 source position projected; gameplay/visual spot checks still required",
+          "role": "Possible civilian escape sedan spawn"
+        },
+        {
+          "id": "patch130-b8d9379c0ce089e339",
+          "sourceId": "patch130:WaterTower_Gameplay_MP.umap.bin#BP_LevelLocationRandomizer0 - Escape Car:candidate-8",
+          "type": "car",
+          "number": 9,
+          "x": 2862.015,
+          "y": 1525.93,
+          "itemTags": [],
+          "sourceConfidence": "Patch 1.3.0 source position projected; gameplay/visual spot checks still required",
+          "role": "Possible civilian escape sedan spawn"
+        },
+        {
+          "id": "patch130-28eb4c4ac09e775293",
+          "sourceId": "patch130:WaterTower_Gameplay_MP.umap.bin#BP_LevelLocationRandomizer - Myers Station Wagon:candidate-0",
+          "type": "stationWagon",
+          "number": 1,
+          "x": 2823.391,
+          "y": 2591.317,
+          "itemTags": [],
+          "sourceConfidence": "Patch 1.3.0 source position projected; gameplay/visual spot checks still required",
+          "role": "Possible station wagon spawn"
+        },
+        {
+          "id": "patch130-04137e3ff54d6e2874",
+          "sourceId": "patch130:WaterTower_Gameplay_MP.umap.bin#BP_LevelLocationRandomizer - Myers Station Wagon:candidate-1",
+          "type": "stationWagon",
+          "number": 2,
+          "x": 1558.949,
+          "y": 1625.972,
+          "itemTags": [],
+          "sourceConfidence": "Patch 1.3.0 source position projected; gameplay/visual spot checks still required",
+          "role": "Possible station wagon spawn"
+        },
+        {
+          "id": "patch130-614f7ca08611594aaf",
+          "sourceId": "patch130:WaterTower_Gameplay_MP.umap.bin#BP_LevelLocationRandomizer - Myers Station Wagon:candidate-2",
+          "type": "stationWagon",
+          "number": 3,
+          "x": 2281.562,
+          "y": 1020.515,
+          "itemTags": [],
+          "sourceConfidence": "Patch 1.3.0 source position projected; gameplay/visual spot checks still required",
+          "role": "Possible station wagon spawn"
+        },
+        {
+          "id": "patch130-b72dabdbab42152016",
+          "sourceId": "patch130:WaterTower_Gameplay_MP.umap.bin#BP_LevelLocationRandomizer - Myers Station Wagon:candidate-3",
+          "type": "stationWagon",
+          "number": 4,
+          "x": 1735.801,
+          "y": 2907.177,
+          "itemTags": [],
+          "sourceConfidence": "Patch 1.3.0 source position projected; gameplay/visual spot checks still required",
+          "role": "Possible station wagon spawn"
+        },
+        {
+          "id": "patch130-4291a4ad9a25d7d934",
+          "sourceId": "patch130:WaterTower_Gameplay_MP.umap.bin#BP_LevelLocationRandomizer - Myers Station Wagon:candidate-4",
+          "type": "stationWagon",
+          "number": 5,
+          "x": 1988.0,
+          "y": 2136.27,
+          "itemTags": [],
+          "sourceConfidence": "Patch 1.3.0 source position projected; gameplay/visual spot checks still required",
+          "role": "Possible station wagon spawn"
+        },
+        {
+          "id": "patch130-d2131ec52876d5b362",
+          "sourceId": "patch130:WaterTower_Gameplay_MP.umap.bin#BP_LevelLocationRandomizer - Myers Station Wagon:candidate-5",
+          "type": "stationWagon",
+          "number": 6,
+          "x": 2993.219,
+          "y": 1860.818,
+          "itemTags": [],
+          "sourceConfidence": "Patch 1.3.0 source position projected; gameplay/visual spot checks still required",
+          "role": "Possible station wagon spawn"
+        },
+        {
+          "id": "patch130-11d103eae532973a75",
+          "sourceId": "patch130:WaterTower_PowerGrid.umap.bin#BP_CB_Radio_C_1:candidate-0",
+          "type": "cbRadio",
+          "number": 1,
+          "x": 1516.813,
+          "y": 1355.585,
+          "itemTags": [],
+          "sourceConfidence": "Patch 1.3.0 source position projected; gameplay/visual spot checks still required",
+          "role": "Possible CB Radio spawn"
+        },
+        {
+          "id": "patch130-3fa01e695a6a395060",
+          "sourceId": "patch130:WaterTower_PowerGrid.umap.bin#BP_CB_Radio_C_1:candidate-1",
+          "type": "cbRadio",
+          "number": 2,
+          "x": 2345.921,
+          "y": 2511.427,
+          "itemTags": [],
+          "sourceConfidence": "Patch 1.3.0 source position projected; gameplay/visual spot checks still required",
+          "role": "Possible CB Radio spawn"
+        },
+        {
+          "id": "patch130-41dcd515352db61d15",
+          "sourceId": "patch130:WaterTower_PowerGrid.umap.bin#BP_CB_Radio_C_1:candidate-2",
+          "type": "cbRadio",
+          "number": 3,
+          "x": 2428.052,
+          "y": 1435.284,
+          "itemTags": [],
+          "sourceConfidence": "Patch 1.3.0 source position projected; gameplay/visual spot checks still required",
+          "role": "Possible CB Radio spawn"
+        },
+        {
+          "id": "patch130-e20884c89486b4ac9d",
+          "sourceId": "patch130:WaterTower_PowerGrid.umap.bin#BP_CB_Radio_C_1:candidate-3",
+          "type": "cbRadio",
+          "number": 4,
+          "x": 2445.309,
+          "y": 644.9,
+          "itemTags": [],
+          "sourceConfidence": "Patch 1.3.0 source position projected; gameplay/visual spot checks still required",
+          "role": "Possible CB Radio spawn"
+        },
+        {
+          "id": "patch130-943e6f1c4a549395fa",
+          "sourceId": "patch130:WaterTower_PowerGrid.umap.bin#BP_CB_Radio_C_1:candidate-4",
+          "type": "cbRadio",
+          "number": 5,
+          "x": 997.184,
+          "y": 2151.162,
+          "itemTags": [],
+          "sourceConfidence": "Patch 1.3.0 source position projected; gameplay/visual spot checks still required",
+          "role": "Possible CB Radio spawn"
+        },
+        {
+          "id": "patch130-90320b0ceaa8ae1bd1",
+          "sourceId": "patch130:WaterTower_PowerGrid.umap.bin#BP_CB_Radio_C_1:candidate-5",
+          "type": "cbRadio",
+          "number": 6,
+          "x": 3369.765,
+          "y": 3022.79,
+          "itemTags": [],
+          "sourceConfidence": "Patch 1.3.0 source position projected; gameplay/visual spot checks still required",
+          "role": "Possible CB Radio spawn"
+        },
+        {
+          "id": "patch130-38dbc1a008da702d1e",
+          "sourceId": "patch130:WaterTower_PowerGrid.umap.bin#BP_CB_Radio_C_1:candidate-6",
+          "type": "cbRadio",
+          "number": 7,
+          "x": 2054.592,
+          "y": 3323.492,
+          "itemTags": [],
+          "sourceConfidence": "Patch 1.3.0 source position projected; gameplay/visual spot checks still required",
+          "role": "Possible CB Radio spawn"
+        },
+        {
+          "id": "patch130-1799995d4a4cb9ef9b",
+          "sourceId": "patch130:WaterTower_PowerGrid.umap.bin#BP_CB_Radio_C_1:candidate-7",
+          "type": "cbRadio",
+          "number": 8,
+          "x": 1325.962,
+          "y": 2588.542,
+          "itemTags": [],
+          "sourceConfidence": "Patch 1.3.0 source position projected; gameplay/visual spot checks still required",
+          "role": "Possible CB Radio spawn"
+        },
+        {
+          "id": "patch130-997af3c928b01c463e",
+          "sourceId": "patch130:WaterTower_PowerGrid.umap.bin#BP_CB_Radio_C_1:candidate-8",
+          "type": "cbRadio",
+          "number": 9,
+          "x": 1330.473,
+          "y": 2283.414,
+          "itemTags": [],
+          "sourceConfidence": "Patch 1.3.0 source position projected; gameplay/visual spot checks still required",
+          "role": "Possible CB Radio spawn"
+        },
+        {
+          "id": "patch130-21e279aee6ec19ff73",
+          "sourceId": "patch130:WaterTower_PowerGrid.umap.bin#BP_CB_Radio_C_1:candidate-9",
+          "type": "cbRadio",
+          "number": 10,
+          "x": 1593.124,
+          "y": 470.056,
+          "itemTags": [],
+          "sourceConfidence": "Patch 1.3.0 source position projected; gameplay/visual spot checks still required",
+          "role": "Possible CB Radio spawn"
+        },
+        {
+          "id": "patch130-d566031db912eb5bd6",
+          "sourceId": "patch130:WaterTower_PowerGrid.umap.bin#BP_CB_Radio_C_1:candidate-10",
+          "type": "cbRadio",
+          "number": 11,
+          "x": 2730.346,
+          "y": 1622.66,
+          "itemTags": [],
+          "sourceConfidence": "Patch 1.3.0 source position projected; gameplay/visual spot checks still required",
+          "role": "Possible CB Radio spawn"
         }
       ]
     },
@@ -7521,6 +8415,413 @@ window.HalloweenEscapeData = {
           "sourceLevel": "Map3_Roads.json",
           "sourceConfidence": "FModel owner/root projected; no known item-specific loot table or match activation",
           "role": "Searchable source with UNKNOWN loot, not a confirmed escape-supply location"
+        },
+        {
+          "id": "patch130-220871fcbb98f6f79d",
+          "sourceId": "Map3:Map3_Gameplay.json:BP_StormDrainEscape_C_1:storm_drain_escape",
+          "type": "drain",
+          "number": 1,
+          "x": 2571.645,
+          "y": 1539.799,
+          "itemTags": [],
+          "sourceConfidence": "Patch 1.3.0 source position projected; gameplay/visual spot checks still required",
+          "role": "Possible Sewer Hatch escape"
+        },
+        {
+          "id": "patch130-776255993019fc4721",
+          "sourceId": "Map3:Map3_Gameplay.json:BP_StormDrainEscape_C_11:storm_drain_escape",
+          "type": "drain",
+          "number": 2,
+          "x": 2646.298,
+          "y": 1172.149,
+          "itemTags": [],
+          "sourceConfidence": "Patch 1.3.0 source position projected; gameplay/visual spot checks still required",
+          "role": "Possible Sewer Hatch escape"
+        },
+        {
+          "id": "patch130-24b86b6e4ae9d82063",
+          "sourceId": "Map3:Map3_Gameplay.json:BP_StormDrainEscape_C_13:storm_drain_escape",
+          "type": "drain",
+          "number": 3,
+          "x": 850.664,
+          "y": 2893.295,
+          "itemTags": [],
+          "sourceConfidence": "Patch 1.3.0 source position projected; gameplay/visual spot checks still required",
+          "role": "Possible Sewer Hatch escape"
+        },
+        {
+          "id": "patch130-4f361e6add2e2d8706",
+          "sourceId": "Map3:Map3_Gameplay.json:BP_StormDrainEscape_C_3:storm_drain_escape",
+          "type": "drain",
+          "number": 4,
+          "x": 1988.007,
+          "y": 2237.478,
+          "itemTags": [],
+          "sourceConfidence": "Patch 1.3.0 source position projected; gameplay/visual spot checks still required",
+          "role": "Possible Sewer Hatch escape"
+        },
+        {
+          "id": "patch130-6097c682f324527a93",
+          "sourceId": "Map3:Map3_Gameplay.json:BP_StormDrainEscape_C_5:storm_drain_escape",
+          "type": "drain",
+          "number": 5,
+          "x": 2879.175,
+          "y": 1914.715,
+          "itemTags": [],
+          "sourceConfidence": "Patch 1.3.0 source position projected; gameplay/visual spot checks still required",
+          "role": "Possible Sewer Hatch escape"
+        },
+        {
+          "id": "patch130-d9ce2169e264f6489e",
+          "sourceId": "Map3:Map3_Gameplay.json:BP_StormDrainEscape_C_7:storm_drain_escape",
+          "type": "drain",
+          "number": 6,
+          "x": 914.251,
+          "y": 2157.502,
+          "itemTags": [],
+          "sourceConfidence": "Patch 1.3.0 source position projected; gameplay/visual spot checks still required",
+          "role": "Possible Sewer Hatch escape"
+        },
+        {
+          "id": "patch130-96b4c75bb084f4957e",
+          "sourceId": "Map3:Map3_Gameplay.json:BP_StormDrainEscape_C_9:storm_drain_escape",
+          "type": "drain",
+          "number": 7,
+          "x": 1496.445,
+          "y": 1231.773,
+          "itemTags": [],
+          "sourceConfidence": "Patch 1.3.0 source position projected; gameplay/visual spot checks still required",
+          "role": "Possible Sewer Hatch escape"
+        },
+        {
+          "id": "patch130-cc8f7d041cf4e0c04f",
+          "sourceId": "patch130:Map3_Gameplay_MP.umap.bin#BP_LevelLocationRandomizer - Car Escape:candidate-5",
+          "type": "car",
+          "number": 6,
+          "x": 793.16,
+          "y": 3061.599,
+          "itemTags": [],
+          "sourceConfidence": "Patch 1.3.0 source position projected; gameplay/visual spot checks still required",
+          "role": "Possible civilian escape sedan spawn"
+        },
+        {
+          "id": "patch130-c98af84d39493583bd",
+          "sourceId": "patch130:Map3_Gameplay_MP.umap.bin#BP_LevelLocationRandomizer - Car Escape:candidate-6",
+          "type": "car",
+          "number": 7,
+          "x": 1849.898,
+          "y": 2985.786,
+          "itemTags": [],
+          "sourceConfidence": "Patch 1.3.0 source position projected; gameplay/visual spot checks still required",
+          "role": "Possible civilian escape sedan spawn"
+        },
+        {
+          "id": "patch130-432a4638a289bf9455",
+          "sourceId": "patch130:Map3_Gameplay_MP.umap.bin#BP_LevelLocationRandomizer - Bicycles:candidate-0",
+          "type": "bicycle",
+          "number": 1,
+          "x": 1069.659,
+          "y": 1751.052,
+          "itemTags": [],
+          "sourceConfidence": "Patch 1.3.0 source position projected; gameplay/visual spot checks still required",
+          "role": "Possible bicycle spawn"
+        },
+        {
+          "id": "patch130-4f032cbc5a16a467d4",
+          "sourceId": "patch130:Map3_Gameplay_MP.umap.bin#BP_LevelLocationRandomizer - Bicycles:candidate-1",
+          "type": "bicycle",
+          "number": 2,
+          "x": 2056.667,
+          "y": 1979.925,
+          "itemTags": [],
+          "sourceConfidence": "Patch 1.3.0 source position projected; gameplay/visual spot checks still required",
+          "role": "Possible bicycle spawn"
+        },
+        {
+          "id": "patch130-980f8308950097590a",
+          "sourceId": "patch130:Map3_Gameplay_MP.umap.bin#BP_LevelLocationRandomizer - Bicycles:candidate-2",
+          "type": "bicycle",
+          "number": 3,
+          "x": 1774.602,
+          "y": 2084.703,
+          "itemTags": [],
+          "sourceConfidence": "Patch 1.3.0 source position projected; gameplay/visual spot checks still required",
+          "role": "Possible bicycle spawn"
+        },
+        {
+          "id": "patch130-cdde4746aa7777b78f",
+          "sourceId": "patch130:Map3_Gameplay_MP.umap.bin#BP_LevelLocationRandomizer - Bicycles:candidate-3",
+          "type": "bicycle",
+          "number": 4,
+          "x": 3331.895,
+          "y": 1015.526,
+          "itemTags": [],
+          "sourceConfidence": "Patch 1.3.0 source position projected; gameplay/visual spot checks still required",
+          "role": "Possible bicycle spawn"
+        },
+        {
+          "id": "patch130-678804987cf7236a00",
+          "sourceId": "patch130:Map3_Gameplay_MP.umap.bin#BP_LevelLocationRandomizer - Bicycles:candidate-4",
+          "type": "bicycle",
+          "number": 5,
+          "x": 1558.201,
+          "y": 1067.89,
+          "itemTags": [],
+          "sourceConfidence": "Patch 1.3.0 source position projected; gameplay/visual spot checks still required",
+          "role": "Possible bicycle spawn"
+        },
+        {
+          "id": "patch130-eb77685d362b1ff12a",
+          "sourceId": "patch130:Map3_Gameplay_MP.umap.bin#BP_LevelLocationRandomizer - Bicycles:candidate-5",
+          "type": "bicycle",
+          "number": 6,
+          "x": 3315.187,
+          "y": 1692.282,
+          "itemTags": [],
+          "sourceConfidence": "Patch 1.3.0 source position projected; gameplay/visual spot checks still required",
+          "role": "Possible bicycle spawn"
+        },
+        {
+          "id": "patch130-f6ff9d6ff775319b9a",
+          "sourceId": "patch130:Map3_Gameplay_MP.umap.bin#BP_LevelLocationRandomizer - Bicycles:candidate-6",
+          "type": "bicycle",
+          "number": 7,
+          "x": 1924.55,
+          "y": 3036.557,
+          "itemTags": [],
+          "sourceConfidence": "Patch 1.3.0 source position projected; gameplay/visual spot checks still required",
+          "role": "Possible bicycle spawn"
+        },
+        {
+          "id": "patch130-bb8daa83eddd5cb4a3",
+          "sourceId": "patch130:Map3_Gameplay_MP.umap.bin#BP_LevelLocationRandomizer - Bicycles:candidate-7",
+          "type": "bicycle",
+          "number": 8,
+          "x": 1216.022,
+          "y": 3371.053,
+          "itemTags": [],
+          "sourceConfidence": "Patch 1.3.0 source position projected; gameplay/visual spot checks still required",
+          "role": "Possible bicycle spawn"
+        },
+        {
+          "id": "patch130-742151ee5d63538721",
+          "sourceId": "patch130:Map3_Gameplay_MP.umap.bin#BP_LevelLocationRandomizer - Bicycles:candidate-8",
+          "type": "bicycle",
+          "number": 9,
+          "x": 2841.248,
+          "y": 2863.235,
+          "itemTags": [],
+          "sourceConfidence": "Patch 1.3.0 source position projected; gameplay/visual spot checks still required",
+          "role": "Possible bicycle spawn"
+        },
+        {
+          "id": "patch130-192e217fd9956e6de4",
+          "sourceId": "patch130:Map3_Gameplay_MP.umap.bin#BP_LevelLocationRandomizer - Bicycles:candidate-9",
+          "type": "bicycle",
+          "number": 10,
+          "x": 3428.284,
+          "y": 2402.644,
+          "itemTags": [],
+          "sourceConfidence": "Patch 1.3.0 source position projected; gameplay/visual spot checks still required",
+          "role": "Possible bicycle spawn"
+        },
+        {
+          "id": "patch130-38dc16861a115fda44",
+          "sourceId": "patch130:Map3_Gameplay_MP.umap.bin#BP_LevelLocationRandomizer - Bicycles:candidate-10",
+          "type": "bicycle",
+          "number": 11,
+          "x": 2781.606,
+          "y": 2080.876,
+          "itemTags": [],
+          "sourceConfidence": "Patch 1.3.0 source position projected; gameplay/visual spot checks still required",
+          "role": "Possible bicycle spawn"
+        },
+        {
+          "id": "patch130-270e0c07fe776f109f",
+          "sourceId": "patch130:Map3_Gameplay_MP.umap.bin#BP_LevelLocationRandomizer - Myers Station Wagon:candidate-0",
+          "type": "stationWagon",
+          "number": 1,
+          "x": 1913.477,
+          "y": 3411.902,
+          "itemTags": [],
+          "sourceConfidence": "Patch 1.3.0 source position projected; gameplay/visual spot checks still required",
+          "role": "Possible station wagon spawn"
+        },
+        {
+          "id": "patch130-6893657d88929e0624",
+          "sourceId": "patch130:Map3_Gameplay_MP.umap.bin#BP_LevelLocationRandomizer - Myers Station Wagon:candidate-1",
+          "type": "stationWagon",
+          "number": 2,
+          "x": 2780.574,
+          "y": 2643.902,
+          "itemTags": [],
+          "sourceConfidence": "Patch 1.3.0 source position projected; gameplay/visual spot checks still required",
+          "role": "Possible station wagon spawn"
+        },
+        {
+          "id": "patch130-b1560bd6101e3d927c",
+          "sourceId": "patch130:Map3_Gameplay_MP.umap.bin#BP_LevelLocationRandomizer - Myers Station Wagon:candidate-2",
+          "type": "stationWagon",
+          "number": 3,
+          "x": 2458.509,
+          "y": 1017.063,
+          "itemTags": [],
+          "sourceConfidence": "Patch 1.3.0 source position projected; gameplay/visual spot checks still required",
+          "role": "Possible station wagon spawn"
+        },
+        {
+          "id": "patch130-8bebc0ee06c0998f74",
+          "sourceId": "patch130:Map3_Gameplay_MP.umap.bin#BP_LevelLocationRandomizer - Myers Station Wagon:candidate-3",
+          "type": "stationWagon",
+          "number": 4,
+          "x": 2339.593,
+          "y": 1553.837,
+          "itemTags": [],
+          "sourceConfidence": "Patch 1.3.0 source position projected; gameplay/visual spot checks still required",
+          "role": "Possible station wagon spawn"
+        },
+        {
+          "id": "patch130-69ab3297e9641a6abf",
+          "sourceId": "patch130:Map3_Gameplay_MP.umap.bin#BP_LevelLocationRandomizer - Myers Station Wagon:candidate-4",
+          "type": "stationWagon",
+          "number": 5,
+          "x": 1356.347,
+          "y": 2647.446,
+          "itemTags": [],
+          "sourceConfidence": "Patch 1.3.0 source position projected; gameplay/visual spot checks still required",
+          "role": "Possible station wagon spawn"
+        },
+        {
+          "id": "patch130-9c9adb5dfb434cfe2b",
+          "sourceId": "patch130:Map3_PowerGrid.umap.bin#BP_CB_Radio_C_1:candidate-0",
+          "type": "cbRadio",
+          "number": 1,
+          "x": 1889.528,
+          "y": 1734.689,
+          "itemTags": [],
+          "sourceConfidence": "Patch 1.3.0 source position projected; gameplay/visual spot checks still required",
+          "role": "Possible CB Radio spawn"
+        },
+        {
+          "id": "patch130-93da76d41cfceecf9c",
+          "sourceId": "patch130:Map3_PowerGrid.umap.bin#BP_CB_Radio_C_1:candidate-1",
+          "type": "cbRadio",
+          "number": 2,
+          "x": 2588.987,
+          "y": 2392.857,
+          "itemTags": [],
+          "sourceConfidence": "Patch 1.3.0 source position projected; gameplay/visual spot checks still required",
+          "role": "Possible CB Radio spawn"
+        },
+        {
+          "id": "patch130-3faf3b57e32ddbef3a",
+          "sourceId": "patch130:Map3_PowerGrid.umap.bin#BP_CB_Radio_C_1:candidate-2",
+          "type": "cbRadio",
+          "number": 3,
+          "x": 2603.851,
+          "y": 3303.721,
+          "itemTags": [],
+          "sourceConfidence": "Patch 1.3.0 source position projected; gameplay/visual spot checks still required",
+          "role": "Possible CB Radio spawn"
+        },
+        {
+          "id": "patch130-de92b19048f1b25f2e",
+          "sourceId": "patch130:Map3_PowerGrid.umap.bin#BP_CB_Radio_C_1:candidate-3",
+          "type": "cbRadio",
+          "number": 4,
+          "x": 1956.419,
+          "y": 3094.131,
+          "itemTags": [],
+          "sourceConfidence": "Patch 1.3.0 source position projected; gameplay/visual spot checks still required",
+          "role": "Possible CB Radio spawn"
+        },
+        {
+          "id": "patch130-43878a6a2ca36899fc",
+          "sourceId": "patch130:Map3_PowerGrid.umap.bin#BP_CB_Radio_C_1:candidate-4",
+          "type": "cbRadio",
+          "number": 5,
+          "x": 1642.815,
+          "y": 2911.63,
+          "itemTags": [],
+          "sourceConfidence": "Patch 1.3.0 source position projected; gameplay/visual spot checks still required",
+          "role": "Possible CB Radio spawn"
+        },
+        {
+          "id": "patch130-b12bc2090c5701866c",
+          "sourceId": "patch130:Map3_PowerGrid.umap.bin#BP_CB_Radio_C_1:candidate-5",
+          "type": "cbRadio",
+          "number": 6,
+          "x": 1234.994,
+          "y": 2248.175,
+          "itemTags": [],
+          "sourceConfidence": "Patch 1.3.0 source position projected; gameplay/visual spot checks still required",
+          "role": "Possible CB Radio spawn"
+        },
+        {
+          "id": "patch130-46a96bf66eeb70fcf4",
+          "sourceId": "patch130:Map3_PowerGrid.umap.bin#BP_CB_Radio_C_1:candidate-6",
+          "type": "cbRadio",
+          "number": 7,
+          "x": 1949.631,
+          "y": 1094.407,
+          "itemTags": [],
+          "sourceConfidence": "Patch 1.3.0 source position projected; gameplay/visual spot checks still required",
+          "role": "Possible CB Radio spawn"
+        },
+        {
+          "id": "patch130-b965a354944601b1a0",
+          "sourceId": "patch130:Map3_PowerGrid.umap.bin#BP_CB_Radio_C_1:candidate-7",
+          "type": "cbRadio",
+          "number": 8,
+          "x": 3320.981,
+          "y": 1847.494,
+          "itemTags": [],
+          "sourceConfidence": "Patch 1.3.0 source position projected; gameplay/visual spot checks still required",
+          "role": "Possible CB Radio spawn"
+        },
+        {
+          "id": "patch130-e6e16b8a5149f9c1d3",
+          "sourceId": "patch130:Map3_PowerGrid.umap.bin#BP_CB_Radio_C_1:candidate-8",
+          "type": "cbRadio",
+          "number": 9,
+          "x": 3207.35,
+          "y": 2133.058,
+          "itemTags": [],
+          "sourceConfidence": "Patch 1.3.0 source position projected; gameplay/visual spot checks still required",
+          "role": "Possible CB Radio spawn"
+        },
+        {
+          "id": "patch130-b89885ec119869f6c5",
+          "sourceId": "patch130:Map3_PowerGrid.umap.bin#BP_CB_Radio_C_1:candidate-9",
+          "type": "cbRadio",
+          "number": 10,
+          "x": 2918.153,
+          "y": 2183.432,
+          "itemTags": [],
+          "sourceConfidence": "Patch 1.3.0 source position projected; gameplay/visual spot checks still required",
+          "role": "Possible CB Radio spawn"
+        },
+        {
+          "id": "patch130-3c571a3fbabd15b62e",
+          "sourceId": "patch130:Map3_PowerGrid.umap.bin#BP_CB_Radio_C_1:candidate-10",
+          "type": "cbRadio",
+          "number": 11,
+          "x": 2201.518,
+          "y": 3182.162,
+          "itemTags": [],
+          "sourceConfidence": "Patch 1.3.0 source position projected; gameplay/visual spot checks still required",
+          "role": "Possible CB Radio spawn"
+        },
+        {
+          "id": "patch130-337b7d808295f54d35",
+          "sourceId": "patch130:Map3_PowerGrid.umap.bin#BP_CB_Radio_C_1:candidate-11",
+          "type": "cbRadio",
+          "number": 12,
+          "x": 2141.399,
+          "y": 3197.522,
+          "itemTags": [],
+          "sourceConfidence": "Patch 1.3.0 source position projected; gameplay/visual spot checks still required",
+          "role": "Possible CB Radio spawn"
         }
       ]
     },
@@ -8014,19 +9315,6 @@ window.HalloweenEscapeData = {
           "role": "Possible escape-item source actor, randomized; not guaranteed"
         },
         {
-          "id": "source-ec4ecc1970d2585c8a",
-          "sourceId": "Map2:Map2_Gameplay.json:BP_ItemSpawner_C_113",
-          "type": "item",
-          "number": 13,
-          "x": 2334.429,
-          "y": 1273.981,
-          "itemTags": [
-            "ID.Item.BoltCutters.Default"
-          ],
-          "sourceConfidence": "Source actor position projected; gameplay/visual spot checks still required",
-          "role": "Possible escape-item source actor, randomized; not guaranteed"
-        },
-        {
           "id": "source-6f0053bd6ab7625fcc",
           "sourceId": "Map2:Map2_Gameplay.json:BP_ItemSpawner_C_114",
           "type": "item",
@@ -8230,32 +9518,6 @@ window.HalloweenEscapeData = {
           "number": 29,
           "x": 1123.383,
           "y": 2511.796,
-          "itemTags": [
-            "ID.Item.BoltCutters.Default"
-          ],
-          "sourceConfidence": "Source actor position projected; gameplay/visual spot checks still required",
-          "role": "Possible escape-item source actor, randomized; not guaranteed"
-        },
-        {
-          "id": "source-5686ca311ba748ea85",
-          "sourceId": "Map2:Map2_Gameplay.json:BP_ItemSpawner_C_132",
-          "type": "item",
-          "number": 30,
-          "x": 1160.503,
-          "y": 2385.06,
-          "itemTags": [
-            "ID.Item.BoltCutters.Default"
-          ],
-          "sourceConfidence": "Source actor position projected; gameplay/visual spot checks still required",
-          "role": "Possible escape-item source actor, randomized; not guaranteed"
-        },
-        {
-          "id": "source-8209b389087d3f59f3",
-          "sourceId": "Map2:Map2_Gameplay.json:BP_ItemSpawner_C_133",
-          "type": "item",
-          "number": 31,
-          "x": 1234.763,
-          "y": 2522.479,
           "itemTags": [
             "ID.Item.BoltCutters.Default"
           ],
@@ -8503,8 +9765,8 @@ window.HalloweenEscapeData = {
           "sourceId": "Map2:Map2_Gameplay.json:BP_ItemSpawner_C_175",
           "type": "item",
           "number": 48,
-          "x": 1782.529,
-          "y": 1163.682,
+          "x": 1771.586,
+          "y": 1163.522,
           "itemTags": [
             "ID.Item.CellarKey.Default",
             "ID.Item.SedanKey.Default",
@@ -8563,8 +9825,8 @@ window.HalloweenEscapeData = {
           "sourceId": "Map2:Map2_Gameplay.json:BP_ItemSpawner_C_179",
           "type": "item",
           "number": 52,
-          "x": 1684.211,
-          "y": 1101.884,
+          "x": 1683.906,
+          "y": 1129.252,
           "itemTags": [
             "ID.Item.CellarKey.Default",
             "ID.Item.SedanKey.Default",
@@ -9413,8 +10675,8 @@ window.HalloweenEscapeData = {
           "sourceId": "Map2:Map2_Gameplay.json:BP_ItemSpawner_C_233",
           "type": "item",
           "number": 109,
-          "x": 3638.114,
-          "y": 2350.041,
+          "x": 3637.802,
+          "y": 2360.515,
           "itemTags": [
             "ID.Item.CellarKey.Default",
             "ID.Item.SedanKey.Default",
@@ -9679,8 +10941,8 @@ window.HalloweenEscapeData = {
           "sourceId": "Map2:Map2_Gameplay.json:BP_ItemSpawner_C_251",
           "type": "item",
           "number": 127,
-          "x": 1267.902,
-          "y": 2582.521,
+          "x": 1264.775,
+          "y": 2584.71,
           "itemTags": [
             "ID.Item.CellarKey.Default",
             "ID.Item.SedanKey.Default",
@@ -10349,6 +11611,415 @@ window.HalloweenEscapeData = {
           "sourceLevel": "Map2_Gameplay_MP.json",
           "sourceConfidence": "FModel owner/root projected; no known item-specific loot table or match activation",
           "role": "Searchable source with UNKNOWN loot, not a confirmed escape-supply location"
+        },
+        {
+          "id": "patch130-4be8a1b42103fb8ee2",
+          "sourceId": "Map2:Map2_Gameplay.json:BP_StormDrainEscape_C_0:storm_drain_escape",
+          "type": "drain",
+          "number": 1,
+          "x": 1451.409,
+          "y": 3143.638,
+          "itemTags": [],
+          "sourceConfidence": "Patch 1.3.0 source position projected; gameplay/visual spot checks still required",
+          "role": "Possible Sewer Hatch escape"
+        },
+        {
+          "id": "patch130-adbd2953abebe9dbb5",
+          "sourceId": "Map2:Map2_Gameplay.json:BP_StormDrainEscape_C_1:storm_drain_escape",
+          "type": "drain",
+          "number": 2,
+          "x": 1340.089,
+          "y": 2659.115,
+          "itemTags": [],
+          "sourceConfidence": "Patch 1.3.0 source position projected; gameplay/visual spot checks still required",
+          "role": "Possible Sewer Hatch escape"
+        },
+        {
+          "id": "patch130-0bb57972f33c27afd7",
+          "sourceId": "Map2:Map2_Gameplay.json:BP_StormDrainEscape_C_2:storm_drain_escape",
+          "type": "drain",
+          "number": 3,
+          "x": 2151.607,
+          "y": 2675.363,
+          "itemTags": [],
+          "sourceConfidence": "Patch 1.3.0 source position projected; gameplay/visual spot checks still required",
+          "role": "Possible Sewer Hatch escape"
+        },
+        {
+          "id": "patch130-c1af0f865ccbab047a",
+          "sourceId": "Map2:Map2_Gameplay.json:BP_StormDrainEscape_C_3:storm_drain_escape",
+          "type": "drain",
+          "number": 4,
+          "x": 2080.416,
+          "y": 3223.253,
+          "itemTags": [],
+          "sourceConfidence": "Patch 1.3.0 source position projected; gameplay/visual spot checks still required",
+          "role": "Possible Sewer Hatch escape"
+        },
+        {
+          "id": "patch130-b8bb5d1459d2bd119c",
+          "sourceId": "Map2:Map2_Gameplay.json:BP_StormDrainEscape_C_4:storm_drain_escape",
+          "type": "drain",
+          "number": 5,
+          "x": 2312.23,
+          "y": 1111.704,
+          "itemTags": [],
+          "sourceConfidence": "Patch 1.3.0 source position projected; gameplay/visual spot checks still required",
+          "role": "Possible Sewer Hatch escape"
+        },
+        {
+          "id": "patch130-b3d11e48165b63312a",
+          "sourceId": "Map2:Map2_Gameplay.json:BP_StormDrainEscape_C_5:storm_drain_escape",
+          "type": "drain",
+          "number": 6,
+          "x": 3783.507,
+          "y": 1546.943,
+          "itemTags": [],
+          "sourceConfidence": "Patch 1.3.0 source position projected; gameplay/visual spot checks still required",
+          "role": "Possible Sewer Hatch escape"
+        },
+        {
+          "id": "patch130-383d34af0dfdc1dab2",
+          "sourceId": "patch130:Map2_Gameplay_MP.umap.bin#BP_LevelLocationRandomizer - Bicycles:candidate-0",
+          "type": "bicycle",
+          "number": 1,
+          "x": 2417.6,
+          "y": 545.456,
+          "itemTags": [],
+          "sourceConfidence": "Patch 1.3.0 source position projected; gameplay/visual spot checks still required",
+          "role": "Possible bicycle spawn"
+        },
+        {
+          "id": "patch130-808b220a915a53589b",
+          "sourceId": "patch130:Map2_Gameplay_MP.umap.bin#BP_LevelLocationRandomizer - Bicycles:candidate-1",
+          "type": "bicycle",
+          "number": 2,
+          "x": 3509.502,
+          "y": 1774.591,
+          "itemTags": [],
+          "sourceConfidence": "Patch 1.3.0 source position projected; gameplay/visual spot checks still required",
+          "role": "Possible bicycle spawn"
+        },
+        {
+          "id": "patch130-7d77a355b9abe2e5e6",
+          "sourceId": "patch130:Map2_Gameplay_MP.umap.bin#BP_LevelLocationRandomizer - Bicycles:candidate-2",
+          "type": "bicycle",
+          "number": 3,
+          "x": 1608.259,
+          "y": 1648.462,
+          "itemTags": [],
+          "sourceConfidence": "Patch 1.3.0 source position projected; gameplay/visual spot checks still required",
+          "role": "Possible bicycle spawn"
+        },
+        {
+          "id": "patch130-b390ec873f58edc6ae",
+          "sourceId": "patch130:Map2_Gameplay_MP.umap.bin#BP_LevelLocationRandomizer - Bicycles:candidate-3",
+          "type": "bicycle",
+          "number": 4,
+          "x": 2182.315,
+          "y": 2270.622,
+          "itemTags": [],
+          "sourceConfidence": "Patch 1.3.0 source position projected; gameplay/visual spot checks still required",
+          "role": "Possible bicycle spawn"
+        },
+        {
+          "id": "patch130-5a0ecaff28deaf83ae",
+          "sourceId": "patch130:Map2_Gameplay_MP.umap.bin#BP_LevelLocationRandomizer - Bicycles:candidate-4",
+          "type": "bicycle",
+          "number": 5,
+          "x": 1888.403,
+          "y": 3072.625,
+          "itemTags": [],
+          "sourceConfidence": "Patch 1.3.0 source position projected; gameplay/visual spot checks still required",
+          "role": "Possible bicycle spawn"
+        },
+        {
+          "id": "patch130-4d6fbc312602aca810",
+          "sourceId": "patch130:Map2_Gameplay_MP.umap.bin#BP_LevelLocationRandomizer - Bicycles:candidate-5",
+          "type": "bicycle",
+          "number": 6,
+          "x": 2244.067,
+          "y": 3202.697,
+          "itemTags": [],
+          "sourceConfidence": "Patch 1.3.0 source position projected; gameplay/visual spot checks still required",
+          "role": "Possible bicycle spawn"
+        },
+        {
+          "id": "patch130-18ce41cf61867f354b",
+          "sourceId": "patch130:Map2_Gameplay_MP.umap.bin#BP_LevelLocationRandomizer - Bicycles:candidate-6",
+          "type": "bicycle",
+          "number": 7,
+          "x": 1131.894,
+          "y": 2122.416,
+          "itemTags": [],
+          "sourceConfidence": "Patch 1.3.0 source position projected; gameplay/visual spot checks still required",
+          "role": "Possible bicycle spawn"
+        },
+        {
+          "id": "patch130-4484396fe23a95dcab",
+          "sourceId": "patch130:Map2_Gameplay_MP.umap.bin#BP_LevelLocationRandomizer - Bicycles:candidate-7",
+          "type": "bicycle",
+          "number": 8,
+          "x": 1145.964,
+          "y": 792.779,
+          "itemTags": [],
+          "sourceConfidence": "Patch 1.3.0 source position projected; gameplay/visual spot checks still required",
+          "role": "Possible bicycle spawn"
+        },
+        {
+          "id": "patch130-1bafa17960107d8be4",
+          "sourceId": "patch130:Map2_Gameplay_MP.umap.bin#BP_LevelLocationRandomizer - Bicycles:candidate-8",
+          "type": "bicycle",
+          "number": 9,
+          "x": 3222.886,
+          "y": 820.138,
+          "itemTags": [],
+          "sourceConfidence": "Patch 1.3.0 source position projected; gameplay/visual spot checks still required",
+          "role": "Possible bicycle spawn"
+        },
+        {
+          "id": "patch130-e55a3720540ebab130",
+          "sourceId": "patch130:Map2_Gameplay_MP.umap.bin#BP_LevelLocationRandomizer - Bicycles:candidate-9",
+          "type": "bicycle",
+          "number": 10,
+          "x": 2931.111,
+          "y": 1732.961,
+          "itemTags": [],
+          "sourceConfidence": "Patch 1.3.0 source position projected; gameplay/visual spot checks still required",
+          "role": "Possible bicycle spawn"
+        },
+        {
+          "id": "patch130-42025429a61a81f782",
+          "sourceId": "patch130:Map2_Gameplay_MP.umap.bin#BP_LevelLocationRandomizer - Bicycles:candidate-10",
+          "type": "bicycle",
+          "number": 11,
+          "x": 3340.564,
+          "y": 2612.601,
+          "itemTags": [],
+          "sourceConfidence": "Patch 1.3.0 source position projected; gameplay/visual spot checks still required",
+          "role": "Possible bicycle spawn"
+        },
+        {
+          "id": "patch130-4f064d567b6fa809a3",
+          "sourceId": "patch130:Map2_Gameplay_MP.umap.bin#BP_LevelLocationRandomizer - Myers Station Wagon:candidate-0",
+          "type": "stationWagon",
+          "number": 1,
+          "x": 2631.937,
+          "y": 3078.41,
+          "itemTags": [],
+          "sourceConfidence": "Patch 1.3.0 source position projected; gameplay/visual spot checks still required",
+          "role": "Possible station wagon spawn"
+        },
+        {
+          "id": "patch130-a7d185d4c6305d9f36",
+          "sourceId": "patch130:Map2_Gameplay_MP.umap.bin#BP_LevelLocationRandomizer - Myers Station Wagon:candidate-1",
+          "type": "stationWagon",
+          "number": 2,
+          "x": 1149.872,
+          "y": 1462.678,
+          "itemTags": [],
+          "sourceConfidence": "Patch 1.3.0 source position projected; gameplay/visual spot checks still required",
+          "role": "Possible station wagon spawn"
+        },
+        {
+          "id": "patch130-d09d40d0da75ef72c9",
+          "sourceId": "patch130:Map2_Gameplay_MP.umap.bin#BP_LevelLocationRandomizer - Myers Station Wagon:candidate-2",
+          "type": "stationWagon",
+          "number": 3,
+          "x": 3234.18,
+          "y": 1264.117,
+          "itemTags": [],
+          "sourceConfidence": "Patch 1.3.0 source position projected; gameplay/visual spot checks still required",
+          "role": "Possible station wagon spawn"
+        },
+        {
+          "id": "patch130-49f894b35dd82002b6",
+          "sourceId": "patch130:Map2_Gameplay_MP.umap.bin#BP_LevelLocationRandomizer - Escape Car:candidate-6",
+          "type": "car",
+          "number": 7,
+          "x": 1750.475,
+          "y": 1466.343,
+          "itemTags": [],
+          "sourceConfidence": "Patch 1.3.0 source position projected; gameplay/visual spot checks still required",
+          "role": "Possible civilian escape sedan spawn"
+        },
+        {
+          "id": "patch130-1a6ff21c1b9f41edf8",
+          "sourceId": "patch130:Map2_Gameplay_MP.umap.bin#BP_LevelLocationRandomizer - Escape Car:candidate-7",
+          "type": "car",
+          "number": 8,
+          "x": 1411.227,
+          "y": 986.392,
+          "itemTags": [],
+          "sourceConfidence": "Patch 1.3.0 source position projected; gameplay/visual spot checks still required",
+          "role": "Possible civilian escape sedan spawn"
+        },
+        {
+          "id": "patch130-fd967b87f2747e4ed3",
+          "sourceId": "patch130:Map2_Gameplay_MP.umap.bin#BP_LevelLocationRandomizer - Escape Car:candidate-8",
+          "type": "car",
+          "number": 9,
+          "x": 978.176,
+          "y": 1353.782,
+          "itemTags": [],
+          "sourceConfidence": "Patch 1.3.0 source position projected; gameplay/visual spot checks still required",
+          "role": "Possible civilian escape sedan spawn"
+        },
+        {
+          "id": "patch130-bfee386a6eef5b6ff1",
+          "sourceId": "patch130:Map2_Gameplay_MP.umap.bin#BP_LevelLocationRandomizer - Escape Car:candidate-9",
+          "type": "car",
+          "number": 10,
+          "x": 1983.961,
+          "y": 2665.245,
+          "itemTags": [],
+          "sourceConfidence": "Patch 1.3.0 source position projected; gameplay/visual spot checks still required",
+          "role": "Possible civilian escape sedan spawn"
+        },
+        {
+          "id": "patch130-c07a05878f8cfcf9be",
+          "sourceId": "patch130:Map2_Gameplay_MP.umap.bin#BP_LevelLocationRandomizer - Escape Car:candidate-10",
+          "type": "car",
+          "number": 11,
+          "x": 3378.159,
+          "y": 2941.267,
+          "itemTags": [],
+          "sourceConfidence": "Patch 1.3.0 source position projected; gameplay/visual spot checks still required",
+          "role": "Possible civilian escape sedan spawn"
+        },
+        {
+          "id": "patch130-adc64e074b418d9813",
+          "sourceId": "Map2:Map2_Buildings.json:BP_ItemSpawner_C_1",
+          "type": "item",
+          "number": 165,
+          "x": 884.101,
+          "y": 836.553,
+          "itemTags": [
+            "ID.Item.BoltCutters.Default"
+          ],
+          "sourceConfidence": "Patch 1.3.0 source position projected; gameplay/visual spot checks still required",
+          "role": "Possible escape-item source actor, randomized; not guaranteed"
+        },
+        {
+          "id": "patch130-f752f72093dcc4afdc",
+          "sourceId": "patch130:Map2_PowerGrid.umap.bin#BP_CB_Radio_C_0:candidate-0",
+          "type": "cbRadio",
+          "number": 1,
+          "x": 982.998,
+          "y": 979.547,
+          "itemTags": [],
+          "sourceConfidence": "Patch 1.3.0 source position projected; gameplay/visual spot checks still required",
+          "role": "Possible CB Radio spawn"
+        },
+        {
+          "id": "patch130-27ce7cd663e63573ef",
+          "sourceId": "patch130:Map2_PowerGrid.umap.bin#BP_CB_Radio_C_0:candidate-1",
+          "type": "cbRadio",
+          "number": 2,
+          "x": 2376.327,
+          "y": 1375.13,
+          "itemTags": [],
+          "sourceConfidence": "Patch 1.3.0 source position projected; gameplay/visual spot checks still required",
+          "role": "Possible CB Radio spawn"
+        },
+        {
+          "id": "patch130-8bbb67d51f7af30e22",
+          "sourceId": "patch130:Map2_PowerGrid.umap.bin#BP_CB_Radio_C_0:candidate-2",
+          "type": "cbRadio",
+          "number": 3,
+          "x": 2369.292,
+          "y": 1255.846,
+          "itemTags": [],
+          "sourceConfidence": "Patch 1.3.0 source position projected; gameplay/visual spot checks still required",
+          "role": "Possible CB Radio spawn"
+        },
+        {
+          "id": "patch130-0583a7b2adc7cab42e",
+          "sourceId": "patch130:Map2_PowerGrid.umap.bin#BP_CB_Radio_C_0:candidate-3",
+          "type": "cbRadio",
+          "number": 4,
+          "x": 2768.574,
+          "y": 1401.864,
+          "itemTags": [],
+          "sourceConfidence": "Patch 1.3.0 source position projected; gameplay/visual spot checks still required",
+          "role": "Possible CB Radio spawn"
+        },
+        {
+          "id": "patch130-eb7271729446f49a33",
+          "sourceId": "patch130:Map2_PowerGrid.umap.bin#BP_CB_Radio_C_0:candidate-4",
+          "type": "cbRadio",
+          "number": 5,
+          "x": 1277.453,
+          "y": 2511.405,
+          "itemTags": [],
+          "sourceConfidence": "Patch 1.3.0 source position projected; gameplay/visual spot checks still required",
+          "role": "Possible CB Radio spawn"
+        },
+        {
+          "id": "patch130-16019b82d694bb8e52",
+          "sourceId": "patch130:Map2_PowerGrid.umap.bin#BP_CB_Radio_C_0:candidate-5",
+          "type": "cbRadio",
+          "number": 6,
+          "x": 1785.378,
+          "y": 1163.295,
+          "itemTags": [],
+          "sourceConfidence": "Patch 1.3.0 source position projected; gameplay/visual spot checks still required",
+          "role": "Possible CB Radio spawn"
+        },
+        {
+          "id": "patch130-d2398a904964eb6e99",
+          "sourceId": "patch130:Map2_PowerGrid.umap.bin#BP_CB_Radio_C_0:candidate-6",
+          "type": "cbRadio",
+          "number": 7,
+          "x": 1962.55,
+          "y": 3118.062,
+          "itemTags": [],
+          "sourceConfidence": "Patch 1.3.0 source position projected; gameplay/visual spot checks still required",
+          "role": "Possible CB Radio spawn"
+        },
+        {
+          "id": "patch130-84e469a30908b788f7",
+          "sourceId": "patch130:Map2_PowerGrid.umap.bin#BP_CB_Radio_C_0:candidate-7",
+          "type": "cbRadio",
+          "number": 8,
+          "x": 2815.531,
+          "y": 2742.714,
+          "itemTags": [],
+          "sourceConfidence": "Patch 1.3.0 source position projected; gameplay/visual spot checks still required",
+          "role": "Possible CB Radio spawn"
+        },
+        {
+          "id": "patch130-0a20ef5490c567b87a",
+          "sourceId": "patch130:Map2_PowerGrid.umap.bin#BP_CB_Radio_C_0:candidate-8",
+          "type": "cbRadio",
+          "number": 9,
+          "x": 3637.958,
+          "y": 2350.666,
+          "itemTags": [],
+          "sourceConfidence": "Patch 1.3.0 source position projected; gameplay/visual spot checks still required",
+          "role": "Possible CB Radio spawn"
+        },
+        {
+          "id": "patch130-f758364a5e70277fe1",
+          "sourceId": "patch130:Map2_PowerGrid.umap.bin#BP_CB_Radio_C_0:candidate-9",
+          "type": "cbRadio",
+          "number": 10,
+          "x": 2644.585,
+          "y": 2205.565,
+          "itemTags": [],
+          "sourceConfidence": "Patch 1.3.0 source position projected; gameplay/visual spot checks still required",
+          "role": "Possible CB Radio spawn"
+        },
+        {
+          "id": "patch130-5d3f2790cf713cef65",
+          "sourceId": "patch130:Map2_PowerGrid.umap.bin#BP_CB_Radio_C_0:candidate-10",
+          "type": "cbRadio",
+          "number": 11,
+          "x": 2677.13,
+          "y": 1800.032,
+          "itemTags": [],
+          "sourceConfidence": "Patch 1.3.0 source position projected; gameplay/visual spot checks still required",
+          "role": "Possible CB Radio spawn"
         }
       ]
     },
@@ -14008,6 +15679,424 @@ window.HalloweenEscapeData = {
           "sourceLevel": "Map5_Roads.json",
           "sourceConfidence": "FModel owner/root projected; no known item-specific loot table or match activation",
           "role": "Searchable source with UNKNOWN loot, not a confirmed escape-supply location"
+        },
+        {
+          "id": "patch130-8f08665afdaea2e468",
+          "sourceId": "patch130:Map5_Gameplay.umap.bin#BP_LevelLocationRandomizer - Myers Station Wagon2:candidate-0",
+          "type": "stationWagon",
+          "number": 1,
+          "x": 1592.385,
+          "y": 1232.432,
+          "itemTags": [],
+          "sourceConfidence": "Patch 1.3.0 source position projected; gameplay/visual spot checks still required",
+          "role": "Possible station wagon spawn"
+        },
+        {
+          "id": "patch130-e7dcd86bccb790b619",
+          "sourceId": "patch130:Map5_Gameplay.umap.bin#BP_LevelLocationRandomizer - Myers Station Wagon2:candidate-1",
+          "type": "stationWagon",
+          "number": 2,
+          "x": 3214.217,
+          "y": 1563.192,
+          "itemTags": [],
+          "sourceConfidence": "Patch 1.3.0 source position projected; gameplay/visual spot checks still required",
+          "role": "Possible station wagon spawn"
+        },
+        {
+          "id": "patch130-b4b03f5c00bc28c9f1",
+          "sourceId": "patch130:Map5_Gameplay.umap.bin#BP_LevelLocationRandomizer - Myers Station Wagon2:candidate-2",
+          "type": "stationWagon",
+          "number": 3,
+          "x": 1990.031,
+          "y": 1354.782,
+          "itemTags": [],
+          "sourceConfidence": "Patch 1.3.0 source position projected; gameplay/visual spot checks still required",
+          "role": "Possible station wagon spawn"
+        },
+        {
+          "id": "patch130-702782803dca83fec2",
+          "sourceId": "patch130:Map5_Gameplay.umap.bin#BP_LevelLocationRandomizer - Myers Station Wagon2:candidate-3",
+          "type": "stationWagon",
+          "number": 4,
+          "x": 2672.911,
+          "y": 3232.856,
+          "itemTags": [],
+          "sourceConfidence": "Patch 1.3.0 source position projected; gameplay/visual spot checks still required",
+          "role": "Possible station wagon spawn"
+        },
+        {
+          "id": "patch130-3de8e8562e89884d1a",
+          "sourceId": "patch130:Map5_Gameplay.umap.bin#BP_LevelLocationRandomizer - Myers Station Wagon2:candidate-4",
+          "type": "stationWagon",
+          "number": 5,
+          "x": 3298.349,
+          "y": 2661.378,
+          "itemTags": [],
+          "sourceConfidence": "Patch 1.3.0 source position projected; gameplay/visual spot checks still required",
+          "role": "Possible station wagon spawn"
+        },
+        {
+          "id": "patch130-1db97541094a62e70f",
+          "sourceId": "patch130:Map5_Gameplay.umap.bin#BP_LevelLocationRandomizer - Myers Station Wagon2:candidate-5",
+          "type": "stationWagon",
+          "number": 6,
+          "x": 2395.248,
+          "y": 2806.809,
+          "itemTags": [],
+          "sourceConfidence": "Patch 1.3.0 source position projected; gameplay/visual spot checks still required",
+          "role": "Possible station wagon spawn"
+        },
+        {
+          "id": "patch130-ef24db854deae199fd",
+          "sourceId": "patch130:Map5_Gameplay.umap.bin#BP_LevelLocationRandomizer - Myers Station Wagon2:candidate-6",
+          "type": "stationWagon",
+          "number": 7,
+          "x": 1313.92,
+          "y": 2734.523,
+          "itemTags": [],
+          "sourceConfidence": "Patch 1.3.0 source position projected; gameplay/visual spot checks still required",
+          "role": "Possible station wagon spawn"
+        },
+        {
+          "id": "patch130-6e09258092652338fa",
+          "sourceId": "patch130:Map5_Gameplay.umap.bin#BP_LevelLocationRandomizer - Escape Car2:candidate-6",
+          "type": "car",
+          "number": 7,
+          "x": 1424.532,
+          "y": 2020.223,
+          "itemTags": [],
+          "sourceConfidence": "Patch 1.3.0 source position projected; gameplay/visual spot checks still required",
+          "role": "Possible civilian escape sedan spawn"
+        },
+        {
+          "id": "patch130-5f37aff04ee5b51f98",
+          "sourceId": "patch130:Map5_Gameplay.umap.bin#BP_LevelLocationRandomizer - Escape Car2:candidate-7",
+          "type": "car",
+          "number": 8,
+          "x": 1136.368,
+          "y": 3269.827,
+          "itemTags": [],
+          "sourceConfidence": "Patch 1.3.0 source position projected; gameplay/visual spot checks still required",
+          "role": "Possible civilian escape sedan spawn"
+        },
+        {
+          "id": "patch130-3b5b16f3f6e733c6ab",
+          "sourceId": "patch130:Map5_Gameplay.umap.bin#BP_LevelLocationRandomizer - Escape Car2:candidate-8",
+          "type": "car",
+          "number": 9,
+          "x": 1413.347,
+          "y": 3375.022,
+          "itemTags": [],
+          "sourceConfidence": "Patch 1.3.0 source position projected; gameplay/visual spot checks still required",
+          "role": "Possible civilian escape sedan spawn"
+        },
+        {
+          "id": "patch130-80d51915c1a6e8c2ac",
+          "sourceId": "patch130:Map5_Gameplay.umap.bin#BP_LevelLocationRandomizer - Escape Car2:candidate-9",
+          "type": "car",
+          "number": 10,
+          "x": 3016.12,
+          "y": 1933.24,
+          "itemTags": [],
+          "sourceConfidence": "Patch 1.3.0 source position projected; gameplay/visual spot checks still required",
+          "role": "Possible civilian escape sedan spawn"
+        },
+        {
+          "id": "patch130-e3822e502e51f691b1",
+          "sourceId": "patch130:Map5_Gameplay.umap.bin#BP_LevelLocationRandomizer - Escape Car2:candidate-10",
+          "type": "car",
+          "number": 11,
+          "x": 3350.688,
+          "y": 1016.005,
+          "itemTags": [],
+          "sourceConfidence": "Patch 1.3.0 source position projected; gameplay/visual spot checks still required",
+          "role": "Possible civilian escape sedan spawn"
+        },
+        {
+          "id": "patch130-ef670264c6256ac57b",
+          "sourceId": "patch130:Map5_Gameplay.umap.bin#BP_LevelLocationRandomizer - Escape Car2:candidate-11",
+          "type": "car",
+          "number": 12,
+          "x": 987.049,
+          "y": 1257.438,
+          "itemTags": [],
+          "sourceConfidence": "Patch 1.3.0 source position projected; gameplay/visual spot checks still required",
+          "role": "Possible civilian escape sedan spawn"
+        },
+        {
+          "id": "patch130-e420e8b161c18838bf",
+          "sourceId": "patch130:Map5_Gameplay.umap.bin#BP_LevelLocationRandomizer - Bicycles2:candidate-0",
+          "type": "bicycle",
+          "number": 1,
+          "x": 1626.412,
+          "y": 2874.44,
+          "itemTags": [],
+          "sourceConfidence": "Patch 1.3.0 source position projected; gameplay/visual spot checks still required",
+          "role": "Possible bicycle spawn"
+        },
+        {
+          "id": "patch130-247a80030d7393693a",
+          "sourceId": "patch130:Map5_Gameplay.umap.bin#BP_LevelLocationRandomizer - Bicycles2:candidate-1",
+          "type": "bicycle",
+          "number": 2,
+          "x": 2652.535,
+          "y": 2985.044,
+          "itemTags": [],
+          "sourceConfidence": "Patch 1.3.0 source position projected; gameplay/visual spot checks still required",
+          "role": "Possible bicycle spawn"
+        },
+        {
+          "id": "patch130-31d06dde06abe239c3",
+          "sourceId": "patch130:Map5_Gameplay.umap.bin#BP_LevelLocationRandomizer - Bicycles2:candidate-2",
+          "type": "bicycle",
+          "number": 3,
+          "x": 2676.312,
+          "y": 1810.784,
+          "itemTags": [],
+          "sourceConfidence": "Patch 1.3.0 source position projected; gameplay/visual spot checks still required",
+          "role": "Possible bicycle spawn"
+        },
+        {
+          "id": "patch130-0c41430c190fd91383",
+          "sourceId": "patch130:Map5_Gameplay.umap.bin#BP_LevelLocationRandomizer - Bicycles2:candidate-3",
+          "type": "bicycle",
+          "number": 4,
+          "x": 2126.596,
+          "y": 1066.295,
+          "itemTags": [],
+          "sourceConfidence": "Patch 1.3.0 source position projected; gameplay/visual spot checks still required",
+          "role": "Possible bicycle spawn"
+        },
+        {
+          "id": "patch130-661a525bb75826041b",
+          "sourceId": "patch130:Map5_Gameplay.umap.bin#BP_LevelLocationRandomizer - Bicycles2:candidate-4",
+          "type": "bicycle",
+          "number": 5,
+          "x": 2764.503,
+          "y": 3258.737,
+          "itemTags": [],
+          "sourceConfidence": "Patch 1.3.0 source position projected; gameplay/visual spot checks still required",
+          "role": "Possible bicycle spawn"
+        },
+        {
+          "id": "patch130-1cb1121c10e63092cd",
+          "sourceId": "patch130:Map5_Gameplay.umap.bin#BP_LevelLocationRandomizer - Bicycles2:candidate-5",
+          "type": "bicycle",
+          "number": 6,
+          "x": 2878.501,
+          "y": 1930.635,
+          "itemTags": [],
+          "sourceConfidence": "Patch 1.3.0 source position projected; gameplay/visual spot checks still required",
+          "role": "Possible bicycle spawn"
+        },
+        {
+          "id": "patch130-1cf023fb67b188bf4c",
+          "sourceId": "patch130:Map5_Gameplay.umap.bin#BP_LevelLocationRandomizer - Bicycles2:candidate-6",
+          "type": "bicycle",
+          "number": 7,
+          "x": 2767.229,
+          "y": 2296.05,
+          "itemTags": [],
+          "sourceConfidence": "Patch 1.3.0 source position projected; gameplay/visual spot checks still required",
+          "role": "Possible bicycle spawn"
+        },
+        {
+          "id": "patch130-bb46dd8b3fe474a0e9",
+          "sourceId": "patch130:Map5_Gameplay.umap.bin#BP_LevelLocationRandomizer - Bicycles2:candidate-7",
+          "type": "bicycle",
+          "number": 8,
+          "x": 1420.129,
+          "y": 1519.761,
+          "itemTags": [],
+          "sourceConfidence": "Patch 1.3.0 source position projected; gameplay/visual spot checks still required",
+          "role": "Possible bicycle spawn"
+        },
+        {
+          "id": "patch130-fa9106eabcc21001ac",
+          "sourceId": "patch130:Map5_Gameplay.umap.bin#BP_LevelLocationRandomizer - Bicycles2:candidate-8",
+          "type": "bicycle",
+          "number": 9,
+          "x": 1260.013,
+          "y": 2398.553,
+          "itemTags": [],
+          "sourceConfidence": "Patch 1.3.0 source position projected; gameplay/visual spot checks still required",
+          "role": "Possible bicycle spawn"
+        },
+        {
+          "id": "patch130-14d8851f1503de951d",
+          "sourceId": "patch130:Map5_Gameplay.umap.bin#BP_LevelLocationRandomizer - Bicycles2:candidate-9",
+          "type": "bicycle",
+          "number": 10,
+          "x": 1663.973,
+          "y": 3382.03,
+          "itemTags": [],
+          "sourceConfidence": "Patch 1.3.0 source position projected; gameplay/visual spot checks still required",
+          "role": "Possible bicycle spawn"
+        },
+        {
+          "id": "patch130-d961b0529454d0f51c",
+          "sourceId": "patch130:Map5_Gameplay.umap.bin#BP_LevelLocationRandomizer - Bicycles2:candidate-10",
+          "type": "bicycle",
+          "number": 11,
+          "x": 3371.128,
+          "y": 853.362,
+          "itemTags": [],
+          "sourceConfidence": "Patch 1.3.0 source position projected; gameplay/visual spot checks still required",
+          "role": "Possible bicycle spawn"
+        },
+        {
+          "id": "patch130-99f76cc4893000da16",
+          "sourceId": "patch130:Map5_Lighting_PowerGrid.umap.bin#BP_CB_Radio_C_0:candidate-0",
+          "type": "cbRadio",
+          "number": 1,
+          "x": 1639.946,
+          "y": 2166.436,
+          "itemTags": [],
+          "sourceConfidence": "Patch 1.3.0 source position projected; gameplay/visual spot checks still required",
+          "role": "Possible CB Radio spawn"
+        },
+        {
+          "id": "patch130-a4153ee0c046056729",
+          "sourceId": "patch130:Map5_Lighting_PowerGrid.umap.bin#BP_CB_Radio_C_0:candidate-1",
+          "type": "cbRadio",
+          "number": 2,
+          "x": 1519.924,
+          "y": 3052.748,
+          "itemTags": [],
+          "sourceConfidence": "Patch 1.3.0 source position projected; gameplay/visual spot checks still required",
+          "role": "Possible CB Radio spawn"
+        },
+        {
+          "id": "patch130-8a35b29305f44b7d98",
+          "sourceId": "patch130:Map5_Lighting_PowerGrid.umap.bin#BP_CB_Radio_C_0:candidate-2",
+          "type": "cbRadio",
+          "number": 3,
+          "x": 1568.749,
+          "y": 3406.778,
+          "itemTags": [],
+          "sourceConfidence": "Patch 1.3.0 source position projected; gameplay/visual spot checks still required",
+          "role": "Possible CB Radio spawn"
+        },
+        {
+          "id": "patch130-f239a3055e47fe5f8c",
+          "sourceId": "patch130:Map5_Lighting_PowerGrid.umap.bin#BP_CB_Radio_C_0:candidate-3",
+          "type": "cbRadio",
+          "number": 4,
+          "x": 2723.433,
+          "y": 2680.317,
+          "itemTags": [],
+          "sourceConfidence": "Patch 1.3.0 source position projected; gameplay/visual spot checks still required",
+          "role": "Possible CB Radio spawn"
+        },
+        {
+          "id": "patch130-c1de5ccd71f2978c2c",
+          "sourceId": "patch130:Map5_Lighting_PowerGrid.umap.bin#BP_CB_Radio_C_0:candidate-4",
+          "type": "cbRadio",
+          "number": 5,
+          "x": 1485.661,
+          "y": 2878.578,
+          "itemTags": [],
+          "sourceConfidence": "Patch 1.3.0 source position projected; gameplay/visual spot checks still required",
+          "role": "Possible CB Radio spawn"
+        },
+        {
+          "id": "patch130-772a9639c6dfb73a5c",
+          "sourceId": "patch130:Map5_Lighting_PowerGrid.umap.bin#BP_CB_Radio_C_0:candidate-5",
+          "type": "cbRadio",
+          "number": 6,
+          "x": 2417.919,
+          "y": 685.965,
+          "itemTags": [],
+          "sourceConfidence": "Patch 1.3.0 source position projected; gameplay/visual spot checks still required",
+          "role": "Possible CB Radio spawn"
+        },
+        {
+          "id": "patch130-afa710c1bd749c06ec",
+          "sourceId": "patch130:Map5_Lighting_PowerGrid.umap.bin#BP_CB_Radio_C_0:candidate-6",
+          "type": "cbRadio",
+          "number": 7,
+          "x": 3054.871,
+          "y": 563.033,
+          "itemTags": [],
+          "sourceConfidence": "Patch 1.3.0 source position projected; gameplay/visual spot checks still required",
+          "role": "Possible CB Radio spawn"
+        },
+        {
+          "id": "patch130-ed7d7e7590fccf7e0d",
+          "sourceId": "patch130:Map5_Lighting_PowerGrid.umap.bin#BP_CB_Radio_C_0:candidate-7",
+          "type": "cbRadio",
+          "number": 8,
+          "x": 3189.76,
+          "y": 2373.632,
+          "itemTags": [],
+          "sourceConfidence": "Patch 1.3.0 source position projected; gameplay/visual spot checks still required",
+          "role": "Possible CB Radio spawn"
+        },
+        {
+          "id": "patch130-fbdf9774c17da7336f",
+          "sourceId": "patch130:Map5_Lighting_PowerGrid.umap.bin#BP_CB_Radio_C_0:candidate-8",
+          "type": "cbRadio",
+          "number": 9,
+          "x": 1446.272,
+          "y": 1807.616,
+          "itemTags": [],
+          "sourceConfidence": "Patch 1.3.0 source position projected; gameplay/visual spot checks still required",
+          "role": "Possible CB Radio spawn"
+        },
+        {
+          "id": "patch130-07b16037fefa4e862b",
+          "sourceId": "patch130:Map5_Lighting_PowerGrid.umap.bin#BP_CB_Radio_C_0:candidate-9",
+          "type": "cbRadio",
+          "number": 10,
+          "x": 2384.815,
+          "y": 1867.261,
+          "itemTags": [],
+          "sourceConfidence": "Patch 1.3.0 source position projected; gameplay/visual spot checks still required",
+          "role": "Possible CB Radio spawn"
+        },
+        {
+          "id": "patch130-1c5e0fa98fce788d0f",
+          "sourceId": "patch130:Map5_Lighting_PowerGrid.umap.bin#BP_CB_Radio_C_0:candidate-10",
+          "type": "cbRadio",
+          "number": 11,
+          "x": 2859.648,
+          "y": 2063.232,
+          "itemTags": [],
+          "sourceConfidence": "Patch 1.3.0 source position projected; gameplay/visual spot checks still required",
+          "role": "Possible CB Radio spawn"
+        },
+        {
+          "id": "patch130-f695e0f53058830308",
+          "sourceId": "patch130:Map5_Lighting_PowerGrid.umap.bin#BP_CB_Radio_C_0:candidate-11",
+          "type": "cbRadio",
+          "number": 12,
+          "x": 2382.526,
+          "y": 2908.888,
+          "itemTags": [],
+          "sourceConfidence": "Patch 1.3.0 source position projected; gameplay/visual spot checks still required",
+          "role": "Possible CB Radio spawn"
+        },
+        {
+          "id": "patch130-5e7228a13aa1fb41d4",
+          "sourceId": "patch130:Map5_Lighting_PowerGrid.umap.bin#BP_CB_Radio_C_0:candidate-12",
+          "type": "cbRadio",
+          "number": 13,
+          "x": 3174.488,
+          "y": 2827.592,
+          "itemTags": [],
+          "sourceConfidence": "Patch 1.3.0 source position projected; gameplay/visual spot checks still required",
+          "role": "Possible CB Radio spawn"
+        },
+        {
+          "id": "patch130-44fb297854c7c96078",
+          "sourceId": "patch130:Map5_Lighting_PowerGrid.umap.bin#BP_CB_Radio_C_0:candidate-13",
+          "type": "cbRadio",
+          "number": 14,
+          "x": 1270.4,
+          "y": 2040.064,
+          "itemTags": [],
+          "sourceConfidence": "Patch 1.3.0 source position projected; gameplay/visual spot checks still required",
+          "role": "Possible CB Radio spawn"
         }
       ]
     }

@@ -114,7 +114,19 @@ Source map
     var storageStore = null;
     var mapPreferenceState = null;
     var prefsReady = false;
-    var MAP_LAYER_DEFAULTS = {cellar: true, gate: true, car: true, drain: true, vehicleExit: true, items: false, searchable: false};
+    var EXIT_TYPES = ["cellar", "gate", "car", "drain", "vehicleExit"];
+    var OPTIONAL_LOCATION_TYPES = ["bicycle", "stationWagon", "cbRadio"];
+    var MAP_LAYER_DEFAULTS = {cellar: true, gate: true, car: true, drain: true, vehicleExit: true,
+        items: false, searchable: false, bicycle: false, stationWagon: false, cbRadio: false};
+    var LOCATION_SEARCH_ALIASES = {
+        cellar: "storm cellar", gate: "escape gate", car: "sedan car civilian escape car",
+        drain: "sewer hatch storm drain sewer drain", vehicleExit: "vehicle departure exit route trigger",
+        bicycle: "bicycle bike cycle lock box code lockbox code", stationWagon: "station wagon wagon",
+        cbRadio: "cb radio c.b. radio communications", item: "supply supplies item source",
+        searchable: "searchable furniture container vehicle"
+    };
+    function isOptionalLocation(type) { return OPTIONAL_LOCATION_TYPES.indexOf(type) !== -1; }
+    function isExitLocation(type) { return EXIT_TYPES.indexOf(type) !== -1; }
     var ITEM_TAG_LABELS = data.itemTypes;
     // Match only verified item names. Generic/randomized sources retain their generic marker.
     var ITEM_ICON_BY_LABEL = {
@@ -135,12 +147,13 @@ Source map
     var ITEM_PURPOSE_TAGS = {
         car: ["ID.Item.SedanKey.Default", "ID.Item.Gascan.Default", "ID.Item.RepairKit.Default"],
         cellar: ["ID.Item.CellarKey.Default", "ID.Item.BoltCutters.Default"],
-        gate: ["ID.Item.CellarKey.Default", "ID.Item.BoltCutters.Default"]
+        gate: ["ID.Item.CellarKey.Default", "ID.Item.BoltCutters.Default"],
+        drain: ["ID.Item.CellarKey.Default", "ID.Item.BoltCutters.Default"]
     };
     function defaultMapProfile() {
         return {style: "realistic", layers: Object.assign({}, MAP_LAYER_DEFAULTS),
             itemTags: Object.keys(ITEM_TAG_LABELS).reduce(function (acc, k) {acc[k] = true; return acc;}, {}),
-            purposes: {car: true, cellar: true, gate: true}, searchableKinds: {furniture: true, vehicle: true}};
+            purposes: {car: true, cellar: true, gate: true, drain: true}, searchableKinds: {furniture: true, vehicle: true}};
     }
     function cleanMapProfile(raw) {
         var out = defaultMapProfile();
@@ -155,6 +168,11 @@ Source map
         // In earlier versions car visibility required TWO controls. Keep cars hidden
         // if either of the old controls had been disabled in a saved profile.
         if (raw.layers && raw.layers.sedanSpawns === false) out.layers.car = false;
+        // The new sewer purpose shares the same verified tags as cellar and gate.
+        // For legacy profiles preserve effective supply visibility, including both off.
+        if (!raw.purposes || typeof raw.purposes.drain !== "boolean") {
+            out.purposes.drain = out.purposes.cellar || out.purposes.gate;
+        }
         return out;
     }
     function effectiveMapProfile() {
@@ -178,7 +196,9 @@ Source map
         persistMapProfile();
         syncMapPreferenceControls();
         syncEscapeFilters();
+        renderLegend();
         renderMapSearchResults();
+        if (state.selectedKind === "escape") renderSelectedLocation();
     }
     function mapStyle() {return effectiveMapProfile().style;}
     function mapOrientation(map) { return map && map.orientation ? map.orientation : "rotate-cw-90"; }
@@ -287,9 +307,14 @@ Source map
     function markerSummary(location) {
         if (location.type === "searchable") return "Searchable " + (location.searchKind === "vehicle" ? "vehicle" : "furniture") + ": contents unknown. This does not confirm an escape item can spawn here. Exported position, not gameplay validated.";
         if (location.type === "item") return "Tagged escape-supply source: " + itemNames(location).join(", ") + ". Contents and indoor/outdoor placement are not verified.";
-        if (location.type === "car") return "Civilian escape sedan parking spot.";
+        if (location.type === "car") return "Possible civilian escape sedan parking spot; active locations vary by match.";
         if (location.type === "vehicleExit") return (location.alternateTriggerIds ? "Adjacent route triggers are grouped here. " : "") + "Vehicle departure area, not a parked sedan or police car.";
-        if (location.type === "drain") return "Tower Farm drain escape; clear obstacles and unlock as you would a storm cellar. Check the in-game prompt.";
+        if (location.type === "drain") return "Possible Sewer Hatch escape. Overgrowth, chains or a padlock, and boards are possible obstructions. Follow the current match's prompts.";
+        if (location.type === "cellar") return "Possible Storm Cellar escape. Chains or padlocks, boards, and possibly overgrowth; follow the current match's prompts.";
+        if (location.type === "gate") return "Possible Escape Gate. Fuse box, padlock and boards or overgrowth (or both); follow the current match's prompts.";
+        if (location.type === "bicycle") return "Possible bicycle spawn; not a departure route. Locked bicycles require a Lock Box Code.";
+        if (location.type === "stationWagon") return "Possible ordinary station wagon location. Not a confirmed escape sedan or police vehicle; presence varies by match.";
+        if (location.type === "cbRadio") return "Possible CB Radio communication location. Active position varies by match.";
         return "See Quick Escape Notes for the required items and steps.";
     }
     function makeIcon(type, className) {
@@ -358,7 +383,9 @@ Source map
     function renderLegend() {
         var map = currentMap();
         legendList.textContent = "";
-        ["cellar", "gate", "car", "drain", "vehicleExit"].forEach(function (type) {
+        EXIT_TYPES.concat(OPTIONAL_LOCATION_TYPES.filter(function(type) {
+            return effectiveMapProfile().layers[type] === true;
+        })).forEach(function (type) {
             var count = map.locations.filter(function (loc) { return loc.type === type && !loc.displayAliasOf; }).length;
             if (!count) return;
             var info = escapeType(type);
@@ -372,11 +399,12 @@ Source map
             copy.className = "legend-copy";
             var title = document.createElement("h3"); title.textContent = info.label;
             var note = document.createElement("p");
-            note.textContent = type === "drain" ? "Same approach as storm cellars" : type === "vehicleExit" ? "Departure route, not a parked car" : "";
+            note.textContent = isOptionalLocation(type) ? "Possible locations, not active match state" : type === "vehicleExit" ? "Departure route, not a parked car" : "Possible escape; active locations vary by match";
             copy.appendChild(title);
             if (note.textContent) copy.appendChild(note);
             var badge = document.createElement("div");badge.className="legend-count";
             badge.textContent = String(count);
+            badge.setAttribute("aria-label", count + " mapped candidate locations");
             card.appendChild(iconWrap);card.appendChild(copy);card.appendChild(badge);
             legendList.appendChild(card);
         });
@@ -513,6 +541,8 @@ Source map
         state.overlays[name] = enabled === true;
         syncOverlayVisibility();
         persistOverlayState();
+        renderMapSearchResults();
+        if (state.selectedKind === "escape") renderSelectedLocation();
         if (announceChange) {
             announce(overlayControlSet(name).label + (enabled ? " shown." : " hidden."));
         }
@@ -603,7 +633,7 @@ Source map
 
             var tooltipItems = document.createElement("span");
             tooltipItems.className = "marker-tooltip-line marker-tooltip-items";
-            tooltipItems.textContent = location.type === "item" ? "Possible tagged items: " + itemNames(location).join(" · ") : location.type === "searchable" ? "Unknown loot, no guaranteed escape supplies" : "Requirements: " + info.items.join(" · ");
+            tooltipItems.textContent = location.type === "item" ? "Possible tagged items: " + itemNames(location).join(" · ") : location.type === "searchable" ? "Unknown loot, no guaranteed escape supplies" : isOptionalLocation(location.type) ? "Possible location" : location.type === "vehicleExit" ? "Departure area" : "Possible requirements: " + info.items.join(" · ");
             tooltip.appendChild(tooltipItems);
             var note=document.createElement("span");note.className="marker-tooltip-line";note.textContent=markerSummary(location);
             tooltip.appendChild(note);
@@ -763,7 +793,7 @@ Source map
 
         var escapeGroup = document.createElement("optgroup");
         escapeGroup.label = "Escape locations";
-        ["cellar", "gate", "car", "drain", "vehicleExit"].forEach(function (type) {
+        EXIT_TYPES.forEach(function (type) {
             map.locations
                 .filter(function (location) {
                     return location.type === type && !location.displayAliasOf;
@@ -891,14 +921,7 @@ Source map
             summary.appendChild(typeText);
             summary.appendChild(
                 document.createTextNode(
-                    " · Location " +
-                        location.number +
-                        " of " +
-                        map.locations.filter(function (item) {
-                            return item.type === location.type && !item.displayAliasOf;
-                        }).length +
-                        " on " +
-                        map.name
+                    " · Location " + location.number + " on " + map.name
                 )
             );
             selectedLocation.appendChild(summary);
@@ -930,7 +953,7 @@ Source map
 
             var needed = document.createElement("p");
             needed.className = "items-needed-label";
-            needed.textContent = location.type === "searchable" ? "What is known:" : location.type === "item" ? "Possible items at this tagged source:" : "Items / requirements:";
+            needed.textContent = location.type === "searchable" || isOptionalLocation(location.type) || location.type === "vehicleExit" ? "What is known:" : location.type === "item" ? "Possible items at this tagged source:" : "Possible items / requirements:";
             selectedLocation.appendChild(needed);
 
             var list = document.createElement("ul");
@@ -1000,7 +1023,7 @@ Source map
         nearby.forEach(function (other) {
             var b=document.createElement("button"); b.type="button"; b.className="compact-button";
             b.textContent=escapeType(other.type).label + " · " + other.number;
-            b.addEventListener("click",function(){selectLocation(other.id,true);});
+            b.addEventListener("click",function(){if (markerIsVisible(other)) selectLocation(other.id,true);});
             panel.appendChild(b);
         });
         selectedLocation.appendChild(panel);
@@ -1093,8 +1116,8 @@ Source map
         var prefs = effectiveMapProfile();
         if (location.type === "searchable") return prefs.layers.searchable === true && prefs.searchableKinds[location.searchKind] === true;
         if (location.type === "item") return allowedItemTags(location).length > 0;
-        if (location.type === "car") return prefs.layers.car && state.overlays.escapes;
-        return prefs.layers[location.type] === true && state.overlays.escapes;
+        if (isOptionalLocation(location.type)) return prefs.layers[location.type] === true;
+        return isExitLocation(location.type) && prefs.layers[location.type] === true && state.overlays.escapes;
     }
     function syncEscapeFilters() {
         state.markerNodes.forEach(function (entry) {
@@ -1104,7 +1127,12 @@ Source map
                 if (art) updateItemMarkerArt(art, entry.location);
             }
             entry.element.hidden=!visible;
-            entry.element.style.opacity=(entry.location.type === "item" || entry.location.type === "searchable") ? "1" : String(state.overlayOpacity.escapes);
+            // Independent layers must not inherit exit opacity through the marker layer.
+            // Preserve the existing exit treatment; set a local artwork variable for others.
+            var exit = isExitLocation(entry.location.type);
+            entry.element.style.opacity=exit ? String(state.overlayOpacity.escapes) : "1";
+            if (exit) entry.element.style.removeProperty("--escape-marker-opacity");
+            else entry.element.style.setProperty("--escape-marker-opacity", "1");
             entry.element.tabIndex=visible?0:-1;
         });
     }
@@ -1117,7 +1145,7 @@ Source map
             var near=location.type === "vehicleExit" ? null : nearestAddressFor(map,location);
             entries.push({kind:"escape",label:info.label + " · " + location.number,
                 meta: location.type === "item" ? itemNames(location).join(" / ") : markerSummary(location),
-                search:[info.label,location.type,location.number,near&&near.label,markerItems(location).join(" ")].join(" "),
+                search:[info.label,location.type,LOCATION_SEARCH_ALIASES[location.type],location.number,near&&near.label,markerItems(location).join(" ")].join(" "),
                 point:location,id:location.id});
         });
         (map.overlays.addresses||[]).forEach(function (address,index) {
@@ -1143,7 +1171,7 @@ Source map
         if (!matches.length) {
             var empty = document.createElement("p");
             empty.className = "map-search-empty";
-            empty.textContent = "No matches on this map.";
+            empty.textContent = "No matches in visible map layers. Enable more locations in Customize map markers.";
             mapSearchResults.appendChild(empty);
             return;
         }
@@ -1160,8 +1188,8 @@ Source map
             button.appendChild(meta);
             button.addEventListener("click", function () {
                 if (entry.kind === "escape") {
-                    if (!state.overlays.escapes) setOverlay("escapes", true, false);
-                    selectLocation(entry.id, true);
+                    // Search lists only visible markers; independent layers never enable exits.
+                    if (markerIsVisible(entry.point)) selectLocation(entry.id, true);
                 } else if (entry.kind === "address") {
                     if (!state.overlays.addresses) setOverlay("addresses", true, false);
                     selectAddress(entry.index, true);
@@ -1184,7 +1212,7 @@ Source map
 
     function makeCheckbox(label, checked, onChange) {
         var wrap=document.createElement("label");wrap.className="custom-layer-row";
-        var check=document.createElement("input");check.type="checkbox";check.checked=checked;
+        var check=document.createElement("input");check.type="checkbox";check.checked=checked;check.dataset.preferenceLabel=label;
         check.addEventListener("change",function(){onChange(check.checked);});
         var text=document.createElement("span");text.textContent=label;
         wrap.appendChild(check);wrap.appendChild(text);
@@ -1204,23 +1232,34 @@ Source map
             button.setAttribute("aria-pressed",pressed?"true":"false");
             button.classList.toggle("is-current",pressed);
         });
-        var root=document.getElementById("mapLayerControls");root.textContent="";
+        var root=document.getElementById("mapLayerControls");
+        var focusedLabel = root.contains(document.activeElement) && document.activeElement.dataset.preferenceLabel;
+        root.textContent="";
         var exitGroup=layerSection("Escape Spawn Locations");
         [["cellar","Storm Cellars"],["gate","Escape Gates"],["vehicleExit","Vehicle exit trigger areas"],
-         ["drain","Sewer / Storm Drains"],["car","Civilian escape sedans"]].forEach(function(entry){
+         ["drain","Sewer Hatches / Storm Drains"],["car","Civilian escape sedans"]].forEach(function(entry){
             exitGroup.appendChild(makeCheckbox(entry[1],profile.layers[entry[0]],function (value) {
                 updateMapProfile(function(p){p.layers[entry[0]]=value;});
             }));
         });
         var spawnNote=document.createElement("p");spawnNote.className="spawn-disclaimer";
-        spawnNote.textContent="All possible escape spawn locations are shown; active locations vary from match to match.";
+        spawnNote.textContent="Markers show mapped possible escape locations, not active exits. Active locations vary by match; the overall alternate escape pool has not increased.";
         exitGroup.appendChild(spawnNote);
         root.appendChild(exitGroup);
+        var otherGroup=layerSection("Other useful locations");
+        [["bicycle","Bicycles"],["stationWagon","Station Wagons"],["cbRadio","CB Radios"]].forEach(function(entry){
+            otherGroup.appendChild(makeCheckbox(entry[1],profile.layers[entry[0]],function(value){
+                updateMapProfile(function(p){p.layers[entry[0]]=value;});
+            }));
+        });
+        var otherNote=document.createElement("p");otherNote.className="spawn-disclaimer";
+        otherNote.textContent="Possible spawn locations, not guaranteed active objects or escape routes. These layers are independent of the exit master and exit opacity.";
+        otherGroup.appendChild(otherNote);root.appendChild(otherGroup);
         var itemGroup=layerSection("Escape Items Locations");
         itemGroup.appendChild(makeCheckbox("Show tagged escape-item sources",profile.layers.items,function(value){
             updateMapProfile(function(p){p.layers.items=value;});
         }));
-        [["car","Car-related"],["cellar","Cellar-related"],["gate","Gate-related"]].forEach(function(entry){
+        [["car","Car-related"],["cellar","Cellar-related"],["gate","Gate-related"],["drain","Sewer-related"]].forEach(function(entry){
             itemGroup.appendChild(makeCheckbox("Include " + entry[1] + " supplies",profile.purposes[entry[0]],function(value){
                 updateMapProfile(function(p){p.purposes[entry[0]]=value;});
             }));
@@ -1237,7 +1276,7 @@ Source map
         iconNote.textContent="Game icons identify possible supplies. Grouped icons mark sources with more than one possible item, not guaranteed combined loot. The crate symbol is used where the exact game icon is unconfirmed.";
         itemGroup.appendChild(iconNote);
         var itemSpawnNote=document.createElement("p");itemSpawnNote.className="spawn-disclaimer";
-        itemSpawnNote.textContent="This layer shows positive-weight, tagged direct spawners only, not every item location. Contents and activation vary by match.";
+        itemSpawnNote.textContent="This layer shows tagged possible direct supply sources, not every item location. Cellar, gate and sewer filters can share the same supplies. Contents and activation vary by match.";
         itemGroup.appendChild(itemSpawnNote);
         root.appendChild(itemGroup);
         var searchableGroup=layerSection("Searchable Locations (loot unknown)");
@@ -1254,6 +1293,11 @@ Source map
         caution.textContent=searchCount+" source-identified searchable object locations. Exact loot, whether escape supplies can appear, and match activation are unknown. No item-specific icons are used.";
         searchableGroup.appendChild(caution);
         root.appendChild(searchableGroup);
+        // Controls are rebuilt when preferences change; keep keyboard focus on the same control.
+        if (focusedLabel) Array.prototype.some.call(root.querySelectorAll("input[data-preference-label]"),function(input){
+            if (input.dataset.preferenceLabel !== focusedLabel) return false;
+            input.focus({preventScroll:true});return true;
+        });
     }
     function setupMapPreferences() {
         var saved=storageStore && storageStore.get("map-display-v2",null);
@@ -1280,6 +1324,8 @@ Source map
         document.getElementById("applyAllMaps").addEventListener("click",function(){
             mapPreferenceState.global=cleanMapProfile(effectiveMapProfile());
             mapPreferenceState.perMap={};persistMapProfile();syncMapPreferenceControls();
+            syncEscapeFilters();renderLegend();renderMapSearchResults();
+            if (state.selectedKind === "escape") renderSelectedLocation();
             announce("Current map appearance preferences applied to all maps.");
         });
         document.getElementById("resetMapSettings").addEventListener("click",function(){
@@ -1287,7 +1333,7 @@ Source map
             state.overlays.escapes=true;state.overlays.addresses=false;state.overlays.streets=false;
             state.overlayOpacity.escapes=1;
             persistMapProfile();persistOverlayState();syncMapPreferenceControls();
-            renderMap();announce("Map settings restored. Escape markers visible; optional supply and searchable layers hidden. Other app data preserved.");
+            renderMap();announce("Map settings restored. Escape markers visible; optional locations, supply and searchable layers hidden. Other app data preserved.");
         });
         syncMapPreferenceControls();
     }
@@ -1704,7 +1750,7 @@ Source map
         {
             target: "#legendList",
             title: "Understand the escape symbols",
-            text: "Storm cellars, gates, storm drains, civilian sedans, and vehicle departure areas have distinct icons. A departure area is not a parked car spawn."
+            text: "Storm cellars, gates, sewer hatches, civilian sedans, and vehicle departure areas have distinct icons. A departure area is not a parked car spawn. Enabled optional layers also appear in the legend."
         },
         {
             target: ".map-custom-panel",
@@ -1719,17 +1765,17 @@ Source map
         {
             target: ".map-custom-panel",
             title: "Filter what matters",
-            text: "Use escape-type, item-type, escape-purpose, and searchable-source filters. Saved global settings can be overridden for an individual map."
+            text: "Use escape-type, item-type, escape-purpose, and searchable-source filters. Enable bicycle, station wagon or CB Radio locations independently of exits. Saved global settings can be overridden for an individual map."
         },
         {
             target: ".map-find-panel",
             title: "Find a location quickly",
-            text: "Search this map for exits, supplies, addresses, or street names, then select a result to jump to it."
+            text: "Search enabled map layers for exits, supplies, bikes, station wagons or radios, or search for addresses and streets. Select a result to jump to it."
         },
         {
             target: "#selectedLocation",
             title: "Read the marker details",
-            text: "Selecting a marker displays its location and any verified requirements. A searchable container never promises a specific escape item."
+            text: "Selecting a marker displays its location and known information. Candidate locations are not live match state, and a searchable container never promises a specific escape item."
         },
         {
             target: ".layer-panel",

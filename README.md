@@ -1,0 +1,29 @@
+# Halloween: The Game Companion App
+
+An independent, fan-made interactive map and gameplay reference for Halloween: The Game.
+
+## Version 1.4.0
+
+Updated for game patch 1.3.0, with all five maps, 1,157 map records and 101 Wiki articles.
+
+- Realistic and paper map styles with customizable escape, supply and searchable-object markers.
+- Twenty additional Sewer Hatch positions, expanded sedan locations and corrected supply markers.
+- Optional Bicycle, Station Wagon and CB Radio layers, with search and location details.
+- Expanded Wiki with escape guidance, item information and gameplay guides.
+- Locally saved map preferences, themes and offline support on compatible browsers.
+
+Markers represent possible locations, not guaranteed active spawns in every match. Enable optional location layers in the map customization controls.
+
+## Use
+
+Open the companion website in a desktop or mobile browser. On supported browsers, installation is optional; see Settings for installation guidance. Open the app online initially so the offline files can be cached. Updates are checked when online; use Settings > About > Check for updates if needed. Preferences are stored locally in your browser or installed app and are not automatically synchronized between devices.
+
+## Credits and permissions
+
+Created by [p8riot](https://linktr.ee/p8riot). Built using the p8Core App Builder.
+
+© 2026 p8riot. All rights reserved in the companion app's original materials. Personal use is permitted. Copying, extracting, modifying, republishing, redistributing, selling or commercially exploiting original materials requires prior written permission, except as permitted by law or an applicable license.
+
+Halloween: The Game and third-party names, characters, artwork and assets remain the property of their respective rights holders. This independent fan-made project is not affiliated with, sponsored by or endorsed by the game's creators, publisher or other rights holders.
+
+See Settings > About for patch notes and the full Rights & Permissions notice.

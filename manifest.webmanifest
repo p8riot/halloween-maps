@@ -1,7 +1,7 @@
 {
   "name": "Halloween: The Game Companion App",
   "short_name": "Halloween Companion",
-  "description": "Offline-ready Halloween game companion with five source-researched maps, optional searchable-object markers of unverified loot, and a 92-article Wiki.",
+  "description": "Offline-ready Halloween game companion with five maps, possible escapes, supply and utility layers, searchable-object markers and an in-app Wiki.",
   "id": "./",
   "start_url": "./",
   "scope": "./",

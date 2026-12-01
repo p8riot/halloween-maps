@@ -2501,3 +2501,6 @@ body[data-active-view="wiki"] .map-picker,body[data-active-view="settings"] .map
 .settings-copyright-notice p { margin: 0 0 7px; }
 .settings-copyright-notice p:last-child { margin-bottom: 0; }
 .settings-copyright-notice strong { color: var(--text); font-size: .86rem; }
+.settings-copyright-notice h4 { margin: 0 0 8px; color: var(--text); font-size: .86rem; }
+.settings-copyright-notice ul { margin: 0 0 8px; padding-inline-start: 1.3em; }
+.settings-copyright-notice li + li { margin-top: 4px; }
