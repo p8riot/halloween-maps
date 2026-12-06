@@ -2,9 +2,9 @@
 
 An independent, fan-made interactive map and gameplay reference for Halloween: The Game.
 
-## Version 1.4.0
+## Version 1.4.1 (private test candidate)
 
-Updated for game patch 1.3.0, with all five maps, 1,157 map records and 101 Wiki articles.
+Updated for game patch 1.3.0, with all five maps, 1,157 map records and 101 Wiki articles. Corrected all five paper-map registrations and five individual positions using the current game files. Live gameplay validation remains pending.
 
 - Realistic and paper map styles with customizable escape, supply and searchable-object markers.
 - Twenty additional Sewer Hatch positions, expanded sedan locations and corrected supply markers.
