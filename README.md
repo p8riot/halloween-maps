@@ -1,8 +1,12 @@
-# Halloween: The Game Companion App
+# Haddonfield Streets
+
+**Halloween: The Game Companion**
 
 An independent, fan-made interactive map and gameplay reference for Halloween: The Game.
 
-## Version 1.4.1 (private test candidate)
+## Version 1.4.2 (private test candidate)
+
+Renamed the app to Haddonfield Streets. All v1.4.1 map corrections and existing features are retained.
 
 Updated for game patch 1.3.0, with all five maps, 1,157 map records and 101 Wiki articles. Corrected all five paper-map registrations and five individual positions using the current game files. Live gameplay validation remains pending.
 

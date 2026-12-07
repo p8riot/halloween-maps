@@ -1,9 +1,9 @@
 /* HTG Maps product configuration. Storage namespace and module IDs are compatibility-sensitive. */
 
 window.p8riotAppConfig = {
-    name: "Halloween: The Game Companion App",
-    shortName: "Halloween Companion",
-    version: "1.4.1",
+    name: "Haddonfield Streets",
+    shortName: "Haddonfield Streets",
+    version: "1.4.2",
     coreVersion: "0.2.0",
     modules: {
         storage: true,

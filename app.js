@@ -1,5 +1,5 @@
 /*
-Halloween Companion 1.3.7 Automatic Update Repair
+Haddonfield Streets application runtime
 Structured source edition
 
 Source map
@@ -2034,7 +2034,7 @@ Source map
                 steps: [
                     "In Safari 17 or later on macOS Sonoma or later, open the File menu.",
                     "Choose Add to Dock, confirm the app name, and select Add.",
-                    "Open Halloween Companion from your Dock or Applications."
+                    "Open Haddonfield Streets from your Dock or Applications."
                 ],
                 help: "If Add to Dock is missing, use a newer Safari/macOS version or try a Chromium browser."
             };
@@ -2160,7 +2160,7 @@ Source map
         if (pwaApi) {
             pwaApi.start({serviceWorkerUrl: "./sw.js", scope: "./"}).then(function (result) {
                 if (!result.ok && result.error) {
-                    console.info("[Halloween Companion] PWA helper:", result.error);
+                    console.info("[Haddonfield Streets] PWA helper:", result.error);
                 }
                 updateInstallButton();
                 if (result.ok) checkForAppUpdates(false);
