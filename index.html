@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <!--
-Haddonfield Streets 1.4.2 Branding Update
+Haddonfield Streets 1.4.4 Update Reliability
 Structured source edition
 
 Source map
@@ -17,6 +17,8 @@ Product source
   styles.css    CSS-01 through CSS-09
   app.js        JS-01 through JS-09
   wiki.js       WIKI-01 through WIKI-05
+  update-manager.js  UPDATE-01 through UPDATE-03
+  app-updates.js     UPDATES-01 through UPDATES-02
   data/maps.js  Map and overlay data
   data/wiki.js  Wiki reference data
 
@@ -27,10 +29,23 @@ only change intentionally. Core runtime files remain external to product source.
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=yes">
     <meta name="theme-color" content="#151217">
-    <meta name="description" content="Haddonfield Streets is an offline-ready Halloween: The Game companion with five maps, possible exits, possible item spawns and an in-app Wiki.">
+    <meta name="description" content="Haddonfield Streets is an interactive Halloween: The Game companion with five offline-ready maps, possible escape routes, item spawns, searchable locations and an in-app Wiki.">
     <meta name="application-name" content="Haddonfield Streets">
     <meta name="apple-mobile-web-app-title" content="Haddonfield Streets">
     <title>Haddonfield Streets | Halloween: The Game Companion</title>
+    <link rel="canonical" href="https://p8riot.github.io/halloween-maps/">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Haddonfield Streets">
+    <meta property="og:title" content="Haddonfield Streets | Halloween: The Game Companion">
+    <meta property="og:description" content="Haddonfield Streets is an interactive Halloween: The Game companion with five offline-ready maps, possible escape routes, item spawns, searchable locations and an in-app Wiki.">
+    <meta property="og:url" content="https://p8riot.github.io/halloween-maps/">
+    <meta property="og:image" content="https://p8riot.github.io/halloween-maps/assets/app/icon-512.png">
+    <meta property="og:image:alt" content="Haddonfield Streets app icon">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Haddonfield Streets | Halloween: The Game Companion">
+    <meta name="twitter:description" content="Haddonfield Streets is an interactive Halloween: The Game companion with five offline-ready maps, possible escape routes, item spawns, searchable locations and an in-app Wiki.">
+    <meta name="twitter:image" content="https://p8riot.github.io/halloween-maps/assets/app/icon-512.png">
+    <meta name="twitter:image:alt" content="Haddonfield Streets app icon">
     <link rel="manifest" href="./manifest.webmanifest">
     <link rel="icon" type="image/png" sizes="32x32" href="./assets/app/favicon-1.0.7.png">
     <link rel="apple-touch-icon" href="./assets/app/apple-touch-icon.png">
@@ -62,139 +77,137 @@ only change intentionally. Core runtime files remain external to product source.
 
     </header>
 
-        <div class="map-picker" data-map-only>
-            <label class="mobile-map-label" for="mapSelect">Map</label>
-            <select id="mapSelect" class="map-select" aria-label="Choose map"></select>
-            <div id="mapTabs" class="map-tabs" role="tablist" aria-label="Choose map. Use left and right arrow keys to switch maps."></div>
-        </div>
+    <div class="map-picker" data-map-only>
+        <label class="mobile-map-label" for="mapSelect">Map</label>
+        <select id="mapSelect" class="map-select" aria-label="Choose map"></select>
+        <div id="mapTabs" class="map-tabs" role="tablist" aria-label="Choose map. Use left and right arrow keys to switch maps."></div>
+    </div>
 
     <!-- ==================================================================
          [HTML-02] MAPS WORKSPACE
          ================================================================== -->
     <main id="mainContent" class="app-main">
         <section id="mapsView" class="app-view" data-view="maps">
-        <div class="workspace">
-            <section id="mapPanel" class="map-panel" role="tabpanel" aria-labelledby="currentMapTitle">
-                <div class="map-toolbar">
-                    <div>
-                        <h2 id="currentMapTitle">Loading map…</h2>
+            <div class="workspace">
+                <section id="mapPanel" class="map-panel" role="tabpanel" aria-labelledby="currentMapTitle">
+                    <div class="map-toolbar">
+                        <div>
+                            <h2 id="currentMapTitle">East Haddonfield</h2>
+                        </div>
+                        <div class="map-style-controls" role="group" aria-label="Map artwork style">
+                            <button type="button" class="style-choice is-current" data-map-style="realistic" aria-pressed="true">Realistic</button>
+                            <button type="button" class="style-choice" data-map-style="paper" aria-pressed="false">Paper</button>
+                        </div>
+                        <div class="map-controls" aria-label="Map controls">
+                            <button type="button" class="icon-button" data-map-action="zoom-out" aria-label="Zoom out">−</button>
+                            <button type="button" class="icon-button" data-map-action="reset" aria-label="Reset and fit map">⌂</button>
+                            <button type="button" class="icon-button" data-map-action="zoom-in" aria-label="Zoom in">+</button>
+                        </div>
                     </div>
-                    <div class="map-style-controls" role="group" aria-label="Map artwork style">
-                    <button type="button" class="style-choice is-current" data-map-style="realistic" aria-pressed="true">Realistic</button>
-                    <button type="button" class="style-choice" data-map-style="paper" aria-pressed="false">Paper</button>
-                </div>
-                    <div class="map-controls" aria-label="Map controls">
-                        <button type="button" class="icon-button" data-map-action="zoom-out" aria-label="Zoom out">−</button>
-                        <button type="button" class="icon-button" data-map-action="reset" aria-label="Reset and fit map">⌂</button>
-                        <button type="button" class="icon-button" data-map-action="zoom-in" aria-label="Zoom in">+</button>
-                    </div>
-                </div>
 
-                <div
-                    id="mapViewport"
-                    class="map-viewport"
-                    tabindex="0"
-                    role="region"
-                    aria-label="Interactive escape map"
-                    aria-describedby="mapHelp"
-                >
-                    <p id="mapHelp" class="sr-only">
-                        Drag to move the map. Use the mouse wheel or plus and minus buttons to zoom.
-                        On touch screens, drag with one finger and pinch with two fingers.
-                        Keyboard users can use arrow keys to pan, plus and minus to zoom, and zero to reset.
-                    </p>
-                    <img id="mapImage" class="map-image" alt="" draggable="false">
+                    <div
+                        id="mapViewport"
+                        class="map-viewport"
+                        tabindex="0"
+                        role="region"
+                        aria-label="Interactive escape map"
+                        aria-describedby="mapHelp"
+                    >
+                        <p id="mapHelp" class="sr-only">
+                            Drag to move the map. Use the mouse wheel or plus and minus buttons to zoom.
+                            On touch screens, drag with one finger and pinch with two fingers.
+                            Keyboard users can use arrow keys to pan, plus and minus to zoom, and zero to reset.
+                        </p>
+                        <img id="mapImage" class="map-image" alt="" draggable="false">
                     
-                    <div id="streetLayer" class="map-overlay street-layer" aria-label="Street names"></div>
-                    <div id="addressLayer" class="map-overlay address-layer" aria-label="House addresses"></div>
-                    <div id="markerLayer" class="marker-layer" aria-label="Map escape locations, optional vehicles and radios, item sources and searchable objects"></div>
-                    <div class="map-hint" aria-hidden="true">Drag · wheel/pinch to zoom</div>
-                </div>
-            </section>
-
-            <aside class="escape-panel" aria-label="Map locations, escape information and settings">
-
-
-                <section class="map-find-panel" aria-labelledby="mapFindTitle">
-                    <h3 id="mapFindTitle">Find on this map</h3>
-                    <label class="sr-only" for="mapSearch">Search map locations</label>
-                    <div class="map-search-row">
-                        <input id="mapSearch" type="search" placeholder="Search visible locations, addresses, streets…" autocomplete="off">
-                        <button id="clearMapSearch" type="button" class="compact-button">Clear</button>
-                    </div>
-                    <div id="mapSearchResults" class="map-search-results" aria-live="polite"></div>
-                </section>
-
-                <section id="selectedLocation" class="selected-location" aria-live="polite">
-                    <h3>Selected location</h3>
-                    <p>Tap a map location or choose a rally point.</p>
-                </section>
-
-                <div id="legendList" class="legend-list"></div>
-
-                <section class="escape-quick-notes" aria-labelledby="escapeQuickNotesTitle">
-                    <h3 id="escapeQuickNotesTitle">Quick Escape Notes</h3>
-                    <div class="escape-notes-grid">
-                        <div class="escape-note"><h4>Storm Cellars</h4><p>Possible locks include chains or padlocks, boards, and optional overgrowth. Bring an Escape Key or Bolt Cutters as applicable, and clearing tools; follow the current match’s prompts.</p></div>
-                        <div class="escape-note"><h4>Escape Gates</h4><p>Possible requirements include a Fuse for the fuse box, an Escape Key or Bolt Cutters as applicable for the padlock, and clearing boards or overgrowth (or both). Follow the current match’s prompts.</p></div>
-                        <div class="escape-note"><h4>Civilian Sedans</h4><p>Find the car, Repair Kit, Gas Can, and Sedan Key. Repair, fuel, and start it before driving to an exit.</p></div>
-                        <div class="escape-note"><h4>Sewer Hatches</h4><p>Possible on all five maps. Clear overgrowth and boards as required; chains require Bolt Cutters, and a padlock can require an Escape Key or Bolt Cutters. Follow the current match’s prompts.</p></div>
-                        <div class="escape-note"><h4>Police Escapes</h4><p>Police wagons and police cars are situational escapes. Their vehicles and keys are not shown as starting map markers; see the Wiki for details.</p></div>
-                        <div class="escape-note"><h4>Vehicle Exit Areas</h4><p>Route markers show where a drivable escape vehicle can leave the map. They are not parked-sedan spawn points.</p></div>
+                        <div id="streetLayer" class="map-overlay street-layer" aria-label="Street names"></div>
+                        <div id="addressLayer" class="map-overlay address-layer" aria-label="House addresses"></div>
+                        <div id="markerLayer" class="marker-layer" aria-label="Map escape locations, optional vehicles and radios, item sources and searchable objects"></div>
+                        <div class="map-hint" aria-hidden="true">Drag · wheel/pinch to zoom</div>
                     </div>
                 </section>
 
+                <aside class="escape-panel" aria-label="Map locations, escape information and settings">
+
+
+                    <section class="map-find-panel" aria-labelledby="mapFindTitle">
+                        <h3 id="mapFindTitle">Find on this map</h3>
+                        <label class="sr-only" for="mapSearch">Search map locations</label>
+                        <div class="map-search-row">
+                            <input id="mapSearch" type="search" placeholder="Search visible locations, addresses, streets…" autocomplete="off">
+                            <button id="clearMapSearch" type="button" class="compact-button">Clear</button>
+                        </div>
+                        <div id="mapSearchResults" class="map-search-results" aria-live="polite"></div>
+                    </section>
+
+                    <section id="selectedLocation" class="selected-location" aria-live="polite">
+                        <h3>Selected location</h3>
+                        <p>Tap a map location or choose a rally point.</p>
+                    </section>
+
+                    <div id="legendList" class="legend-list"></div>
+
+                    <section class="escape-quick-notes" aria-labelledby="escapeQuickNotesTitle">
+                        <h3 id="escapeQuickNotesTitle">Quick Escape Notes</h3>
+                        <div class="escape-notes-grid">
+                            <div class="escape-note"><h4>Storm Cellars</h4><p>Possible locks include chains or padlocks, boards, and optional overgrowth. Bring an Escape Key or Bolt Cutters as applicable, and clearing tools; follow the current match’s prompts.</p></div>
+                            <div class="escape-note"><h4>Escape Gates</h4><p>Possible requirements include a Fuse for the fuse box, an Escape Key or Bolt Cutters as applicable for the padlock, and clearing boards or overgrowth (or both). Follow the current match’s prompts.</p></div>
+                            <div class="escape-note"><h4>Civilian Sedans</h4><p>Find the car, Repair Kit, Gas Can, and Sedan Key. Repair, fuel, and start it before driving to an exit.</p></div>
+                            <div class="escape-note"><h4>Sewer Hatches</h4><p>Possible on all five maps. Clear overgrowth and boards as required; chains require Bolt Cutters, and a padlock can require an Escape Key or Bolt Cutters. Follow the current match’s prompts.</p></div>
+                            <div class="escape-note"><h4>Police Escapes</h4><p>Police wagons and police cars are situational escapes. Their vehicles and keys are not shown as starting map markers; see the Wiki for details.</p></div>
+                            <div class="escape-note"><h4>Vehicle Exit Areas</h4><p>Route markers show where a drivable escape vehicle can leave the map. They are not parked-sedan spawn points.</p></div>
+                        </div>
+                    </section>
 
 
 
-                <section class="map-custom-panel" aria-labelledby="mapCustomizationTitle">
-                    <div class="layer-panel-heading"><h3 id="mapCustomizationTitle">Customize map markers</h3></div>
-                    <p class="map-help-copy">Choose escape routes, optional bicycles, station wagons and CB Radios, tagged item sources and searchable objects. Optional locations are off by default.</p>
-                    <label class="custom-map-only"><input id="customizeThisMap" type="checkbox"> Different settings for this map</label>
-                    <div id="mapLayerControls" class="map-layer-controls"></div>
-                    <div class="map-settings-buttons">
-                        <button id="applyAllMaps" type="button" class="compact-button">Apply to all maps</button>
-                        <button id="resetMapSettings" type="button" class="compact-button">Reset Map Settings</button>
-                    </div>
-                    <p id="mapPreferencesStatus" class="map-preference-status" role="status" aria-live="polite"></p>
-                </section>
 
-                <section class="layer-panel" aria-labelledby="layerTitle">
-                    <div class="layer-panel-heading">
-                        <h3 id="layerTitle">Other map information</h3>
-                    </div>
-                    <div class="layer-options">
-                        <div class="layer-option">
-                            <label class="layer-toggle"><input id="toggleEscapes" type="checkbox" checked> Show exit markers (master)</label>
-                            <div class="layer-opacity">
-                                <label for="opacityEscapes">Opacity</label>
-                                <input id="opacityEscapes" type="range" min="10" max="100" step="5" value="50">
-                                <output id="opacityEscapesValue" for="opacityEscapes">50%</output>
+                    <section class="map-custom-panel" aria-labelledby="mapCustomizationTitle">
+                        <div class="layer-panel-heading"><h3 id="mapCustomizationTitle">Customize map markers</h3></div>
+                        <p class="map-help-copy">Choose escape routes, optional bicycles, station wagons and CB Radios, tagged item sources and searchable objects. Optional locations are off by default.</p>
+                        <label class="custom-map-only"><input id="customizeThisMap" type="checkbox"> Different settings for this map</label>
+                        <div id="mapLayerControls" class="map-layer-controls"></div>
+                        <div class="map-settings-buttons">
+                            <button id="applyAllMaps" type="button" class="compact-button">Apply to all maps</button>
+                            <button id="resetMapSettings" type="button" class="compact-button">Reset Map Settings</button>
+                        </div>
+                        <p id="mapPreferencesStatus" class="map-preference-status" role="status" aria-live="polite"></p>
+                    </section>
+
+                    <section class="layer-panel" aria-labelledby="layerTitle">
+                        <div class="layer-panel-heading">
+                            <h3 id="layerTitle">Other map information</h3>
+                        </div>
+                        <div class="layer-options">
+                            <div class="layer-option">
+                                <label class="layer-toggle"><input id="toggleEscapes" type="checkbox" checked> Show exit markers (master)</label>
+                                <div class="layer-opacity">
+                                    <label for="opacityEscapes">Opacity</label>
+                                    <input id="opacityEscapes" type="range" min="10" max="100" step="5" value="50">
+                                    <output id="opacityEscapesValue" for="opacityEscapes">50%</output>
+                                </div>
+                            </div>
+                            <div class="layer-option">
+                                <label class="layer-toggle"><input id="toggleAddresses" type="checkbox" checked> House addresses</label>
+                                <div class="layer-opacity">
+                                    <label for="opacityAddresses">Opacity</label>
+                                    <input id="opacityAddresses" type="range" min="10" max="100" step="5" value="50">
+                                    <output id="opacityAddressesValue" for="opacityAddresses">50%</output>
+                                </div>
+                            </div>
+                            <div class="layer-option">
+                                <label class="layer-toggle"><input id="toggleStreets" type="checkbox" checked> Street names</label>
+                                <div class="layer-opacity">
+                                    <label for="opacityStreets">Opacity</label>
+                                    <input id="opacityStreets" type="range" min="10" max="100" step="5" value="50">
+                                    <output id="opacityStreetsValue" for="opacityStreets">50%</output>
+                                </div>
                             </div>
                         </div>
-                        <div class="layer-option">
-                            <label class="layer-toggle"><input id="toggleAddresses" type="checkbox" checked> House addresses</label>
-                            <div class="layer-opacity">
-                                <label for="opacityAddresses">Opacity</label>
-                                <input id="opacityAddresses" type="range" min="10" max="100" step="5" value="50">
-                                <output id="opacityAddressesValue" for="opacityAddresses">50%</output>
-                            </div>
-                        </div>
-                        <div class="layer-option">
-                            <label class="layer-toggle"><input id="toggleStreets" type="checkbox" checked> Street names</label>
-                            <div class="layer-opacity">
-                                <label for="opacityStreets">Opacity</label>
-                                <input id="opacityStreets" type="range" min="10" max="100" step="5" value="50">
-                                <output id="opacityStreetsValue" for="opacityStreets">50%</output>
-                            </div>
-                        </div>
+                    </section>
 
-                        </div>
-                    </div>
-                </section>
-
-            </aside>
-        </div>
+                </aside>
+            </div>
 
         </section>
 
@@ -209,7 +222,7 @@ only change intentionally. Core runtime files remain external to product source.
                         <h2>Wiki</h2>
                         <p>Characters, traits, Michael Myers, weapons, escapes, maps, and mechanics in one searchable guide.</p>
                     </div>
-                    <div class="wiki-entry-count"><strong id="wikiEntryCount">0</strong><span>entries</span></div>
+                    <div class="wiki-entry-count"><strong id="wikiEntryCount">101</strong><span>entries</span></div>
                 </header>
 
                 <section class="wiki-search-panel" aria-label="Search Wiki">
@@ -286,11 +299,30 @@ only change intentionally. Core runtime files remain external to product source.
                     <section class="settings-card">
                         <h3>About</h3>
                         <p><strong>Haddonfield Streets</strong><br>Halloween: The Game Companion</p>
-                        <p class="settings-app-version">Version <strong>1.4.2</strong></p>
-                        <p class="settings-update-note">App updates are checked automatically when you're online. If an update just went live and a map appears blank, press <kbd>Shift</kbd> + <kbd>F5</kbd> on Windows (or <kbd>Command</kbd> + <kbd>Shift</kbd> + <kbd>R</kbd> on Mac) to force a reload. On a phone, close and reopen the app while connected.</p>
+                        <p class="settings-app-version">Version <strong>1.4.4</strong></p>
+                        <p class="settings-update-note">The app checks online for complete, verified updates. Automatic mode waits for an idle default map view. Active map or Wiki sessions are not interrupted.</p>
+                        <label for="updateMode">Update preference</label>
+                        <select id="updateMode" class="settings-select">
+                            <option value="automatic">Automatic (recommended)</option>
+                            <option value="notify">Notify me</option>
+                            <option value="manual">Manual checks</option>
+                        </select>
                         <button id="checkUpdatesButton" type="button" class="footer-button">Check for updates</button>
+                        <button id="applyUpdateButton" type="button" class="footer-button" hidden disabled>Apply update</button>
                         <p id="updateCheckStatus" class="settings-update-status" role="status" aria-live="polite"></p>
                         <section class="settings-copyright-notice" aria-label="Patch notes">
+                            <h4>What's new in 1.4.4</h4>
+                            <ul>
+                                <li>Verified automatic updates, with controls for when they apply.</li>
+                                <li>Protected active map and Wiki sessions from automatic refreshes.</li>
+                                <li>Reduced repeated update downloads by reusing verified unchanged files.</li>
+                            </ul>
+                            <h4>What's new in 1.4.3</h4>
+                            <ul>
+                                <li>Reduced offline installation files by removing unused legacy map images from the cache.</li>
+                                <li>Streamlined map marker positioning and map and Wiki search.</li>
+                                <li>Improved search and link-sharing metadata.</li>
+                            </ul>
                             <h4>What's new in 1.4.2</h4>
                             <ul>
                                 <li>Renamed the app to Haddonfield Streets.</li>
@@ -357,6 +389,8 @@ only change intentionally. Core runtime files remain external to product source.
     <script src="./core/modules/p8riot-pwa.js"></script>
     <script src="./data/maps.js"></script>
     <script src="./data/wiki.js"></script>
+    <script src="./update-manager.js"></script>
+    <script src="./app-updates.js"></script>
     <script src="./app.js"></script>
     <script src="./wiki.js"></script>
 </body>

@@ -10,7 +10,7 @@ Source map
   JS-05  Viewport transform and direct map interaction
   JS-06  Persistence and themes
   JS-07  Onboarding
-  JS-08  Adaptive installation and PWA lifecycle
+  JS-08  Adaptive installation and update adapter
   JS-09  Resize handling and startup
 */
 
@@ -58,8 +58,6 @@ Source map
     var installStepsList = document.getElementById("installStepsList");
     var installHelp = document.getElementById("installHelp");
     var showTipsButton = document.getElementById("showTipsButton");
-    var checkUpdatesButton = document.getElementById("checkUpdatesButton");
-    var updateCheckStatus = document.getElementById("updateCheckStatus");
     var onboardingTour = document.getElementById("onboardingTour");
     var tourStep = document.getElementById("tourStep");
     var tourTitle = document.getElementById("tourTitle");
@@ -71,8 +69,6 @@ Source map
     var mapSearch = document.getElementById("mapSearch");
     var clearMapSearch = document.getElementById("clearMapSearch");
     var mapSearchResults = document.getElementById("mapSearchResults");
-
-
 
 
     // ============================================================================
@@ -112,6 +108,7 @@ Source map
     };
 
     var storageStore = null;
+    var failedPreferenceWrites = new Set();
     var mapPreferenceState = null;
     var prefsReady = false;
     var EXIT_TYPES = ["cellar", "gate", "car", "drain", "vehicleExit"];
@@ -184,7 +181,7 @@ Source map
     }
     function persistMapProfile() {
         if (!storageStore) return;
-        var result = storageStore.set("map-display-v2", mapPreferenceState);
+        var result = writePreference("map-display-v2", mapPreferenceState);
         var status = document.getElementById("mapPreferencesStatus");
         if (status) status.textContent = result && result.ok === true ? "Saved locally." : "Settings apply this session, but local saving is unavailable.";
     }
@@ -216,19 +213,39 @@ Source map
         }
         return offset;
     }
-    function locationPosition(point) {
+    // Capture immutable projection inputs once per redraw, retaining the exact
+    // calibrated offset, rotation and arithmetic order used by locationPosition.
+    function mapProjection() {
         var map = currentMap();
-        var offset = styleOffset(map, mapStyle());
-        var x = point.x + offset.x;
-        var y = point.y + offset.y;
-        if (mapOrientation(map) === "rotate-cw-90") {
-            return { x: map.height - y, y: x };
-        }
-        return { x: x, y: y };
+        return {
+            offset: styleOffset(map, mapStyle()),
+            height: map.height,
+            rotated: mapOrientation(map) === "rotate-cw-90"
+        };
     }
-    function displayRotation(rotation) {
+    function projectLocation(point, projection) {
+        var x = point.x + projection.offset.x;
+        var y = point.y + projection.offset.y;
+        return projection.rotated ? { x: projection.height - y, y: x } : { x: x, y: y };
+    }
+    function locationPosition(point) {
+        return projectLocation(point, mapProjection());
+    }
+    function displayRotation(rotation, projection) {
         var value = Number(rotation) || 0;
-        return mapOrientation(currentMap()) === "rotate-cw-90" ? value + 90 : value;
+        return projection.rotated ? value + 90 : value;
+    }
+    // Entries own their last rendered position; newly created nodes always get
+    // their first write. No layout read is needed to skip an unchanged value.
+    function writePosition(entry, x, y) {
+        if (entry.renderedX !== x) {
+            entry.element.style.left = x + "px";
+            entry.renderedX = x;
+        }
+        if (entry.renderedY !== y) {
+            entry.element.style.top = y + "px";
+            entry.renderedY = y;
+        }
     }
     function switchMapStyle(style) {
         if (style !== "realistic" && style !== "paper" || style === mapStyle()) return;
@@ -508,23 +525,26 @@ Source map
         if (prefsReady) syncEscapeFilters();
     }
 
-    function updateOverlayPositions() {
+    function updateOverlayPositions(projection) {
+        projection = projection || mapProjection();
         state.addressNodes.forEach(function (entry) {
-            var p=locationPosition(entry.item);
-            entry.element.style.left = state.tx + p.x * state.scale + "px";
-            entry.element.style.top = state.ty + p.y * state.scale + "px";
+            var p = projectLocation(entry.item, projection);
+            writePosition(entry, state.tx + p.x * state.scale, state.ty + p.y * state.scale);
         });
         state.streetNodes.forEach(function (entry) {
-            var p=locationPosition(entry.item);
-            entry.element.style.left = state.tx + p.x * state.scale + "px";
-            entry.element.style.top = state.ty + p.y * state.scale + "px";
-            entry.element.style.transform = "translate(-50%, -50%) rotate(" + displayRotation(entry.item.rotation) + "deg)";
+            var p = projectLocation(entry.item, projection);
+            writePosition(entry, state.tx + p.x * state.scale, state.ty + p.y * state.scale);
+            var rotation = displayRotation(entry.item.rotation, projection);
+            if (entry.renderedRotation !== rotation) {
+                entry.element.style.transform = "translate(-50%, -50%) rotate(" + rotation + "deg)";
+                entry.renderedRotation = rotation;
+            }
         });
     }
 
     function persistOverlayState() {
         if (storageStore) {
-            storageStore.set("map-overlays", {
+            writePreference("map-overlays", {
                 escapes: state.overlays.escapes,
                 addresses: state.overlays.addresses,
                 streets: state.overlays.streets,
@@ -1111,7 +1131,6 @@ Source map
     }
 
 
-
     function markerIsVisible(location) {
         var prefs = effectiveMapProfile();
         if (location.type === "searchable") return prefs.layers.searchable === true && prefs.searchableKinds[location.searchKind] === true;
@@ -1137,25 +1156,44 @@ Source map
         });
     }
 
-    function mapSearchEntries() {
-        var map = currentMap(), entries=[];
+    // Map data is immutable for the lifetime of this release. Build a map's
+    // static search records only on first use; visibility is never cached.
+    var mapSearchIndex = new WeakMap();
+    function buildMapSearchIndex(map) {
+        var entries = [];
         map.locations.forEach(function (location) {
-            if (location.displayAliasOf || !markerIsVisible(location)) return;
-            var info=escapeType(location.type);
-            var near=location.type === "vehicleExit" ? null : nearestAddressFor(map,location);
+            if (location.displayAliasOf) return;
+            var info = escapeType(location.type);
+            var near = location.type === "vehicleExit" ? null : nearestAddressFor(map, location);
             entries.push({kind:"escape",label:info.label + " · " + location.number,
                 meta: location.type === "item" ? itemNames(location).join(" / ") : markerSummary(location),
                 search:[info.label,location.type,LOCATION_SEARCH_ALIASES[location.type],location.number,near&&near.label,markerItems(location).join(" ")].join(" "),
                 point:location,id:location.id});
         });
-        (map.overlays.addresses||[]).forEach(function (address,index) {
+        (map.overlays.addresses || []).forEach(function (address, index) {
             entries.push({kind:"address",label:"Address "+address.label,meta:"Address",
                 search:["address",address.label].join(" "),point:address,index:index});
         });
-        (map.overlays.streets||[]).forEach(function (street) {
+        (map.overlays.streets || []).forEach(function (street) {
             entries.push({kind:"street",label:street.label,meta:"Street",search:"street "+street.label,point:street});
         });
+        entries.forEach(function (entry) {
+            entry.searchLower = entry.search.toLowerCase();
+            entry.labelLower = entry.label.toLowerCase();
+        });
         return entries;
+    }
+
+    function mapSearchEntries() {
+        var map = currentMap();
+        var indexed = mapSearchIndex.get(map);
+        if (!indexed) {
+            indexed = buildMapSearchIndex(map);
+            mapSearchIndex.set(map, indexed);
+        }
+        return indexed.filter(function (entry) {
+            return entry.kind !== "escape" || markerIsVisible(entry.point);
+        });
     }
 
     function renderMapSearchResults() {
@@ -1165,7 +1203,7 @@ Source map
         if (!query) return;
 
         var matches = mapSearchEntries().filter(function (entry) {
-            return entry.search.toLowerCase().indexOf(query) >= 0 || entry.label.toLowerCase().indexOf(query) >= 0;
+            return entry.searchLower.indexOf(query) >= 0 || entry.labelLower.indexOf(query) >= 0;
         }).slice(0, 12);
 
         if (!matches.length) {
@@ -1364,9 +1402,8 @@ Source map
         return viewport.getBoundingClientRect();
     }
 
-    function clampView() {
+    function clampView(rect) {
         var map = currentMap();
-        var rect = viewportRect();
         var renderedWidth = map.width * state.scale;
         var renderedHeight = map.height * state.scale;
         var minimumVisible = Math.min(96, Math.max(54, Math.min(rect.width, rect.height) * 0.18));
@@ -1389,7 +1426,9 @@ Source map
     }
 
     function applyView() {
-        clampView();
+        var rect = viewportRect();
+        var projection = mapProjection();
+        clampView(rect);
         mapImage.style.transform =
             "translate3d(" +
             state.tx +
@@ -1398,28 +1437,45 @@ Source map
             "px,0) scale(" +
             state.scale +
             ")";
-        updateMarkerPositions();
-        updateOverlayPositions();
+        updateMarkerPositions(projection, rect);
+        updateOverlayPositions(projection);
     }
 
-    function updateMarkerPositions() {
-        var rect = viewportRect();
+    function updateMarkerPositions(projection, rect) {
+        projection = projection || mapProjection();
+        rect = rect || viewportRect();
+        var ratio = Math.max(1, state.scale / Math.max(0.0001, state.fitScale));
+        var diameter = Math.min(50, 34 + 8 * Math.log2(ratio));
+        var itemDiameter = Math.max(30, diameter - 6);
         state.markerNodes.forEach(function (entry) {
-            var pos = locationPosition(entry.location);
+            var pos = projectLocation(entry.location, projection);
             var x = state.tx + pos.x * state.scale;
             var y = state.ty + pos.y * state.scale;
-            var ratio=Math.max(1,state.scale/Math.max(0.0001,state.fitScale));
-            var diameter=Math.min(50,34+8*Math.log2(ratio));
-            if (entry.location.type === "item") diameter=Math.max(30,diameter-6);
-            entry.element.style.setProperty("--marker-size",diameter+"px");
-            entry.element.style.setProperty("--marker-glyph",Math.round(diameter*0.78)+"px");
+            var size = entry.location.type === "item" ? itemDiameter : diameter;
+            if (entry.renderedDiameter !== size) {
+                entry.element.style.setProperty("--marker-size", size + "px");
+                entry.element.style.setProperty("--marker-glyph", Math.round(size * 0.78) + "px");
+                entry.renderedDiameter = size;
+            }
 
-            entry.element.style.left = x + "px";
-            entry.element.style.top = y + "px";
-
-            entry.element.classList.toggle("tooltip-below", y < 150);
-            entry.element.classList.toggle("tooltip-left", x < 130);
-            entry.element.classList.toggle("tooltip-right", x > rect.width - 130);
+            writePosition(entry, x, y);
+            // Re-evaluate viewport-relative tooltip sides (including resize),
+            // but skip identical class writes during pan/zoom.
+            var below = y < 150;
+            var left = x < 130;
+            var right = x > rect.width - 130;
+            if (entry.tooltipBelow !== below) {
+                entry.element.classList.toggle("tooltip-below", below);
+                entry.tooltipBelow = below;
+            }
+            if (entry.tooltipLeft !== left) {
+                entry.element.classList.toggle("tooltip-left", left);
+                entry.tooltipLeft = left;
+            }
+            if (entry.tooltipRight !== right) {
+                entry.element.classList.toggle("tooltip-right", right);
+                entry.tooltipRight = right;
+            }
         });
     }
 
@@ -1658,6 +1714,20 @@ Source map
     // ============================================================================
     // [JS-06] PERSISTENCE + THEMES
     // ============================================================================
+    // Keep the existing key and value format; remember failed user writes so
+    // an automatic reload never discards session-only preferences.
+    function writePreference(key, value) {
+        var result = storageStore ? storageStore.set(key, value) : null;
+        if (result && result.ok === true) failedPreferenceWrites.delete(key);
+        else failedPreferenceWrites.add(key);
+        return result;
+    }
+
+    function updateStorageSafe() {
+        return !!(storageStore && storageStore.status && storageStore.status().available &&
+            failedPreferenceWrites.size === 0);
+    }
+
     function setupStorageAndTheme() {
         if (core && core.modules) {
             var storageApi = core.modules.get("storage");
@@ -1718,7 +1788,7 @@ Source map
         document.body.dataset.theme = theme;
         themeSelect.value = theme;
         if (persist && storageStore) {
-            storageStore.set("theme", theme);
+            writePreference("theme", theme);
         }
 
         var label = themeSelect.options[themeSelect.selectedIndex]
@@ -1908,7 +1978,7 @@ Source map
         if (markComplete) {
             onboardingComplete = true;
             if (storageStore) {
-                storageStore.set("onboarding-tour-v2-complete", true);
+                writePreference("onboarding-tour-v2-complete", true);
             }
         }
 
@@ -2114,67 +2184,17 @@ Source map
         }
     }
 
-    // Poll for new versions when the site is reopened, refocused, or comes online.
-    // The service worker itself installs the new release and reloads old clients.
-    var lastUpdateCheckAt = 0;
-    var updateCheckRunning = false;
-
-    function checkForAppUpdates(manual) {
-        if (!pwaApi || typeof pwaApi.checkForUpdate !== "function") {
-            if (manual) updateCheckStatus.textContent = "Update checks are unavailable in this browser.";
-            return Promise.resolve(false);
-        }
-        if (navigator.onLine === false) {
-            if (manual) updateCheckStatus.textContent = "You're offline. Connect to the internet to check for updates.";
-            return Promise.resolve(false);
-        }
-        if (updateCheckRunning || (!manual && Date.now() - lastUpdateCheckAt < 120000)) {
-            return Promise.resolve(false);
-        }
-        lastUpdateCheckAt = Date.now();
-        updateCheckRunning = true;
-        if (manual) {
-            checkUpdatesButton.disabled = true;
-            updateCheckStatus.textContent = "Checking for updates…";
-        }
-        return pwaApi.checkForUpdate().then(function (result) {
-            if (manual) {
-                updateCheckStatus.textContent = result.ok
-                    ? "Update check completed. If a new release is available, the app will reload automatically."
-                    : "Couldn't check for updates. Try again when the connection is stable.";
-            }
-            return !!result.ok;
-        }).catch(function () {
-            if (manual) updateCheckStatus.textContent = "Couldn't check for updates. Try again when the connection is stable.";
-            return false;
-        }).finally(function () {
-            updateCheckRunning = false;
-            checkUpdatesButton.disabled = false;
-        });
-    }
-
     function setupPwa() {
         if (core && core.modules) {
             pwaApi = core.modules.get("pwa");
         }
+        // Keep Core installation guidance and browser install events. The
+        // product update coordinator exclusively owns worker registration.
         if (pwaApi) {
-            pwaApi.start({serviceWorkerUrl: "./sw.js", scope: "./"}).then(function (result) {
-                if (!result.ok && result.error) {
-                    console.info("[Haddonfield Streets] PWA helper:", result.error);
-                }
+            pwaApi.start().then(function () {
                 updateInstallButton();
-                if (result.ok) checkForAppUpdates(false);
             }).catch(function () { updateInstallButton(); });
         }
-        checkUpdatesButton.addEventListener("click", function () {
-            checkForAppUpdates(true);
-        });
-        ["pageshow", "focus", "online"].forEach(function (name) {
-            window.addEventListener(name, function () {checkForAppUpdates(false);});
-        });
-        document.addEventListener("visibilitychange", function () {
-            if (!document.hidden) checkForAppUpdates(false);
-        });
         window.addEventListener("p8riot:pwa-install-available", function () {
             installRequestAccepted = false;
             updateInstallButton();
@@ -2214,6 +2234,30 @@ Source map
         }).catch(function () { updateInstallButton(); });
     });
 
+    function setupUpdates() {
+        if (!window.haddonfieldUpdates || !window.p8riotAppConfig) return;
+        window.haddonfieldUpdates.create({
+            version: window.p8riotAppConfig.version,
+            storageSafe: updateStorageSafe,
+            readMode: function (key) {
+                return storageStore ? storageStore.get(key, "automatic").value : "automatic";
+            },
+            writeMode: writePreference,
+            announce: announce,
+            context: function () {
+                return {
+                    view: document.body.getAttribute("data-active-view"),
+                    blocked: !!(state.activePointers.size || state.drag || state.pinch ||
+                        !onboardingComplete || (onboardingTour && !onboardingTour.hidden)),
+                    mapClean: state.mapIndex === 0 && !state.interacted && state.selectedKind === null &&
+                        state.selectedId === null && state.selectedAddressIndex === null && state.pinnedId === null &&
+                        !mapSearch.value.trim(),
+                    wikiClean: !!(window.haddonfieldWikiUpdateContext && window.haddonfieldWikiUpdateContext())
+                };
+            }
+        }).start();
+    }
+
     // ============================================================================
     // [JS-09] RESIZE HANDLING + STARTUP
     // ============================================================================
@@ -2236,4 +2280,5 @@ Source map
     renderMap();
     setupOnboardingTour();
     setupPwa();
+    setupUpdates();
 })();

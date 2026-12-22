@@ -1,5 +1,5 @@
 /*
-HTG Maps 1.0.20
+Haddonfield Streets stylesheet
 Structured source edition
 
 Source map
@@ -12,6 +12,8 @@ Source map
   CSS-07  Base responsive rules
   CSS-08  Overlay controls and onboarding
   CSS-09  App views, Wiki, Settings, and view-specific scrolling
+  CSS-10  Update controls and conditional notification
+  CSS-11  Copyright notice
 
 Cascade order is compatibility-sensitive. Responsive rules remain near the
 behavior they refine unless equivalence has been proven.
@@ -2472,16 +2474,21 @@ body[data-active-view="wiki"] .map-picker,body[data-active-view="settings"] .map
     font-size: .87rem;
     max-width: 65ch;
 }
-.settings-update-note kbd {
-    font: inherit;
-    font-size: .83rem;
-    font-weight: 750;
-    color: var(--text);
-    background: var(--surface-2);
-    border: 1px solid var(--border);
-    border-radius: 4px;
-    padding: 1px 5px;
-    white-space: nowrap;
+/* Only visible while a verified update awaits application; no layout change. */
+.primary-nav-button[data-update-available] {
+    position: relative;
+}
+.primary-nav-button[data-update-available]::after {
+    content: "";
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 0 1px var(--surface);
+    pointer-events: none;
 }
 .settings-update-status {
     min-height: 1.1em;

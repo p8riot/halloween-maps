@@ -3,7 +3,7 @@
 window.p8riotAppConfig = {
     name: "Haddonfield Streets",
     shortName: "Haddonfield Streets",
-    version: "1.4.2",
+    version: "1.4.4",
     coreVersion: "0.2.0",
     modules: {
         storage: true,

@@ -4,7 +4,18 @@
 
 An independent, fan-made interactive map and gameplay reference for Halloween: The Game.
 
-## Version 1.4.2 (private test candidate)
+## Version 1.4.4 (private test candidate)
+
+Verifies every required offline file before activating a release and reuses unchanged cached bytes. Updates are checked on reopening, focus, reconnection and periodically while visible. Automatic application waits for an idle, untouched default map view and successful local saving. Active map or Wiki sessions are protected. Settings offers Automatic, Notify me and Manual checks, plus an explicit Apply update control. Applying returns to the default view without changing saved preferences. Downloaded local files remain usable without the online updater.
+
+For an already-open v1.4.3 tab, reopen or refresh normally once v1.4.4 has finished installing; the old page does not contain the new update coordinator.
+
+## Version 1.4.3
+
+Reduced offline installation payload by excluding unused legacy JPGs from precaching, while keeping their original public paths and all current map artwork. Streamlined map positioning, map and Wiki search and added search-engine and sharing metadata. The app name, URL, visual design, map records, Wiki articles, settings and Core remain unchanged.
+
+## Version 1.4.2
+
 
 Renamed the app to Haddonfield Streets. All v1.4.1 map corrections and existing features are retained.
 

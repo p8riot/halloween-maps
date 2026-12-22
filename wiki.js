@@ -19,6 +19,7 @@ Source map
     var data = window.HTGWikiData || {};
     var entries = Array.isArray(data.entries) ? data.entries.slice() : [];
     var byId = Object.create(null);
+    var normalizedSearchByEntry = new WeakMap();
     entries.forEach(function (entry) {
         byId[entry.id] = entry;
     });
@@ -144,7 +145,11 @@ Source map
             if (wikiCategory !== "All" && entry.category !== wikiCategory) {
                 return false;
             }
-            return !query || normalize(searchableText(entry)).indexOf(query) !== -1;
+            if (!query) return true;
+            if (!normalizedSearchByEntry.has(entry)) {
+                normalizedSearchByEntry.set(entry, normalize(searchableText(entry)));
+            }
+            return normalizedSearchByEntry.get(entry).indexOf(query) !== -1;
         });
     }
 
@@ -298,10 +303,19 @@ Source map
     }
 
     renderCategoryFilters();
-    renderResults();
-    if (activeEntryId) {
+    if (activeEntryId && article) {
+        // renderArticle already renders the index for the selected entry.
         renderArticle(activeEntryId, false);
+    } else {
+        renderResults();
     }
+
+    // Read-only transient-session guard for the product update adapter.
+    window.haddonfieldWikiUpdateContext = function () {
+        return activeView !== "wiki" && wikiCategory === "All" &&
+            activeEntryId === (entries.length ? entries[0].id : null) &&
+            (!searchInput || !searchInput.value.trim()) && savedScroll.wiki === 0;
+    };
 
     activateView(body.getAttribute("data-active-view") || "maps");
 })();
